@@ -1,0 +1,12 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+*.tfplan
+crash.log
+crash.*.log
+# Commit .terraform.lock.hcl after running terraform init: reproducible provider selection.
+*.json
+*.log
