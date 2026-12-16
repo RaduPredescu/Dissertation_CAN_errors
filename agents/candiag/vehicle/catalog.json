@@ -1,0 +1,5426 @@
+{
+ "source": {
+  "repo": "https://github.com/commaai/opendbc",
+  "commit": "8dfad633185787d992a6a36338124e0620210083",
+  "license": "MIT (c) 2020 Comma.ai, Inc."
+ },
+ "platforms": [
+  {
+   "brand_module": "byd",
+   "platform": "BYD_ATTO_3",
+   "config": "BydPlatformConfig",
+   "cars": [
+    {
+     "make": "BYD",
+     "model": "Atto 3",
+     "year_from": 2022,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "byd_atto3",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "CHRYSLER_PACIFICA_2018_HYBRID",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Chrysler",
+     "model": "Pacifica Hybrid",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "CHRYSLER_PACIFICA_2019_HYBRID",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Chrysler",
+     "model": "Pacifica Hybrid",
+     "year_from": 2019,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "CHRYSLER_PACIFICA_2018",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Chrysler",
+     "model": "Pacifica",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "CHRYSLER_PACIFICA_2020",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Chrysler",
+     "model": "Pacifica",
+     "year_from": 2019,
+     "year_to": 2020
+    },
+    {
+     "make": "Chrysler",
+     "model": "Pacifica",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "DODGE_DURANGO",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Dodge",
+     "model": "Durango",
+     "year_from": 2020,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "JEEP_CHEROKEE_5TH_GEN",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Jeep",
+     "model": "Cherokee",
+     "year_from": 2019,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "chrysler_cusw",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "JEEP_GRAND_CHEROKEE",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Jeep",
+     "model": "Grand Cherokee",
+     "year_from": 2016,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "JEEP_GRAND_CHEROKEE_2019",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Jeep",
+     "model": "Grand Cherokee",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "chrysler_pacifica_2017_hybrid_generated",
+   "dbc_extra": [
+    "chrysler_pacifica_2017_hybrid_private_fusion"
+   ],
+   "generated_dbc": [
+    "chrysler_pacifica_2017_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "RAM_1500_5TH_GEN",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Ram",
+     "model": "1500",
+     "year_from": 2019,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "chrysler_ram_dt_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "chrysler_ram_dt_generated"
+   ]
+  },
+  {
+   "brand_module": "chrysler",
+   "platform": "RAM_HD_5TH_GEN",
+   "config": "ChryslerPlatformConfig",
+   "cars": [
+    {
+     "make": "Ram",
+     "model": "2500",
+     "year_from": 2020,
+     "year_to": 2024
+    },
+    {
+     "make": "Ram",
+     "model": "3500",
+     "year_from": 2019,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "chrysler_ram_hd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "chrysler_ram_hd_generated"
+   ]
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_BRONCO_SPORT_MK1",
+   "config": "FordPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Bronco Sport",
+     "year_from": 2021,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_ESCAPE_MK4",
+   "config": "FordPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Escape",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Ford",
+     "model": "Kuga",
+     "year_from": 2020,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_ESCAPE_MK4_5",
+   "config": "FordCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Escape",
+     "year_from": 2023,
+     "year_to": 2024
+    },
+    {
+     "make": "Ford",
+     "model": "Kuga Hybrid",
+     "year_from": 2024,
+     "year_to": 2024
+    },
+    {
+     "make": "Ford",
+     "model": "Kuga Plug-in Hybrid",
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_EXPLORER_MK6",
+   "config": "FordPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Explorer",
+     "year_from": 2020,
+     "year_to": 2024
+    },
+    {
+     "make": "Lincoln",
+     "model": "Aviator",
+     "year_from": 2020,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_EXPEDITION_MK4",
+   "config": "FordCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Expedition",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_F_150_MK14",
+   "config": "FordCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "F-150",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_F_150_LIGHTNING_MK1",
+   "config": "FordF150LightningPlatform",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "F-150 Lightning",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_FOCUS_MK4",
+   "config": "FordPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Focus",
+     "year_from": 2018,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_MAVERICK_MK1",
+   "config": "FordPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Maverick",
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    {
+     "make": "Ford",
+     "model": "Maverick",
+     "year_from": 2023,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_MUSTANG_MACH_E_MK1",
+   "config": "FordCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Mustang Mach-E",
+     "year_from": 2021,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "ford",
+   "platform": "FORD_RANGER_MK2",
+   "config": "FordCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Ford",
+     "model": "Ranger",
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "ford_lincoln_base_pt",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "gm",
+   "platform": "HOLDEN_ASTRA",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Holden",
+     "model": "Astra",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_VOLT",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Volt",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CADILLAC_ATS",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Cadillac",
+     "model": "ATS Premium Performance",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_MALIBU",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Malibu Premier",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "GMC_ACADIA",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "GMC",
+     "model": "Acadia",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "BUICK_LACROSSE",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Buick",
+     "model": "LaCrosse",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "BUICK_REGAL",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Buick",
+     "model": "Regal Essence",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CADILLAC_ESCALADE",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Cadillac",
+     "model": "Escalade",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CADILLAC_ESCALADE_ESV",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Cadillac",
+     "model": "Escalade ESV",
+     "year_from": 2016,
+     "year_to": 2016
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CADILLAC_ESCALADE_ESV_2019",
+   "config": "GMASCMPlatformConfig",
+   "cars": [
+    {
+     "make": "Cadillac",
+     "model": "Escalade ESV",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_BOLT_EUV",
+   "config": "GMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Bolt EUV",
+     "year_from": 2022,
+     "year_to": 2023
+    },
+    {
+     "make": "Chevrolet",
+     "model": "Bolt EV",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_SILVERADO",
+   "config": "GMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Silverado 1500",
+     "year_from": 2020,
+     "year_to": 2021
+    },
+    {
+     "make": "GMC",
+     "model": "Sierra 1500",
+     "year_from": 2020,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_EQUINOX",
+   "config": "GMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Equinox",
+     "year_from": 2019,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_TRAILBLAZER",
+   "config": "GMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Trailblazer",
+     "year_from": 2021,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CADILLAC_XT4",
+   "config": "GMSDGMPlatformConfig",
+   "cars": [
+    {
+     "make": "Cadillac",
+     "model": "XT4",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_VOLT_2019",
+   "config": "GMSDGMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Volt",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "CHEVROLET_TRAVERSE",
+   "config": "GMSDGMPlatformConfig",
+   "cars": [
+    {
+     "make": "Chevrolet",
+     "model": "Traverse",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "gm",
+   "platform": "GMC_YUKON",
+   "config": "GMPlatformConfig",
+   "cars": [
+    {
+     "make": "GMC",
+     "model": "Yukon",
+     "year_from": 2019,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "gm_global_a_powertrain_generated",
+   "dbc_extra": [
+    "gm_global_a_object",
+    "gm_global_a_chassis"
+   ],
+   "generated_dbc": [
+    "gm_global_a_powertrain_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_NBOX_2G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "N-Box",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "acura_rdx_2020_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_rdx_2020_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_ACCORD",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Accord",
+     "year_from": 2018,
+     "year_to": 2022
+    },
+    {
+     "make": "Honda",
+     "model": "Inspire",
+     "year_from": 2018,
+     "year_to": 2018
+    },
+    {
+     "make": "Honda",
+     "model": "Accord Hybrid",
+     "year_from": 2018,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "honda_civic_hatchback_ex_2017_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_civic_hatchback_ex_2017_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_ACCORD_11G",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Accord",
+     "year_from": 2023,
+     "year_to": 2025
+    },
+    {
+     "make": "Honda",
+     "model": "Accord Hybrid",
+     "year_from": 2023,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CIVIC_BOSCH",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Civic",
+     "year_from": 2019,
+     "year_to": 2021
+    },
+    {
+     "make": "Honda",
+     "model": "Civic Hatchback",
+     "year_from": 2017,
+     "year_to": 2018
+    },
+    {
+     "make": "Honda",
+     "model": "Civic Hatchback",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "honda_civic_hatchback_ex_2017_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_civic_hatchback_ex_2017_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CIVIC_2022",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Civic",
+     "year_from": 2022,
+     "year_to": 2026
+    },
+    {
+     "make": "Honda",
+     "model": "Civic Hybrid",
+     "year_from": 2025,
+     "year_to": 2026
+    },
+    {
+     "make": "Honda",
+     "model": "Civic Hatchback",
+     "year_from": 2022,
+     "year_to": 2026
+    },
+    {
+     "make": "Honda",
+     "model": "Civic Hatchback Hybrid (Europe only)",
+     "year_from": 2023,
+     "year_to": 2023
+    },
+    {
+     "make": "Honda",
+     "model": "Civic Hatchback Hybrid",
+     "year_from": 2025,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_bosch_radarless_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_bosch_radarless_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CRV_5G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "CR-V",
+     "year_from": 2017,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "honda_civic_hatchback_ex_2017_can_generated",
+   "dbc_extra": [
+    "honda_crv_ex_2017_body_generated"
+   ],
+   "generated_dbc": [
+    "honda_civic_hatchback_ex_2017_can_generated",
+    "honda_crv_ex_2017_body_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CRV_6G",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "CR-V",
+     "year_from": 2023,
+     "year_to": 2026
+    },
+    {
+     "make": "Honda",
+     "model": "CR-V Hybrid",
+     "year_from": 2023,
+     "year_to": 2027
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CRV_HYBRID",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "CR-V Hybrid",
+     "year_from": 2017,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "honda_civic_hatchback_ex_2017_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_civic_hatchback_ex_2017_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_HRV_3G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "HR-V",
+     "year_from": 2023,
+     "year_to": 2027
+    }
+   ],
+   "dbc": "honda_bosch_radarless_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_bosch_radarless_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CITY_7G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "City (Brazil only)",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "honda_bosch_radarless_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_bosch_radarless_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_RDX_3G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "RDX",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "acura_rdx_2020_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_rdx_2020_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_RDX_3G_MMR",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "RDX",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "acura_rdx_2020_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_rdx_2020_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_INSIGHT",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Insight",
+     "year_from": 2019,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "honda_insight_ex_2019_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_insight_ex_2019_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_E",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "e",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "acura_rdx_2020_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_rdx_2020_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_PILOT_4G",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Pilot",
+     "year_from": 2023,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_PILOT_4G_MMR",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Pilot",
+     "year_from": 2026,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_PASSPORT_4G",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Passport",
+     "year_from": 2026,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_PRELUDE_6G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Prelude",
+     "year_from": 2026,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_bosch_radarless_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_bosch_radarless_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_MDX_4G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "MDX",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_MDX_4G_MMR",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "MDX",
+     "year_from": 2025,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_ODYSSEY_5G_MMR",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Odyssey",
+     "year_from": 2021,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "acura_rdx_2020_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_rdx_2020_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_TLX_2G",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "TLX",
+     "year_from": 2021,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "honda_civic_hatchback_ex_2017_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_civic_hatchback_ex_2017_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_TLX_2G_MMR",
+   "config": "HondaBoschCANFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "TLX",
+     "year_from": 2025,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "honda_common_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_common_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_ADX",
+   "config": "HondaBoschPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "ADX",
+     "year_from": 2025,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "honda_bosch_radarless_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_bosch_radarless_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_ILX",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "ILX",
+     "year_from": 2016,
+     "year_to": 2018
+    },
+    {
+     "make": "Acura",
+     "model": "ILX",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "acura_ilx_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_ilx_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CRV",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "CR-V",
+     "year_from": 2015,
+     "year_to": 2016
+    }
+   ],
+   "dbc": "honda_crv_touring_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_crv_touring_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_FIT",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Fit",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "acura_ilx_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_ilx_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_FREED",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Freed",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "acura_ilx_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_ilx_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_HRV",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "HR-V",
+     "year_from": 2019,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "acura_ilx_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_ilx_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_ODYSSEY",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Odyssey",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "honda_odyssey_exl_2018_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_odyssey_exl_2018_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_ODYSSEY_TWN",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Odyssey (Taiwan)",
+     "year_from": 2018,
+     "year_to": 2019
+    },
+    {
+     "make": "Honda",
+     "model": "Odyssey (Singapore)",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "honda_odyssey_twn_2018_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_odyssey_twn_2018_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "ACURA_RDX",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Acura",
+     "model": "RDX",
+     "year_from": 2016,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "acura_rdx_2018_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_rdx_2018_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_PILOT",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Pilot",
+     "year_from": 2016,
+     "year_to": 2022
+    },
+    {
+     "make": "Honda",
+     "model": "Passport",
+     "year_from": 2019,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "acura_ilx_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_ilx_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_RIDGELINE",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Ridgeline",
+     "year_from": 2017,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "acura_ilx_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "acura_ilx_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "honda",
+   "platform": "HONDA_CIVIC",
+   "config": "HondaNidecPlatformConfig",
+   "cars": [
+    {
+     "make": "Honda",
+     "model": "Civic",
+     "year_from": 2016,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "honda_civic_touring_2016_can_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "honda_civic_touring_2016_can_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_AZERA_6TH_GEN",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Azera",
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_AZERA_HEV_6TH_GEN",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Azera Hybrid",
+     "year_from": 2019,
+     "year_to": 2019
+    },
+    {
+     "make": "Hyundai",
+     "model": "Azera Hybrid",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_ELANTRA",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Elantra",
+     "year_from": 2017,
+     "year_to": 2018
+    },
+    {
+     "make": "Hyundai",
+     "model": "Elantra",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_ELANTRA_GT_I30",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Elantra GT",
+     "year_from": 2017,
+     "year_to": 2020
+    },
+    {
+     "make": "Hyundai",
+     "model": "i30",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_ELANTRA_2021",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Elantra",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_ELANTRA_HEV_2021",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Elantra Hybrid",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_GENESIS",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Genesis",
+     "year_from": 2015,
+     "year_to": 2016
+    },
+    {
+     "make": "Genesis",
+     "model": "G80",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq Hybrid",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_HEV_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq Hybrid",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_EV_LTD",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq Electric",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_EV_2020",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq Electric",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_PHEV_2019",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq Plug-in Hybrid",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_PHEV",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq Plug-in Hybrid",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_KONA",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Kona",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_KONA_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Kona",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_KONA_EV",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric",
+     "year_from": 2018,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_KONA_EV_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_KONA_EV_2ND_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Kona Electric (with HDA II, Korea only)",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_KONA_HEV",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Kona Hybrid",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_NEXO_1ST_GEN",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Nexo",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SANTA_FE",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe",
+     "year_from": 2019,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SANTA_FE_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SANTA_FE_HEV_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe Hybrid",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SANTA_FE_PHEV_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Fe Plug-in Hybrid",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SONATA",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata",
+     "year_from": 2020,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SONATA_LF",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata",
+     "year_from": 2018,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_STARIA_4TH_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Staria",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_TUCSON",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    {
+     "make": "Hyundai",
+     "model": "Tucson Diesel",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_PALISADE",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Palisade",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Kia",
+     "model": "Telluride",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_VELOSTER",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Veloster",
+     "year_from": 2019,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SONATA_HYBRID",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Sonata Hybrid",
+     "year_from": 2020,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_5",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq 5 (Southeast Asia and Europe only)",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Hyundai",
+     "model": "Ioniq 5 (without HDA II)",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Hyundai",
+     "model": "Ioniq 5 (with HDA II)",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_IONIQ_6",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Ioniq 6 (without HDA II)",
+     "year_from": 2023,
+     "year_to": 2024
+    },
+    {
+     "make": "Hyundai",
+     "model": "Ioniq 6 (with HDA II)",
+     "year_from": 2023,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_TUCSON_4TH_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    {
+     "make": "Hyundai",
+     "model": "Tucson",
+     "year_from": 2023,
+     "year_to": 2024
+    },
+    {
+     "make": "Hyundai",
+     "model": "Tucson Hybrid",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Hyundai",
+     "model": "Tucson Plug-in Hybrid",
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_SANTA_CRUZ_1ST_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Santa Cruz",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "HYUNDAI_CUSTIN_1ST_GEN",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Hyundai",
+     "model": "Custin",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_FORTE",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Forte",
+     "year_from": 2019,
+     "year_to": 2021
+    },
+    {
+     "make": "Kia",
+     "model": "Forte",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_K5_2021",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "K5",
+     "year_from": 2021,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_K5_HEV_2020",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "K5 Hybrid",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_K7_2017",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "K7",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_K8_HEV_1ST_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "K8 Hybrid (with HDA II)",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_NIRO_EV",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Niro EV",
+     "year_from": 2019,
+     "year_to": 2019
+    },
+    {
+     "make": "Kia",
+     "model": "Niro EV",
+     "year_from": 2020,
+     "year_to": 2020
+    },
+    {
+     "make": "Kia",
+     "model": "Niro EV",
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    {
+     "make": "Kia",
+     "model": "Niro EV",
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_NIRO_EV_2ND_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Niro EV (without HDA II)",
+     "year_from": 2023,
+     "year_to": 2025
+    },
+    {
+     "make": "Kia",
+     "model": "Niro EV (with HDA II)",
+     "year_from": 2024,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_NIRO_PHEV",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Niro Hybrid",
+     "year_from": 2018,
+     "year_to": 2018
+    },
+    {
+     "make": "Kia",
+     "model": "Niro Plug-in Hybrid",
+     "year_from": 2018,
+     "year_to": 2019
+    },
+    {
+     "make": "Kia",
+     "model": "Niro Plug-in Hybrid",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_NIRO_PHEV_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Niro Plug-in Hybrid",
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    {
+     "make": "Kia",
+     "model": "Niro Plug-in Hybrid",
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_NIRO_HEV_2021",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Niro Hybrid",
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    {
+     "make": "Kia",
+     "model": "Niro Hybrid",
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_NIRO_HEV_2ND_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Niro Hybrid",
+     "year_from": 2023,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_OPTIMA_G4",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Optima",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_OPTIMA_G4_FL",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Optima",
+     "year_from": 2019,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_OPTIMA_H",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Optima Hybrid",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_OPTIMA_H_G4_FL",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Optima Hybrid",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_SELTOS",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Seltos",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_SPORTAGE_5TH_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Sportage",
+     "year_from": 2023,
+     "year_to": 2024
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage Hybrid",
+     "year_from": 2023,
+     "year_to": 2023
+    },
+    {
+     "make": "Kia",
+     "model": "Sportage Plug-in Hybrid",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_SORENTO",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "year_from": 2018,
+     "year_to": 2018
+    },
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_SORENTO_4TH_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Sorento",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_SORENTO_HEV_4TH_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Sorento Hybrid",
+     "year_from": 2021,
+     "year_to": 2023
+    },
+    {
+     "make": "Kia",
+     "model": "Sorento Plug-in Hybrid",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_STINGER",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Stinger",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_STINGER_2022",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Stinger",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_CEED",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Ceed",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_CEED_PHEV",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Ceed Plug-in Hybrid",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_EV6",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "EV6 (Southeast Asia only)",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Kia",
+     "model": "EV6 (without HDA II)",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Kia",
+     "model": "EV6 (with HDA II)",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "KIA_CARNIVAL_4TH_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Kia",
+     "model": "Carnival",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Kia",
+     "model": "Carnival (China only)",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_GV60_EV_1ST_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "GV60 (Advanced Trim)",
+     "year_from": 2023,
+     "year_to": 2023
+    },
+    {
+     "make": "Genesis",
+     "model": "GV60 (Performance Trim)",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_G70",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "G70",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_G70_2020",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "G70",
+     "year_from": 2019,
+     "year_to": 2021
+    },
+    {
+     "make": "Genesis",
+     "model": "G70",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_GV70_1ST_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "GV70 (2.5T Trim, without HDA II)",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Genesis",
+     "model": "GV70 (3.5T Trim, without HDA II)",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_GV70_ELECTRIFIED_1ST_GEN",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "GV70 Electrified (Australia Only)",
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    {
+     "make": "Genesis",
+     "model": "GV70 Electrified (with HDA II)",
+     "year_from": 2023,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_G80",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "G80",
+     "year_from": 2018,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_G80_2ND_GEN_FL",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "G80 (2.5T Advanced Trim, with HDA II)",
+     "year_from": 2024,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_G90",
+   "config": "HyundaiPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "G90",
+     "year_from": 2017,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "hyundai_can_generated",
+   "dbc_extra": [
+    "hyundai_kia_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "hyundai_can_generated",
+    "hyundai_kia_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "hyundai",
+   "platform": "GENESIS_GV80",
+   "config": "HyundaiCanFDPlatformConfig",
+   "cars": [
+    {
+     "make": "Genesis",
+     "model": "GV80",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "hyundai_canfd_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "hyundai_canfd_generated"
+   ]
+  },
+  {
+   "brand_module": "mazda",
+   "platform": "MAZDA_CX5",
+   "config": "MazdaPlatformConfig",
+   "cars": [
+    {
+     "make": "Mazda",
+     "model": "CX-5",
+     "year_from": 2017,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "mazda_2017",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "mazda",
+   "platform": "MAZDA_CX9",
+   "config": "MazdaPlatformConfig",
+   "cars": [
+    {
+     "make": "Mazda",
+     "model": "CX-9",
+     "year_from": 2016,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "mazda_2017",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "mazda",
+   "platform": "MAZDA_3",
+   "config": "MazdaPlatformConfig",
+   "cars": [
+    {
+     "make": "Mazda",
+     "model": "3",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "mazda_2017",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "mazda",
+   "platform": "MAZDA_6",
+   "config": "MazdaPlatformConfig",
+   "cars": [
+    {
+     "make": "Mazda",
+     "model": "6",
+     "year_from": 2017,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "mazda_2017",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "mazda",
+   "platform": "MAZDA_CX9_2021",
+   "config": "MazdaPlatformConfig",
+   "cars": [
+    {
+     "make": "Mazda",
+     "model": "CX-9",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "mazda_2017",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "mazda",
+   "platform": "MAZDA_CX5_2022",
+   "config": "MazdaPlatformConfig",
+   "cars": [
+    {
+     "make": "Mazda",
+     "model": "CX-5",
+     "year_from": 2022,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "mazda_2017",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "mg",
+   "platform": "MG_5_EV",
+   "config": "MgPlatformConfig",
+   "cars": [
+    {
+     "make": "MG",
+     "model": "5 EV",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "mg",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "nissan",
+   "platform": "NISSAN_XTRAIL",
+   "config": "NissanPlatformConfig",
+   "cars": [
+    {
+     "make": "Nissan",
+     "model": "X-Trail",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "nissan_x_trail_2017_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "nissan_x_trail_2017_generated"
+   ]
+  },
+  {
+   "brand_module": "nissan",
+   "platform": "NISSAN_LEAF",
+   "config": "NissanPlatformConfig",
+   "cars": [
+    {
+     "make": "Nissan",
+     "model": "Leaf",
+     "year_from": 2018,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "nissan_leaf_2018_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "nissan_leaf_2018_generated"
+   ]
+  },
+  {
+   "brand_module": "nissan",
+   "platform": "NISSAN_ROGUE",
+   "config": "NissanPlatformConfig",
+   "cars": [
+    {
+     "make": "Nissan",
+     "model": "Rogue",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "nissan_x_trail_2017_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "nissan_x_trail_2017_generated"
+   ]
+  },
+  {
+   "brand_module": "nissan",
+   "platform": "NISSAN_ALTIMA",
+   "config": "NissanPlatformConfig",
+   "cars": [
+    {
+     "make": "Nissan",
+     "model": "Altima",
+     "year_from": 2019,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "nissan_x_trail_2017_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "nissan_x_trail_2017_generated"
+   ]
+  },
+  {
+   "brand_module": "psa",
+   "platform": "PSA_PEUGEOT_208",
+   "config": "PSAPlatformConfig",
+   "cars": [
+    {
+     "make": "Peugeot",
+     "model": "208",
+     "year_from": 2019,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "psa_aee2010_r3",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "rivian",
+   "platform": "RIVIAN_R1",
+   "config": "RivianPlatformConfig",
+   "cars": [
+    {
+     "make": "Rivian",
+     "model": "R1S",
+     "year_from": 2022,
+     "year_to": 2024
+    },
+    {
+     "make": "Rivian",
+     "model": "R1T",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "rivian_primary_actuator",
+   "dbc_extra": [
+    "rivian_mando_front_radar_generated"
+   ],
+   "generated_dbc": [
+    "rivian_mando_front_radar_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_ASCENT",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Ascent",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_OUTBACK",
+   "config": "SubaruGen2PlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_LEGACY",
+   "config": "SubaruGen2PlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Legacy",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_IMPREZA",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "year_from": 2017,
+     "year_to": 2019
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "year_from": 2018,
+     "year_to": 2019
+    },
+    {
+     "make": "Subaru",
+     "model": "XV",
+     "year_from": 2018,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_IMPREZA_2020",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Impreza",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Subaru",
+     "model": "Crosstrek",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Subaru",
+     "model": "XV",
+     "year_from": 2020,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_CROSSTREK_HYBRID",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Crosstrek Hybrid",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_FORESTER",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Forester",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_FORESTER_HYBRID",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Forester Hybrid",
+     "year_from": 2020,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_FORESTER_PREGLOBAL",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Forester",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "subaru_forester_2017_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "subaru_forester_2017_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_LEGACY_PREGLOBAL",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Legacy",
+     "year_from": 2015,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "subaru_outback_2015_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "subaru_outback_2015_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_OUTBACK_PREGLOBAL",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "year_from": 2015,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "subaru_outback_2015_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "subaru_outback_2015_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_OUTBACK_PREGLOBAL_2018",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "year_from": 2018,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "subaru_outback_2019_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "subaru_outback_2019_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_FORESTER_2022",
+   "config": "SubaruPlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Forester",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_OUTBACK_2023",
+   "config": "SubaruGen2PlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Outback",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "subaru",
+   "platform": "SUBARU_ASCENT_2023",
+   "config": "SubaruGen2PlatformConfig",
+   "cars": [
+    {
+     "make": "Subaru",
+     "model": "Ascent",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "subaru_global_2017_generated",
+   "dbc_extra": [
+    "subaru_global_2020_hybrid_generated"
+   ],
+   "generated_dbc": [
+    "subaru_global_2017_generated",
+    "subaru_global_2020_hybrid_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_ALPHARD_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Alphard",
+     "year_from": 2019,
+     "year_to": 2020
+    },
+    {
+     "make": "Toyota",
+     "model": "Alphard Hybrid",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_AVALON",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Avalon",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Toyota",
+     "model": "Avalon",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_AVALON_2019",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Avalon",
+     "year_from": 2019,
+     "year_to": 2021
+    },
+    {
+     "make": "Toyota",
+     "model": "Avalon Hybrid",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_AVALON_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Avalon",
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "Avalon Hybrid",
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_CAMRY",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Camry",
+     "year_from": 2018,
+     "year_to": 2020
+    },
+    {
+     "make": "Toyota",
+     "model": "Camry Hybrid",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_CAMRY_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Camry",
+     "year_from": 2021,
+     "year_to": 2024
+    },
+    {
+     "make": "Toyota",
+     "model": "Camry Hybrid",
+     "year_from": 2021,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_CHR",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "C-HR",
+     "year_from": 2017,
+     "year_to": 2020
+    },
+    {
+     "make": "Toyota",
+     "model": "C-HR Hybrid",
+     "year_from": 2017,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_CHR_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "C-HR",
+     "year_from": 2021,
+     "year_to": 2021
+    },
+    {
+     "make": "Toyota",
+     "model": "C-HR Hybrid",
+     "year_from": 2021,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_COROLLA",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "toyota_new_mc_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_new_mc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_COROLLA_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Corolla",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "Corolla Cross (Non-US only)",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Toyota",
+     "model": "Corolla Hatchback",
+     "year_from": 2019,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "Corolla Hybrid",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "Corolla Hybrid (South America only)",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Toyota",
+     "model": "Corolla Cross Hybrid (Non-US only)",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "Corolla Cross Hybrid (Taiwan only)",
+     "year_from": 2026,
+     "year_to": 2026
+    },
+    {
+     "make": "Lexus",
+     "model": "UX Hybrid",
+     "year_from": 2019,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_HIGHLANDER",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Highlander",
+     "year_from": 2017,
+     "year_to": 2019
+    },
+    {
+     "make": "Toyota",
+     "model": "Highlander Hybrid",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_HIGHLANDER_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Highlander",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Toyota",
+     "model": "Highlander Hybrid",
+     "year_from": 2020,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_PRIUS",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Prius",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Toyota",
+     "model": "Prius",
+     "year_from": 2017,
+     "year_to": 2020
+    },
+    {
+     "make": "Toyota",
+     "model": "Prius Prime",
+     "year_from": 2017,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_PRIUS_V",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Prius v",
+     "year_from": 2017,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "toyota_new_mc_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_new_mc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_PRIUS_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Prius",
+     "year_from": 2021,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "Prius Prime",
+     "year_from": 2021,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_RAV4",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "toyota_new_mc_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_new_mc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_RAV4H",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "RAV4 Hybrid",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Toyota",
+     "model": "RAV4 Hybrid",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_RAV4_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "year_from": 2019,
+     "year_to": 2021
+    },
+    {
+     "make": "Toyota",
+     "model": "RAV4 Hybrid",
+     "year_from": 2019,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_RAV4_TSS2_2022",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "year_from": 2022,
+     "year_to": 2022
+    },
+    {
+     "make": "Toyota",
+     "model": "RAV4 Hybrid",
+     "year_from": 2022,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_RAV4_TSS2_2023",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "RAV4",
+     "year_from": 2023,
+     "year_to": 2025
+    },
+    {
+     "make": "Toyota",
+     "model": "RAV4 Hybrid",
+     "year_from": 2023,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_RAV4_PRIME",
+   "config": "ToyotaSecOCPlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "RAV4 Prime",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "toyota_secoc_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_secoc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_YARIS",
+   "config": "ToyotaSecOCPlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Yaris (Non-US only) 2020,",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "toyota_secoc_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_secoc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_MIRAI",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Mirai",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_SIENNA",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Sienna",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "TOYOTA_SIENNA_4TH_GEN",
+   "config": "ToyotaSecOCPlatformConfig",
+   "cars": [
+    {
+     "make": "Toyota",
+     "model": "Sienna",
+     "year_from": 2021,
+     "year_to": 2026
+    }
+   ],
+   "dbc": "toyota_secoc_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_secoc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_CTH",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "CT Hybrid",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "toyota_new_mc_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_new_mc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_ES",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "ES",
+     "year_from": 2017,
+     "year_to": 2018
+    },
+    {
+     "make": "Lexus",
+     "model": "ES Hybrid",
+     "year_from": 2017,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "toyota_new_mc_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_new_mc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_ES_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "ES",
+     "year_from": 2019,
+     "year_to": 2025
+    },
+    {
+     "make": "Lexus",
+     "model": "ES Hybrid",
+     "year_from": 2019,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_IS",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "IS",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_IS_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "IS",
+     "year_from": 2022,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_NX",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "NX",
+     "year_from": 2018,
+     "year_to": 2019
+    },
+    {
+     "make": "Lexus",
+     "model": "NX Hybrid",
+     "year_from": 2018,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_NX_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "NX",
+     "year_from": 2020,
+     "year_to": 2021
+    },
+    {
+     "make": "Lexus",
+     "model": "NX Hybrid",
+     "year_from": 2020,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_LC_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "LC",
+     "year_from": 2024,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_RC",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "RC",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_RC_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "RC",
+     "year_from": 2023,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_RX",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "RX",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Lexus",
+     "model": "RX",
+     "year_from": 2017,
+     "year_to": 2019
+    },
+    {
+     "make": "Lexus",
+     "model": "RX Hybrid",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Lexus",
+     "model": "RX Hybrid",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "toyota_tnga_k_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_tnga_k_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_RX_TSS2",
+   "config": "ToyotaTSS2PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "RX",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Lexus",
+     "model": "RX Hybrid",
+     "year_from": 2020,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_tss2_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_GS_F",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "GS F",
+     "year_from": 2016,
+     "year_to": 2016
+    }
+   ],
+   "dbc": "toyota_new_mc_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_new_mc_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "toyota",
+   "platform": "LEXUS_LS",
+   "config": "PlatformConfig",
+   "cars": [
+    {
+     "make": "Lexus",
+     "model": "LS",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "toyota_nodsu_pt_generated",
+   "dbc_extra": [
+    "toyota_adas"
+   ],
+   "generated_dbc": [
+    "toyota_nodsu_pt_generated"
+   ]
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_ARTEON_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Arteon",
+     "year_from": 2018,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Arteon R",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Arteon eHybrid",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Arteon Shooting Brake",
+     "year_from": 2020,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "CC",
+     "year_from": 2018,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_ATLAS_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Atlas",
+     "year_from": 2018,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Atlas Cross Sport",
+     "year_from": 2020,
+     "year_to": 2022
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Teramont",
+     "year_from": 2018,
+     "year_to": 2022
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Teramont Cross Sport",
+     "year_from": 2021,
+     "year_to": 2022
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Teramont X",
+     "year_from": 2021,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_CADDY_MK3",
+   "config": "VolkswagenPQPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Caddy",
+     "year_from": 2019,
+     "year_to": 2019
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Caddy Maxi",
+     "year_from": 2019,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "vw_pq",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_CRAFTER_MK2",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Crafter",
+     "year_from": 2017,
+     "year_to": 2024
+    },
+    {
+     "make": "Volkswagen",
+     "model": "e-Crafter",
+     "year_from": 2018,
+     "year_to": 2024
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Grand California",
+     "year_from": 2019,
+     "year_to": 2024
+    },
+    {
+     "make": "MAN",
+     "model": "TGE",
+     "year_from": 2017,
+     "year_to": 2024
+    },
+    {
+     "make": "MAN",
+     "model": "eTGE",
+     "year_from": 2020,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_GOLF_MK7",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "e-Golf",
+     "year_from": 2014,
+     "year_to": 2020
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf",
+     "year_from": 2015,
+     "year_to": 2020
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf Alltrack",
+     "year_from": 2015,
+     "year_to": 2019
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf GTD",
+     "year_from": 2015,
+     "year_to": 2020
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf GTE",
+     "year_from": 2015,
+     "year_to": 2020
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf GTI",
+     "year_from": 2015,
+     "year_to": 2021
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf R",
+     "year_from": 2015,
+     "year_to": 2019
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Golf SportsVan",
+     "year_from": 2015,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_ID4_MK1",
+   "config": "VolkswagenMEBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "ID.4",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_meb_generated",
+   "dbc_extra": [
+    "vw_meb_2024_generated"
+   ],
+   "generated_dbc": [
+    "vw_meb_generated",
+    "vw_meb_2024_generated"
+   ]
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_ID4_MK2",
+   "config": "VolkswagenMEBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "ID.4",
+     "year_from": 2024,
+     "year_to": 2025
+    }
+   ],
+   "dbc": "vw_meb_generated",
+   "dbc_extra": [
+    "vw_meb_2024_generated"
+   ],
+   "generated_dbc": [
+    "vw_meb_generated",
+    "vw_meb_2024_generated"
+   ]
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_JETTA_MK6",
+   "config": "VolkswagenPQPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Jetta",
+     "year_from": 2015,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "vw_pq",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_JETTA_MK7",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Jetta",
+     "year_from": 2019,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Jetta GLI",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_PASSAT_MK8",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Passat",
+     "year_from": 2015,
+     "year_to": 2022
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Passat Alltrack",
+     "year_from": 2015,
+     "year_to": 2022
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Passat GTE",
+     "year_from": 2015,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_PASSAT_NMS",
+   "config": "VolkswagenPQPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Passat NMS",
+     "year_from": 2017,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "vw_pq",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_POLO_MK6",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Polo",
+     "year_from": 2018,
+     "year_to": 2023
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Polo GTI",
+     "year_from": 2018,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_SHARAN_MK2",
+   "config": "VolkswagenPQPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Sharan",
+     "year_from": 2018,
+     "year_to": 2022
+    },
+    {
+     "make": "SEAT",
+     "model": "Alhambra",
+     "year_from": 2018,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "vw_pq",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_TAOS_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Taos",
+     "year_from": 2022,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_TCROSS_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "T-Cross",
+     "year_from": 2021,
+     "year_to": 2021
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_TIGUAN_MK2",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Tiguan",
+     "year_from": 2018,
+     "year_to": 2024
+    },
+    {
+     "make": "Volkswagen",
+     "model": "Tiguan eHybrid",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_TOURAN_MK2",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Touran",
+     "year_from": 2016,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_TRANSPORTER_T61",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "Caravelle",
+     "year_from": 2020,
+     "year_to": 2020
+    },
+    {
+     "make": "Volkswagen",
+     "model": "California",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "VOLKSWAGEN_TROC_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Volkswagen",
+     "model": "T-Roc",
+     "year_from": 2018,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "AUDI_A3_MK3",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Audi",
+     "model": "A3",
+     "year_from": 2014,
+     "year_to": 2019
+    },
+    {
+     "make": "Audi",
+     "model": "A3 Sportback e-tron",
+     "year_from": 2017,
+     "year_to": 2018
+    },
+    {
+     "make": "Audi",
+     "model": "RS3",
+     "year_from": 2018,
+     "year_to": 2018
+    },
+    {
+     "make": "Audi",
+     "model": "S3",
+     "year_from": 2015,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "AUDI_Q2_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Audi",
+     "model": "Q2",
+     "year_from": 2018,
+     "year_to": 2018
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "AUDI_Q3_MK2",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Audi",
+     "model": "Q3",
+     "year_from": 2019,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "AUDI_Q5_MK1",
+   "config": "VolkswagenMLBPlatformConfig",
+   "cars": [
+    {
+     "make": "Audi",
+     "model": "Q5",
+     "year_from": 2013,
+     "year_to": 2017
+    }
+   ],
+   "dbc": "vw_mlb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "PORSCHE_MACAN_MK1",
+   "config": "VolkswagenMLBPlatformConfig",
+   "cars": [
+    {
+     "make": "Porsche",
+     "model": "Macan",
+     "year_from": 2017,
+     "year_to": 2024
+    }
+   ],
+   "dbc": "vw_mlb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SEAT_ATECA_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "CUPRA",
+     "model": "Ateca",
+     "year_from": 2018,
+     "year_to": 2023
+    },
+    {
+     "make": "SEAT",
+     "model": "Ateca",
+     "year_from": 2016,
+     "year_to": 2023
+    },
+    {
+     "make": "SEAT",
+     "model": "Leon",
+     "year_from": 2014,
+     "year_to": 2020
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "CUPRA_BORN_MK1",
+   "config": "VolkswagenMEBPlatformConfig",
+   "cars": [
+    {
+     "make": "CUPRA",
+     "model": "Born",
+     "year_from": 2021,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_meb_generated",
+   "dbc_extra": [
+    "vw_meb_2024_generated"
+   ],
+   "generated_dbc": [
+    "vw_meb_generated",
+    "vw_meb_2024_generated"
+   ]
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SKODA_FABIA_MK4",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Škoda",
+     "model": "Fabia",
+     "year_from": 2022,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SKODA_KAMIQ_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Škoda",
+     "model": "Kamiq",
+     "year_from": 2021,
+     "year_to": 2023
+    },
+    {
+     "make": "Škoda",
+     "model": "Scala",
+     "year_from": 2020,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SKODA_KAROQ_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Škoda",
+     "model": "Karoq",
+     "year_from": 2019,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SKODA_KODIAQ_MK1",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Škoda",
+     "model": "Kodiaq",
+     "year_from": 2017,
+     "year_to": 2023
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SKODA_OCTAVIA_MK3",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Škoda",
+     "model": "Octavia",
+     "year_from": 2015,
+     "year_to": 2019
+    },
+    {
+     "make": "Škoda",
+     "model": "Octavia RS",
+     "year_from": 2016,
+     "year_to": 2016
+    },
+    {
+     "make": "Škoda",
+     "model": "Octavia Scout",
+     "year_from": 2017,
+     "year_to": 2019
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  },
+  {
+   "brand_module": "volkswagen",
+   "platform": "SKODA_SUPERB_MK3",
+   "config": "VolkswagenMQBPlatformConfig",
+   "cars": [
+    {
+     "make": "Škoda",
+     "model": "Superb",
+     "year_from": 2015,
+     "year_to": 2022
+    }
+   ],
+   "dbc": "vw_mqb",
+   "dbc_extra": [],
+   "generated_dbc": []
+  }
+ ]
+}
