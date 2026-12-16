@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - diag.yaml
   - searxng.yaml   # optional in-cluster search backend; remove this line if you use Brave Search instead
-  # - agents.yaml   # earlier signal-analysis flow; its namespaces do not overlap with diag.yaml
 # Point the placeholder image at your ACR (terraform output acr_login_server):
 images:
   - name: canlab-agents

@@ -1,7 +1,6 @@
 """Generates the Kubernetes manifests: one namespace per agent plus one for the orchestrator.
 
   k8s/diag.yaml    car + CAN frames diagnosis flow (current)
-  k8s/agents.yaml  earlier signal-analysis flow (kept for reference; not referenced by kustomization.yaml)
 
 Run: make manifests   (output is committed so changes stay reviewable)
 """
@@ -25,10 +24,6 @@ DNS_EGRESS = {'to': [{'namespaceSelector': {'matchLabels': {'kubernetes.io/metad
 INTERNET_EGRESS = {'to': [{'ipBlock': {'cidr': '0.0.0.0/0'}}], 'ports': [{'protocol': 'TCP', 'port': 443}, {'protocol': 'TCP', 'port': 4000}]}
 
 FLOWS = {
-    'agents.yaml': {
-        'orchestrator': {'role': 'orchestrator', 'ns': 'orchestrator'},
-        'agents': {'decoder': {}, 'detector': {}, 'analyst': {'llm': True}, 'solutions': {'llm': True}, 'verifier': {}},
-    },
     'diag.yaml': {
         'orchestrator': {'role': 'diag-orchestrator', 'ns': 'diag-orchestrator'},
         # llm: needs the `litellm` secret; search: needs the `search` secret (SEARCH_PROVIDER + SEARXNG_URL or BRAVE_API_KEY)
@@ -47,8 +42,6 @@ def resources_for(role: str, ns: str, *, llm=False, search=False, is_orchestrato
     labels = {'app.kubernetes.io/name': role, 'app.kubernetes.io/part-of': 'canlab-diag'}
     env = [{'name': 'AGENT_ROLE', 'value': role.replace('-', '_')}, {'name': 'PORT', 'value': str(PORT)}]
     env_from = ([{'secretRef': {'name': 'litellm'}}] if llm else []) + ([{'secretRef': {'name': 'search'}}] if search else [])
-    if is_orchestrator and role == 'orchestrator':
-        env += [{'name': 'REPORTS_DIR', 'value': '/reports'}]
     if is_orchestrator and role == 'diag-orchestrator':
         env_from.append({'secretRef': {'name': 'auth', 'optional': True}})  # API_KEY; no auth when the secret is absent
         env.append({'name': 'VEHICLE_URL', 'value': f'http://vehicle.agent-vehicle.svc.cluster.local:{PORT}'})
@@ -66,9 +59,6 @@ def resources_for(role: str, ns: str, *, llm=False, search=False, is_orchestrato
     volumes = [{'name': 'tmp', 'emptyDir': {}}]
     if env_from:
         container['envFrom'] = env_from
-    if is_orchestrator and role == 'orchestrator':
-        container['volumeMounts'].append({'name': 'reports', 'mountPath': '/reports'})
-        volumes.append({'name': 'reports', 'emptyDir': {}})
     egress = [DNS_EGRESS]
     if is_orchestrator:
         egress.append({'to': [ns_selector(n) for n in agent_namespaces], 'ports': [{'protocol': 'TCP', 'port': PORT}]})

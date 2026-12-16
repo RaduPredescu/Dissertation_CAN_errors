@@ -1,5 +1,0 @@
-# Only for an independent state storage stack. Do not commit actual tfvars.
-subscription_id       = "00000000-0000-0000-0000-000000000000"
-location              = "germanywestcentral"
-resource_group_name   = "rg-canlab-tfstate"
-storage_account_name  = "canlabstateunique123" # Globally unique: 3–24 lowercase letters/digits

@@ -7,7 +7,6 @@ import time
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from .profile import ProfileNotFound, load_profile
 
 
 def create_app(role: str, ready_check=None) -> FastAPI:
@@ -25,10 +24,6 @@ def create_app(role: str, ready_check=None) -> FastAPI:
                      (time.perf_counter() - start) * 1000, request.headers.get('x-request-id', '-'))
         return response
 
-    @app.exception_handler(ProfileNotFound)
-    async def profile_missing(_: Request, exc: ProfileNotFound):
-        return JSONResponse(status_code=404, content={'detail': f'unknown profile: {exc.args[0]}'})
-
     @app.get('/healthz')
     def healthz():
         return {'status': 'ok', 'role': role}
@@ -42,9 +37,3 @@ def create_app(role: str, ready_check=None) -> FastAPI:
 
     return app
 
-
-def profile_or_404(profile_id: str):
-    try:
-        return load_profile(profile_id)
-    except ProfileNotFound:
-        raise HTTPException(status_code=404, detail=f'unknown profile: {profile_id}')

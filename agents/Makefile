@@ -9,12 +9,8 @@ run-diag-mock:
 	DEMO_UI=1 LLM_MODE=mock SEARCH_PROVIDER=fixture SEARCH_FIXTURE_FILE=tests/fixtures_search.json scripts/run_local_diag.sh
 run-diag:
 	scripts/run_local_diag.sh
-run-local-mock:
-	LLM_MODE=mock scripts/run_local.sh
-run-local:
-	scripts/run_local.sh
 eval:
-	$(PY) eval/run_eval.py --url http://127.0.0.1:8100
+	$(PY) eval/run_diag_eval.py
 manifests:
 	$(PY) deploy/gen_manifests.py
 validate-manifests:
@@ -31,4 +27,4 @@ deploy:
 gen-dbc-frames:
 	$(PY) -m candiag.vehicle.framegen --scenario all
 
-.PHONY: gen-dbc-frames manifests validate-manifests secrets image deploy run-diag-mock run-diag test run-local-mock run-local eval
+.PHONY: gen-dbc-frames manifests validate-manifests secrets image deploy run-diag-mock run-diag test eval

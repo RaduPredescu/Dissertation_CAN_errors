@@ -77,6 +77,3 @@ LiteLLM reachability: the agents may connect to any address on TCP 443 or 4000. 
 - Forum content is untrusted and may be wrong; the validator guarantees grounding (citations, hosts, codes, unsafe-advice patterns), not correctness. Safety-critical items are flagged.
 - Search provider APIs (SearXNG JSON, Brave) are implemented from their documented shapes and tested against mocks only — not against live services.
 - Unit tests cover the real LLM/search client code against local fake servers over HTTP, but never a real model: quality and your actual LiteLLM/SearXNG behaviour are untested. Search runs through snippets only (threads are not fetched).
-
-## Earlier signal-analysis flow
-`decoder`, `detector`, `analyst`, `solutions`, `verifier`, `orchestrator` (+ `profiles/`, `eval/`, and `deploy/k8s/agents.yaml`) analyse simulator telemetry against vehicle profiles. They are not used by the flow above and are kept until you decide whether to remove them.
