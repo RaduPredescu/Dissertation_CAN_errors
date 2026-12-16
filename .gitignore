@@ -12,3 +12,4 @@ crash.*.log
 *.log
 *.hcl
 *.dbc
+tfplan
