@@ -1,0 +1,26 @@
+# Optional: these values can also be passed as -var flags. DO NOT COMMIT a real terraform.tfvars.
+# The resource group rg-<project>-<environment> must already exist (it also holds the state storage account);
+# its location is used for every resource.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+acr_name        = "canlabtiguanunique123" # Globally unique, lowercase/numeric, 5–50 chars
+
+project      = "canlab"
+environment  = "dev"
+acr_sku      = "Basic"
+aks_sku_tier = "Free"
+node_count   = 1
+node_vm_size = "Standard_D2as_v5"
+
+# Optional overrides (defaults shown). With the committed defaults you do not need a tfvars file at all:
+# pass -var flags instead (see the commands in the chat/README of your choice).
+# aks_network_policy = "cilium"   # azure | calico | cilium | null (agents' NetworkPolicies need an engine)
+# vnet_address_space = ["10.10.0.0/16"]
+# aks_subnet_prefix  = "10.10.0.0/22"
+# pod_cidr           = "192.168.0.0/16"
+# service_cidr       = "10.200.0.0/16"
+# dns_service_ip     = "10.200.0.10"
+
+tags = {
+  workload = "dissertation"
+  stage    = "research"
+}
