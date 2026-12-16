@@ -17,6 +17,8 @@ car + frames ─► canfilter ─► forum-a ─┐
 | symptoms | `agent-symptoms` | yes | When nothing is found: asks the client targeted questions, then searches all forums from the answers |
 | validator | `agent-validator` | judge only | Drops uncited/foreign-source/unsafe/invented-code content, merges A+B (marks what both found), optional LLM relevance check |
 | vehicle (optional) | `agent-vehicle` | fallback only | Car make/model/year -> platform + signal map (DBC) from vendored opendbc (MIT). `trusted` only for a model+year the catalog lists; otherwise the closest platform is reported as unverified. Orchestrator calls it when `VEHICLE_URL` is set; failures never block a diagnosis. Rebuild the catalog with `scripts/build_vehicle_catalog.py <opendbc checkout>` |
+| web-ui | `web-ui` | no | Serves the single-page app (`candiag/web_ui/index.html`) with its API base and CSP; production mode hides the demo banner and simulator picker |
+| api-gateway | `web-api` | no | Public API: forwards an allow-list of routes (`/api/v1/...`) to the orchestrator, adds the orchestrator key server-side, optional `PUBLIC_API_KEY`, body-size limit. The only caller the orchestrator accepts |
 | formatter | `agent-formatter` | no | Page model v1.0 (JSON, plain text) + escaped HTML fragment; en/ro |
 | diag-orchestrator | `diag-orchestrator` | no | Runs the flow, keeps the symptoms session |
 
@@ -52,6 +54,14 @@ make run-diag-mock      # no LLM/search keys: rule-based stand-ins + tests/fixtu
 # real: export LITELLM_BASE_URL LITELLM_API_KEY LLM_MODEL SEARCH_PROVIDER=searxng SEARXNG_URL=...   then: make run-diag
 ```
 Forum domains are in [candiag/forum/forums.yaml](candiag/forum/forums.yaml) — starting defaults, verify them for your cars.
+
+## Public web front (UI + API gateway)
+
+```
+browser ──► ingress (AKS application routing, public IP) ──┬─ /     ► web-ui      (static page)
+                                                            └─ /api  ► api-gateway ──► diag-orchestrator ──► agents
+```
+Terraform enables the ingress (`enable_web_app_routing`, default true); `deploy/k8s/web.yaml` holds the two workloads and their ingresses. NetworkPolicies let only the ingress controller reach the UI and gateway, and only the gateway reach the orchestrator. After `make deploy`, the public address is `kubectl get svc -n app-routing-system` (EXTERNAL-IP of the controller service); open `http://<ip>/`. It is **HTTP only**: add a domain and a certificate before sharing it. `PUBLIC_API_KEY=generate deploy/create_secrets.sh` requires a key on the diagnosis routes (the UI has an API key field); without it anyone who finds the IP can run diagnoses and spend LLM tokens. Locally, `make run-diag-mock` also starts the UI on :8209 and the gateway on :8208.
 
 ## Deploy to AKS (nothing here runs automatically)
 The Azure foundation (resource group, VNet, ACR, AKS) is in [../infra/](../infra/) and is applied once, separately. This folder deploys the agents onto it.

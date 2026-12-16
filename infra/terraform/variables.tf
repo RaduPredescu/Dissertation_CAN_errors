@@ -118,6 +118,12 @@ variable "dns_service_ip" {
   default     = "10.200.0.10"
 }
 
+variable "enable_web_app_routing" {
+  description = "Enable the managed NGINX ingress (AKS application routing add-on) that exposes the web UI and API gateway. Adds one public load balancer IP."
+  type        = bool
+  default     = true
+}
+
 variable "manage_role_assignments" {
   description = "Create the two role assignments (Network Contributor on the node subnet for the cluster identity, AcrPull on the registry for the kubelet) in Terraform. Set to false if you cannot create role assignments; an administrator then creates them once, outside Terraform."
   type        = bool

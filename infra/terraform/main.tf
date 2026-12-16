@@ -37,6 +37,7 @@ module "aks" {
   service_cidr        = var.service_cidr
   dns_service_ip      = var.dns_service_ip
 
+  enable_web_app_routing  = var.enable_web_app_routing
   manage_role_assignments = var.manage_role_assignments
   tags                    = local.common_tags
 }

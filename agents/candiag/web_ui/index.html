@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="api-base" content="">
+<meta name="ui-mode" content="demo">
 <title>candiag · CAN diagnostics</title>
 <style>
 :root{
@@ -124,7 +126,7 @@ pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;
 <div class="top">
   <div class="logo">c</div>
   <div><h1>candiag</h1><small>CAN trouble-code diagnostics</small></div>
-  <span class="pill" title="No LLM and no web search are used. Forum results come from a local fixture file: titles are marked [fixture] and the links are not real threads. Simulator frames are synthetic.">Demo data · fixtures, no LLM</span>
+  <span class="pill" id="pill" title="No LLM and no web search are used. Forum results come from a local fixture file: titles are marked [fixture] and the links are not real threads. Simulator frames are synthetic.">Demo data · fixtures, no LLM</span>
 </div>
 
 <div class="wrap">
@@ -142,7 +144,7 @@ pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;
     <div class="sep"></div>
     <h2>CAN frames</h2>
     <label class="f">Example<select id="preset"></select></label>
-    <label class="f">Simulator scenario (VW Tiguan 2025)<select id="sim"><option value="">None</option></select></label>
+    <label class="f" id="simbox">Simulator scenario (VW Tiguan 2025)<select id="sim"><option value="">None</option></select></label>
     <div class="drop" id="drop"><span>Drop a candump <code>.log</code> here, or</span><button type="button" id="pick">Choose file</button><input type="file" id="file" accept=".log,.txt,.asc,text/plain" hidden aria-label="Upload CAN log file"></div>
     <label class="f">candump lines, one per line<textarea id="frames" spellcheck="false"></textarea></label>
     <p class="vline" id="vline" aria-live="polite"></p>
@@ -173,11 +175,15 @@ const PRESETS = {
  'No diagnostic frames (asks about symptoms)': ['(0.5) can0 123#1122334455667788','(0.6) can0 2A0#0000000000000000'],
 };
 const $ = id => document.getElementById(id);
+const meta = n => document.querySelector(`meta[name=${n}]`).content;
+const API = meta('api-base').replace(/\/$/, '');   // '' = same origin as this page; '/api' behind the ingress
+const DEMO = meta('ui-mode') === 'demo';            // demo mode: fixtures banner + simulator scenarios
 let extraIds = [];
 for (const k of Object.keys(PRESETS)) $('preset').add(new Option(k, k));
 const load = () => $('frames').value = PRESETS[$('preset').value].join('\n');
 $('preset').onchange = () => { extraIds = []; $('sim').value = ''; load(); validate(); }; load();
-fetch('/demo/scenarios').then(r => r.json()).then(list => list.forEach(n => $('sim').add(new Option(n.replace(/_/g, ' '), n)))).catch(() => {});
+if (DEMO) fetch('/demo/scenarios').then(r => r.json()).then(list => list.forEach(n => $('sim').add(new Option(n.replace(/_/g, ' '), n)))).catch(() => {});
+else { $('pill').hidden = true; $('simbox').hidden = true; }
 const LINE = /^(?:\(\s*[\d.]+\s*\)\s+\S+\s+)?([0-9A-Fa-f]{1,8})##?(R\d?|[0-9A-Fa-f]*)$|^\S+\s+([0-9A-Fa-f]{1,8})\s+\[\d+\]\s+(?:[0-9A-Fa-f]{2}\s*)+$|^([0-9A-Fa-f]{3}|[0-9A-Fa-f]{8})\s+(?:[0-9A-Fa-f]{2}\s*)+$/;
 function validate() {
   let total = 0, comments = 0, bad = 0, diag = 0;
@@ -272,7 +278,7 @@ function refreshInfo() {
     try {
       const q = new URLSearchParams({make: c.make, model: c.model});
       if (/^\d{4}$/.test(c.year)) q.set('year', c.year);
-      const r = await fetch('/v1/vehicles/match?' + q);
+      const r = await fetch(API + '/v1/vehicles/match?' + q);
       if (!r.ok) throw new Error(r.status);
       const m = await r.json();
       if (seq !== infoSeq) return;
@@ -289,7 +295,7 @@ $('model').onchange = () => { fillYears(); syncOther(); refreshInfo(); };
 $('year').onchange = () => { syncOther(); refreshInfo(); };
 ['make_x', 'model_x', 'year_x'].forEach(id => $(id).oninput = refreshInfo);
 (async () => {
-  try { TREE = (await (await fetch('/v1/vehicles')).json()).vehicles || {}; } catch { TREE = {}; }
+  try { TREE = (await (await fetch(API + '/v1/vehicles')).json()).vehicles || {}; } catch { TREE = {}; }
   fillMakes();
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('candiag.car')); } catch {}
@@ -298,7 +304,7 @@ $('year').onchange = () => { syncOther(); refreshInfo(); };
 })();
 
 async function post(path, body) {
-  const r = await fetch(path, {method:'POST', headers:{'content-type':'application/json', ...($('apikey').value ? {'X-API-Key': $('apikey').value} : {})}, body: JSON.stringify(body)});
+  const r = await fetch(API + path, {method:'POST', headers:{'content-type':'application/json', ...($('apikey').value ? {'X-API-Key': $('apikey').value} : {})}, body: JSON.stringify(body)});
   const data = await r.json();
   if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail));
   return data;

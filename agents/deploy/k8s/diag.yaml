@@ -1096,7 +1096,9 @@ spec:
   - Egress
   ingress:
   - from:
-    - namespaceSelector: {}
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: web-api
     ports:
     - protocol: TCP
       port: 8080

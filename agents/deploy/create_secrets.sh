@@ -5,7 +5,8 @@
 #   export LITELLM_BASE_URL=https://<litellm-host>/v1   LITELLM_API_KEY=...   LLM_MODEL=<alias>
 #   export SEARCH_PROVIDER=searxng        # default; uses the in-cluster SearXNG from searxng.yaml
 #   #   or: export SEARCH_PROVIDER=brave BRAVE_API_KEY=...
-#   export API_KEY=generate               # optional: protect the orchestrator (or set your own value)
+#   export API_KEY=generate               # optional: protect the orchestrator; the API gateway gets the same key
+#   export PUBLIC_API_KEY=generate        # optional: require this key (X-API-Key) on the public API gateway
 #   deploy/create_secrets.sh
 #
 # Optional per-agent model aliases: FORUM_A_MODEL FORUM_B_MODEL SYMPTOMS_MODEL VALIDATOR_MODEL.
@@ -58,11 +59,20 @@ if [[ "$SEARCH_PROVIDER" == searxng ]]; then
   fi
 fi
 
+GATEWAY=()
 if [[ -n "${API_KEY:-}" ]]; then
-  if [[ "$API_KEY" == generate ]]; then API_KEY="$(openssl rand -hex 24)"; GENERATED=1; fi
+  if [[ "$API_KEY" == generate ]]; then API_KEY="$(openssl rand -hex 24)"; fi
   printf 'API_KEY=%s\n' "$API_KEY" | put_secret diag-orchestrator auth
-  if [[ "${GENERATED:-}" == 1 ]]; then
-    echo "generated API key (shown once; clients send it as the X-API-Key header): $API_KEY"
+  GATEWAY+=("ORCHESTRATOR_API_KEY=$API_KEY")   # the gateway authenticates to the orchestrator with it; clients never see it
+fi
+if [[ -n "${PUBLIC_API_KEY:-}" ]]; then
+  if [[ "$PUBLIC_API_KEY" == generate ]]; then PUBLIC_API_KEY="$(openssl rand -hex 24)"; GENERATED_PUBLIC=1; fi
+  GATEWAY+=("PUBLIC_API_KEY=$PUBLIC_API_KEY")
+fi
+if [[ ${#GATEWAY[@]} -gt 0 ]]; then
+  printf '%s\n' "${GATEWAY[@]}" | put_secret web-api gateway
+  if [[ "${GENERATED_PUBLIC:-}" == 1 ]]; then
+    echo "generated public API key (shown once; the UI has an API key field, other clients send X-API-Key): $PUBLIC_API_KEY"
   fi
 fi
 echo "done. Restart pods that started before their secret existed: kubectl rollout restart deploy -n <namespace> <name>"

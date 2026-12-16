@@ -21,6 +21,11 @@ variable "network_policy" {
     error_message = "network_policy must be null, azure, calico or cilium."
   }
 }
+variable "enable_web_app_routing" {
+  description = "Enable the managed NGINX ingress controller (AKS application routing add-on)."
+  type        = bool
+  default     = true
+}
 variable "manage_role_assignments" {
   description = "Create the Network Contributor assignment on the node subnet for the control-plane identity."
   type        = bool

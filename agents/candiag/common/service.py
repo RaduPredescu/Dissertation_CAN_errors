@@ -9,10 +9,11 @@ from fastapi.responses import JSONResponse
 
 
 
-def create_app(role: str, ready_check=None) -> FastAPI:
+def create_app(role: str, ready_check=None, public: bool = False) -> FastAPI:
     logging.basicConfig(level=os.environ.get('LOG_LEVEL', 'INFO'),
                         format=f'%(asctime)s {role} %(levelname)s %(message)s')
-    app = FastAPI(title=f'candiag-{role}', version='0.1.0')
+    # public=True: no /docs, /redoc or /openapi.json on services reachable from the internet
+    app = FastAPI(title=f'candiag-{role}', version='0.1.0', **({'docs_url': None, 'redoc_url': None, 'openapi_url': None} if public else {}))
     log = logging.getLogger(role)
 
     @app.middleware('http')

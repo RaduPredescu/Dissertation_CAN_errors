@@ -43,6 +43,15 @@ resource "azurerm_kubernetes_cluster" "this" {
     identity_ids = [azurerm_user_assigned_identity.control_plane.id]
   }
 
+  # Managed NGINX ingress controller (ingress class webapprouting.kubernetes.azure.com) with a public load balancer IP.
+  # No DNS zone is bound: add dns_zone_ids later when a domain exists.
+  dynamic "web_app_routing" {
+    for_each = var.enable_web_app_routing ? [1] : []
+    content {
+      dns_zone_ids = []
+    }
+  }
+
   network_profile {
     network_plugin      = "azure"
     network_plugin_mode = "overlay"

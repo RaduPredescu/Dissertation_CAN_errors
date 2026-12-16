@@ -130,8 +130,8 @@ def get_session(session_id: str):
 
 @app.get('/demo', response_class=HTMLResponse, include_in_schema=False)
 def demo():
-    """Local demo page (agents/demo/index.html). Disabled unless DEMO_UI=1; not shipped in the container image."""
-    page = Path(__file__).resolve().parents[2] / 'demo' / 'index.html'
+    """Local demo page (candiag/web_ui/index.html, demo mode). Disabled unless DEMO_UI=1."""
+    page = Path(__file__).resolve().parents[1] / 'web_ui' / 'index.html'
     if os.environ.get('DEMO_UI') != '1' or not page.is_file():
         raise HTTPException(status_code=404, detail='demo disabled')
     return page.read_text(encoding='utf-8')
