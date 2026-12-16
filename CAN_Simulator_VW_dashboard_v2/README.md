@@ -114,3 +114,7 @@ cd dashboard_web && npm run build
 - LangGraph multi-agent orchestration and deployment in AKS
 
 **Status:** The simulator, deterministic diagnostics, FastAPI and React dashboard work locally; MCP/AI/AKS are future work.
+
+
+## Diagnostic sessions (trouble-code reads)
+`python -m tiguan_sim.diag_sim [--scenario NAME|all]` adds `output/observations/<scenario>/diag_candump.log` (normal traffic plus a simulated tester session: OBD-II modes 03/07/0A on 0x7DF, UDS `19 02` per ECU, ISO-TP multi-frame responses with flow control) and an evaluation-only `output/evaluation/<scenario>/expected_dtcs.json`. It reads the scenario's existing `candump.log`, so run `python -m tiguan_sim --scenario all` first. Codes marked `illustrative` and non-OBD-II ECU ids (ABS 0x713/0x77D, AWD 0x7E2/0x7EA) are placeholders, not Tiguan 2025 data. In the `compound` scenario the ABS ECU is offline and never answers.

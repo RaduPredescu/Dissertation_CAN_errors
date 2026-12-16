@@ -1,0 +1,82 @@
+# candiag — multi-agent CAN diagnostics on Kubernetes
+
+Input: **car model + CAN frames**. Output: a diagnosis page (JSON model + HTML fragment).
+
+```
+car + frames ─► canfilter ─► forum-a ─┐
+                 (DTC codes)  forum-b ─┴► validator ─► formatter ─► page
+                     │                       ▲
+                     └─ no code / unresolved ─► symptoms ─► (client answers) ─► symptoms ─┘
+```
+
+| Agent | Namespace | LLM | Role |
+| --- | --- | --- | --- |
+| canfilter | `agent-canfilter` | no | Keeps diagnostic responses (OBD-II 03/07/0A, UDS 0x19 0x02), reassembles ISO-TP, decodes DTCs → `P0133` etc. (with a short description for common generic codes). Finds ECUs on non-standard ids by pairing tester requests with answers. Discards all other traffic |
+| forum-a | `agent-forum-a` | yes | Searches **brand/enthusiast** forums for the car's make; explains the code and extracts solutions with citations |
+| forum-b | `agent-forum-b` | yes | Same, over **general** automotive communities |
+| symptoms | `agent-symptoms` | yes | When nothing is found: asks the client targeted questions, then searches all forums from the answers |
+| validator | `agent-validator` | judge only | Drops uncited/foreign-source/unsafe/invented-code content, merges A+B (marks what both found), optional LLM relevance check |
+| vehicle (optional) | `agent-vehicle` | fallback only | Car make/model/year -> platform + signal map (DBC) from vendored opendbc (MIT). `trusted` only for a model+year the catalog lists; otherwise the closest platform is reported as unverified. Orchestrator calls it when `VEHICLE_URL` is set; failures never block a diagnosis. Rebuild the catalog with `scripts/build_vehicle_catalog.py <opendbc checkout>` |
+| formatter | `agent-formatter` | no | Page model v1.0 (JSON, plain text) + escaped HTML fragment; en/ro |
+| diag-orchestrator | `diag-orchestrator` | no | Runs the flow, keeps the symptoms session |
+
+## API (orchestrator)
+Optional auth: set the `API_KEY` environment variable and clients must send `X-API-Key` (health probes and the demo page are unaffected). Forum results are cached in memory per car, code and language (`FORUM_CACHE_TTL_S`, default 6 h, `0` disables).
+
+- `POST /v1/diagnose` `{car:{make,model,year?,engine?}, frames:[...]|candump:"...", language:"en"|"ro"}` — frames are candump lines (`(ts) can0 7E8#0643010133`) or `{id, data, t_s?}`.
+- `status` in the response: `complete`, `needs_input` (page contains a `questions` section and `session_id`), `no_solution`.
+- `POST /v1/diagnose/{session_id}/answers` `{answers:[{question_id, answer}], free_text?}` → final page. `GET /v1/diagnose/{session_id}` re-fetches the last page.
+- Every string in `page` is plain text — render as text. `html` is already escaped.
+
+## Simulated diagnostic sessions (VW Tiguan III 2025)
+`CAN_Simulator_VW_dashboard_v2` can replay a workshop tester reading codes (OBD-II modes 03/07/0A, UDS 0x19 0x02, ISO-TP multi-frame, flow control) on top of each scenario's normal traffic:
+```bash
+cd ../CAN_Simulator_VW_dashboard_v2 && ../agents/.venv/bin/python -m tiguan_sim.diag_sim     # writes output/observations/<scenario>/diag_candump.log (+ evaluation/.../expected_dtcs.json)
+```
+ABS answers on 0x77D, outside the default OBD-II window; it is found automatically because the tester request precedes the answer (you can still pass `extra_response_ids: [2013]`). Codes C101B and P1800 are illustrative and will not be found on forums (that exercises the symptoms path). In the demo UI pick a scenario in the *Simulator scenario* list.
+
+Score the flow against the simulator's ground truth (stack running, e.g. `make run-diag-mock`):
+```bash
+.venv/bin/python eval/run_diag_eval.py --url http://127.0.0.1:8200   # code recovery precision/recall; no extra response ids passed
+```
+
+## Frames in the real VW layout (DBC-driven)
+
+`make gen-dbc-frames` encodes the simulator's telemetry with the real `vw_mqb.dbc` (real IDs, byte layouts, scales; ESP_21 also gets the published VW CRC and a rolling counter) and writes **new** files next to the simulator output: `dbc_candump.log`, `dbc_diag_candump.log` (adds the simulated tester session) and `evaluation/<scenario>/dbc_generation.json`. Carried: wheel speeds, vehicle speed, RPM, coolant, gear, ABS silence. Not carried (no signal in this DBC): battery voltage, DPF, EGR, DSG temperature, AWD, so those faults appear only as diagnostic codes. Cycle times are assumed and the layout is verified for Tiguan 2018-24, not the 2025 car. Synthetic: never replay onto a vehicle bus.
+
+## Run locally (tests need no network)
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+make test
+make run-diag-mock      # no LLM/search keys: rule-based stand-ins + tests/fixtures_search.json; demo UI at http://127.0.0.1:8200/demo
+# real: export LITELLM_BASE_URL LITELLM_API_KEY LLM_MODEL SEARCH_PROVIDER=searxng SEARXNG_URL=...   then: make run-diag
+```
+Forum domains are in [candiag/forum/forums.yaml](candiag/forum/forums.yaml) — starting defaults, verify them for your cars.
+
+## Deploy to AKS (nothing here runs automatically)
+The Azure foundation (resource group, VNet, ACR, AKS) is in [../infra/](../infra/) and is applied once, separately. This folder deploys the agents onto it.
+`deploy/k8s/diag.yaml` and `searxng.yaml` are generated by `make manifests`. Pods are non-root with a read-only filesystem and NetworkPolicies (enforced only if the cluster has a policy engine, see `aks_network_policy` in `infra/terraform`). Keep the orchestrator at **1 replica** (in-memory sessions).
+```bash
+az aks get-credentials -g rg-canlab-dev -n aks-canlab-dev
+make image ACR=<acr_name> TAG=<tag>            # az acr build, no local Docker needed
+
+export LITELLM_BASE_URL=https://<litellm-host>/v1 LITELLM_API_KEY=... LLM_MODEL=<alias>
+export SEARCH_PROVIDER=searxng API_KEY=generate  # or brave + BRAVE_API_KEY; API_KEY is optional
+make secrets                                    # creates the namespaces + secrets; values never touch a file or command line
+make deploy ACR=<acr_name> TAG=<tag>
+
+kubectl -n diag-orchestrator port-forward svc/diag-orchestrator 8200:8080
+curl -s -H "X-API-Key: $KEY" localhost:8200/v1/status    # readiness + a live LLM call per LLM agent
+```
+`/v1/status` reports `ok: true` only when every agent is ready and each LLM agent completed a real call with your key and model alias. An agent whose secret is missing or incomplete reports not-ready. If you use Brave Search, remove `searxng.yaml` from `deploy/k8s/kustomization.yaml`.
+LiteLLM reachability: the agents may connect to any address on TCP 443 or 4000. If your LiteLLM listens elsewhere or runs inside the cluster, adjust the egress rules in `deploy/gen_manifests.py`.
+
+## Limits
+- A raw frame does not contain "P0133"; codes only exist in diagnostic **responses**. If the capture has none, the flow goes to the symptoms questions.
+- ISO-TP: normal/fixed addressing only. Automatic ECU-id discovery needs timestamps and a tester request within 0.5 s before the answer. UDS 3-byte DTCs are shown in SAE format; VAG 5-digit codes are not translated. DTC byte-count handling tolerates a missing count byte heuristically.
+- Forum content is untrusted and may be wrong; the validator guarantees grounding (citations, hosts, codes, unsafe-advice patterns), not correctness. Safety-critical items are flagged.
+- Search provider APIs (SearXNG JSON, Brave) are implemented from their documented shapes and tested against mocks only — not against live services.
+- Unit tests cover the real LLM/search client code against local fake servers over HTTP, but never a real model: quality and your actual LiteLLM/SearXNG behaviour are untested. Search runs through snippets only (threads are not fetched).
+
+## Earlier signal-analysis flow
+`decoder`, `detector`, `analyst`, `solutions`, `verifier`, `orchestrator` (+ `profiles/`, `eval/`, and `deploy/k8s/agents.yaml`) analyse simulator telemetry against vehicle profiles. They are not used by the flow above and are kept until you decide whether to remove them.

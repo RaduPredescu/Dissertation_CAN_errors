@@ -1,0 +1,14 @@
+# Domains searched by the forum agents. These are starting defaults: verify and adjust them for your target cars.
+# Agent A searches brand/enthusiast forums chosen by the car's make; agent B searches general automotive communities.
+brand_forums:
+  volkswagen: [vwvortex.com, tdiclub.com]
+  audi: [audizine.com, vwvortex.com]
+  skoda: [briskoda.net]
+  bmw: [bimmerpost.com, bimmerforums.com]
+  mercedes: [benzworld.org, mbworld.org]
+  toyota: [toyotanation.com]
+  lexus: [clublexus.com]
+  honda: [honda-tech.com]
+general_forums:
+  - reddit.com
+  - mechanics.stackexchange.com

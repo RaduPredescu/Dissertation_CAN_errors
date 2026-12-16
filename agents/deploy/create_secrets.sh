@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Creates the Kubernetes secrets the agents need. Values come from environment variables and are streamed to kubectl on
+# stdin: they are never written to a file or placed on a command line. Safe to re-run (secrets are updated in place).
+#
+#   export LITELLM_BASE_URL=https://<litellm-host>/v1   LITELLM_API_KEY=...   LLM_MODEL=<alias>
+#   export SEARCH_PROVIDER=searxng        # default; uses the in-cluster SearXNG from searxng.yaml
+#   #   or: export SEARCH_PROVIDER=brave BRAVE_API_KEY=...
+#   export API_KEY=generate               # optional: protect the orchestrator (or set your own value)
+#   deploy/create_secrets.sh
+#
+# Optional per-agent model aliases: FORUM_A_MODEL FORUM_B_MODEL SYMPTOMS_MODEL VALIDATOR_MODEL.
+# Needs: kubectl pointed at the cluster (az aks get-credentials ...).
+set -euo pipefail
+
+need() { [[ -n "${!1:-}" ]] || { echo "error: $1 is not set" >&2; exit 1; }; }
+need LITELLM_BASE_URL; need LITELLM_API_KEY; need LLM_MODEL
+SEARCH_PROVIDER="${SEARCH_PROVIDER:-searxng}"
+case "$SEARCH_PROVIDER" in
+  searxng) SEARXNG_URL="${SEARXNG_URL:-http://searxng.search.svc.cluster.local:8080}" ;;
+  brave)   need BRAVE_API_KEY ;;
+  *) echo "error: SEARCH_PROVIDER must be searxng or brave" >&2; exit 1 ;;
+esac
+case "$LITELLM_BASE_URL" in https://*|http://*) ;; *) echo "error: LITELLM_BASE_URL must start with http(s)://" >&2; exit 1 ;; esac
+
+# </dev/null: this helper runs inside pipelines that stream secret data on stdin; it must not read it
+ensure_ns() { kubectl create namespace "$1" --dry-run=client -o yaml </dev/null | kubectl apply -f - >/dev/null; }
+
+# put_secret <namespace> <name>   (key=value lines on stdin)
+put_secret() {
+  ensure_ns "$1"
+  kubectl -n "$1" create secret generic "$2" --from-env-file=/dev/stdin --dry-run=client -o yaml | kubectl apply -f - >/dev/null
+  echo "ok: secret $2 in namespace $1"
+}
+
+declare -A MODEL_VAR=([forum-a]=FORUM_A_MODEL [forum-b]=FORUM_B_MODEL [symptoms]=SYMPTOMS_MODEL [validator]=VALIDATOR_MODEL)
+for agent in forum-a forum-b symptoms validator; do
+  var="${MODEL_VAR[$agent]}"
+  {
+    printf 'LITELLM_BASE_URL=%s\nLITELLM_API_KEY=%s\nLLM_MODEL=%s\n' "$LITELLM_BASE_URL" "$LITELLM_API_KEY" "$LLM_MODEL"
+    if [[ -n "${!var:-}" ]]; then printf '%s=%s\n' "$var" "${!var}"; fi
+  } | put_secret "agent-$agent" litellm
+done
+
+for agent in forum-a forum-b symptoms; do
+  if [[ "$SEARCH_PROVIDER" == brave ]]; then
+    printf 'SEARCH_PROVIDER=brave\nBRAVE_API_KEY=%s\n' "$BRAVE_API_KEY"
+  else
+    printf 'SEARCH_PROVIDER=searxng\nSEARXNG_URL=%s\n' "$SEARXNG_URL"
+  fi | put_secret "agent-$agent" search
+done
+
+if [[ "$SEARCH_PROVIDER" == searxng ]]; then
+  ensure_ns search
+  if kubectl -n search get secret searxng >/dev/null 2>&1; then
+    echo "ok: secret searxng already exists in namespace search (left unchanged)"
+  else
+    printf 'SEARXNG_SECRET=%s\n' "$(openssl rand -hex 32)" | put_secret search searxng
+  fi
+fi
+
+if [[ -n "${API_KEY:-}" ]]; then
+  if [[ "$API_KEY" == generate ]]; then API_KEY="$(openssl rand -hex 24)"; GENERATED=1; fi
+  printf 'API_KEY=%s\n' "$API_KEY" | put_secret diag-orchestrator auth
+  if [[ "${GENERATED:-}" == 1 ]]; then
+    echo "generated API key (shown once; clients send it as the X-API-Key header): $API_KEY"
+  fi
+fi
+echo "done. Restart pods that started before their secret existed: kubectl rollout restart deploy -n <namespace> <name>"

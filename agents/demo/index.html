@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>candiag · CAN diagnostics</title>
+<style>
+:root{
+  --bg:#f4f6fa; --panel:#fff; --panel2:#f8fafc; --line:#e3e8ef; --text:#0f172a; --muted:#64748b;
+  --accent:#2563eb; --accent-ink:#fff; --ok:#16a34a; --warn:#d97706; --need:#2563eb; --bad:#dc2626;
+  --okbg:#e8f7ee; --warnbg:#fdf3e1; --needbg:#e8effd; --badbg:#fde9e9; --code:#0b1220; --codeink:#cde1ff;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1020; --panel:#121a2e; --panel2:#0f172a; --line:#24304a; --text:#e6ecf8; --muted:#8fa0bf;
+  --accent:#5b9bff; --accent-ink:#06101f; --ok:#4ade80; --warn:#fbbf24; --need:#7db2ff; --bad:#f87171;
+  --okbg:#10291c; --warnbg:#2c2210; --needbg:#12233f; --badbg:#2e1416; --code:#070b16; --codeink:#a9c7ff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);}}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{display:flex;align-items:center;gap:14px;padding:14px 28px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#7c3aed);display:grid;place-items:center;color:#fff;font-weight:800}
+.top h1{font-size:17px;margin:0;letter-spacing:.2px}.top small{color:var(--muted);display:block;font-size:12px;margin-top:-2px}
+.pill{margin-left:auto;font-size:12px;background:var(--warnbg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);padding:4px 10px;border-radius:999px;cursor:help}
+.wrap{max-width:1240px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.top{padding:12px 16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.input{padding:18px;position:sticky;top:78px}
+@media (max-width:900px){.input{position:static}}
+.input h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:10px}
+label.f{display:block;font-size:12px;color:var(--muted);margin:0 0 10px}
+input,select,textarea{width:100%;margin-top:4px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent)}
+textarea{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);color:var(--codeink);border-color:transparent;resize:vertical;min-height:150px;white-space:pre}
+.sep{height:1px;background:var(--line);margin:14px 0}
+button.primary{width:100%;padding:11px 14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:15px;cursor:pointer;transition:transform .05s,filter .15s}
+button.primary:hover{filter:brightness(1.08)}button.primary:active{transform:translateY(1px)}button.primary:disabled{opacity:.6;cursor:progress}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.other{margin-top:6px}
+.carinfo{font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:9px;margin:0 0 12px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.carinfo b{font-weight:650}
+.carinfo.ok{background:var(--okbg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.carinfo.warn{background:var(--warnbg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.results{min-height:420px;padding:0;overflow:hidden}
+.trace{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted);align-items:center}
+.trace .step{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.trace .step b{font-weight:600;color:var(--text)}.trace .arrow{opacity:.4}
+.empty{display:grid;place-items:center;text-align:center;padding:90px 30px;color:var(--muted)}
+.empty .big{font-size:42px;margin-bottom:6px}.empty b{color:var(--text);display:block;font-size:17px;margin-bottom:4px}
+.loading{padding:60px 20px;text-align:center;color:var(--muted)}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);margin:0 auto 12px;animation:r 0.8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.err{margin:18px;padding:12px 14px;border-radius:10px;background:var(--badbg);color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+details.raw{margin:0;padding:12px 22px 16px;background:var(--panel2);border-top:1px solid var(--line)}details.raw pre{margin:10px 0 0}details.raw summary{cursor:pointer;color:var(--muted);font-size:13px}
+pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;overflow:auto;max-height:340px;font-size:12px}
+
+/* ---- report fragment produced by the formatter agent ---- */
+.cd-report{padding:0}
+.cd-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cd-head h1{margin:0;font-size:20px}.cd-vehicle{margin:2px 0 0;color:var(--muted);font-size:14px}
+.cd-status{margin:0;display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:13px;padding:7px 13px;border-radius:999px}
+.cd-dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.cd-ok .cd-status{background:var(--okbg);color:var(--ok)}.cd-warning .cd-status{background:var(--warnbg);color:var(--warn)}
+.cd-action_needed .cd-status{background:var(--needbg);color:var(--need)}
+.cd-report section{padding:18px 22px;border-bottom:1px solid var(--line)}
+.cd-report h2{margin:0 0 12px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.cd-report h3{margin:18px 0 8px;font-size:14px}
+.cd-report ul,.cd-report ol{margin:0;padding-left:20px}.cd-report ul[class]{list-style:none;padding:0}
+.cd-codelist li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-bottom:8px;flex-wrap:wrap}
+.cd-code{font:700 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);color:var(--codeink);padding:3px 9px;border-radius:7px;letter-spacing:.04em}
+.cd-desc{flex:1 1 200px;font-size:13.5px}.cd-meta{color:var(--muted);font-size:13px;text-transform:capitalize}.cd-ecu{margin-left:auto;color:var(--muted);font-size:12.5px}
+.cd-diagnosis{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 5%,transparent),transparent 120px)}
+.cd-explanation{margin:0 0 4px;font-size:15px}
+.cd-report li{margin:6px 0}.cd-report ol>li{margin:12px 0;padding-left:4px}
+.cd-report ol>li>ul{margin-top:6px;color:var(--muted);font-size:14px}
+.cd-badge{display:inline-block;font-size:11px;font-weight:650;padding:2px 8px;border-radius:999px;margin-right:8px;text-transform:uppercase;letter-spacing:.04em;vertical-align:1px}
+.cd-l-high{background:var(--badbg);color:var(--bad)}.cd-l-medium{background:var(--warnbg);color:var(--warn)}.cd-l-low,.cd-l-unranked{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.cd-agree{background:var(--okbg);color:var(--ok);text-transform:none;letter-spacing:0;margin-left:8px}
+.cd-refs{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;background:var(--needbg);color:var(--need);padding:1px 7px;border-radius:6px;margin-left:6px}
+.cd-safety{margin:6px 0;padding:8px 11px;background:var(--badbg);color:var(--bad);border-left:3px solid var(--bad);border-radius:6px;font-size:13.5px}
+.cd-sources li{margin:5px 0;font-size:14px}.cd-sources a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor}.cd-sources a:hover{border-bottom-style:solid}
+.cd-unres li{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--warnbg);margin-bottom:8px;color:var(--text)}
+.cd-notes{background:var(--panel2)}.cd-notes ul{color:var(--muted);font-size:13.5px}
+.cd-questions{display:grid;gap:12px}.cd-questions label{display:block;font-weight:550;font-size:14px}
+.cd-questions input[type=text],.cd-questions select{margin-top:6px}
+.cd-questions button{justify-self:start;padding:10px 20px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:650;font-size:14px;cursor:pointer}
+.cd-questions button:disabled{opacity:.6}
+.cd-questions{padding:2px 0}
+.cd-action_needed .cd-questions-wrap{}
+.cd-disclaimer{padding:14px 22px;font-size:12px;color:var(--muted);background:var(--panel2)}
+
+/* ---- additions ---- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;justify-content:space-between;transition:background .15s,border-color .15s}
+.drop.over{background:var(--needbg);border-color:var(--accent)}
+.drop button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}
+.vline{font-size:12px;margin:6px 0 12px;color:var(--muted)}.vline b{color:var(--text)}.vline .bad{color:var(--bad)}
+.summary{display:flex;flex-wrap:wrap;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.stat{flex:1 1 110px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stat b{display:block;font-size:22px;line-height:1.2}.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stat.good b{color:var(--ok)}.stat.warnc b{color:var(--warn)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 22px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.toolbar button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:5px 11px;cursor:pointer;font:inherit;font-size:12.5px}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}.toolbar .sp{margin-left:auto}
+.cd-report section>h2{cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}
+.cd-report section>h2::before{content:"\25BE";font-size:11px;transition:transform .15s}
+.cd-report section.collapsed>h2::before{transform:rotate(-90deg)}
+.cd-report section.collapsed>:not(h2){display:none}
+.cd-report section.collapsed>h2{margin-bottom:0}
+.cd-agent{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:6px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.cd-evidence{flex-basis:100%;font-size:12.5px;color:var(--muted)}.cd-evidence summary{cursor:pointer}
+.cd-evidence ul{margin:6px 0 0;padding:0;list-style:none}.cd-evidence li{display:flex;gap:10px;flex-wrap:wrap;margin:3px 0;border:0;padding:0;background:none}
+.cd-evidence code{font:12px ui-monospace,Menlo,monospace;background:var(--code);color:var(--codeink);padding:1px 7px;border-radius:6px}
+@media print{
+  body{background:#fff;color:#000}.top,.input,.trace,.toolbar,details.raw{display:none!important}
+  .wrap{display:block;margin:0;padding:0}.card{box-shadow:none;border:0}
+  .cd-report section.collapsed>:not(h2){display:block!important}
+}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">c</div>
+  <div><h1>candiag</h1><small>CAN trouble-code diagnostics</small></div>
+  <span class="pill" title="No LLM and no web search are used. Forum results come from a local fixture file: titles are marked [fixture] and the links are not real threads. Simulator frames are synthetic.">Demo data · fixtures, no LLM</span>
+</div>
+
+<div class="wrap">
+  <aside class="card input">
+    <h2>Vehicle</h2>
+    <label class="f">Make<select id="make"></select><input id="make_x" class="other" type="text" maxlength="40" placeholder="Type the make" hidden></label>
+    <label class="f">Model<select id="model"></select><input id="model_x" class="other" type="text" maxlength="60" placeholder="Type the model" hidden></label>
+    <div class="grid2">
+      <label class="f">Year<select id="year"></select><input id="year_x" class="other" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2025" hidden></label>
+      <label class="f">Engine (optional)<input id="engine" type="text" maxlength="60" placeholder="e.g. 2.0 TDI"></label>
+    </div>
+    <p class="carinfo" id="carinfo" aria-live="polite">Choose a vehicle.</p>
+    <label class="f">Language<select id="lang"><option value="en">English</option><option value="ro">Română</option></select></label>
+    <label class="f">API key (only if the server requires one)<input id="apikey" type="password" autocomplete="off"></label>
+    <div class="sep"></div>
+    <h2>CAN frames</h2>
+    <label class="f">Example<select id="preset"></select></label>
+    <label class="f">Simulator scenario (VW Tiguan 2025)<select id="sim"><option value="">None</option></select></label>
+    <div class="drop" id="drop"><span>Drop a candump <code>.log</code> here, or</span><button type="button" id="pick">Choose file</button><input type="file" id="file" accept=".log,.txt,.asc,text/plain" hidden aria-label="Upload CAN log file"></div>
+    <label class="f">candump lines, one per line<textarea id="frames" spellcheck="false"></textarea></label>
+    <p class="vline" id="vline" aria-live="polite"></p>
+    <button class="primary" id="run">Diagnose</button>
+    <p class="hint">Trouble codes only appear in diagnostic responses (OBD-II modes 03/07/0A, UDS 0x19). Other traffic is ignored.</p>
+  </aside>
+
+  <main class="card results">
+    <div id="trace" class="trace" hidden></div>
+    <div id="summary" class="summary" hidden></div>
+    <div id="toolbar" class="toolbar" hidden>
+      <button type="button" id="expand">Expand all</button><button type="button" id="collapse">Collapse all</button>
+      <span class="sp"></span>
+      <button type="button" id="copy">Copy as text</button><button type="button" id="dl">Download JSON</button><button type="button" id="print">Print</button>
+    </div>
+    <div id="out" aria-live="polite"><div class="empty"><div><div class="big">🔎</div><b>No diagnosis yet</b>Pick an example or a simulator scenario, then press Diagnose.</div></div></div>
+    <details class="raw" id="rawbox" hidden><summary>Raw response (JSON)</summary><pre id="raw"></pre></details>
+  </main>
+</div>
+
+<script>
+const PRESETS = {
+ 'P0133 (found on forums)': ['(0.5) can0 123#1122334455667788','(1.1) can0 7E8#06430101330000'],
+ 'P2002 + P0299 (one dropped as unsafe advice)': ['(1.0) can0 7E8#0643022002029900'],
+ 'U0100 from transmission ECU': ['(1.0) can0 7E9#044301C1000000'],
+ 'P0133 + P0999 (P0999 unknown, asks questions)': ['(1.0) can0 7E8#06430201330999'],
+ 'Multi-frame: P0133, P0243, P0300': ['(1.1) can0 7E8#1008430301330243','(1.2) can0 7E8#210300AAAAAAAAAA'],
+ 'No diagnostic frames (asks about symptoms)': ['(0.5) can0 123#1122334455667788','(0.6) can0 2A0#0000000000000000'],
+};
+const $ = id => document.getElementById(id);
+let extraIds = [];
+for (const k of Object.keys(PRESETS)) $('preset').add(new Option(k, k));
+const load = () => $('frames').value = PRESETS[$('preset').value].join('\n');
+$('preset').onchange = () => { extraIds = []; $('sim').value = ''; load(); validate(); }; load();
+fetch('/demo/scenarios').then(r => r.json()).then(list => list.forEach(n => $('sim').add(new Option(n.replace(/_/g, ' '), n)))).catch(() => {});
+const LINE = /^(?:\(\s*[\d.]+\s*\)\s+\S+\s+)?([0-9A-Fa-f]{1,8})##?(R\d?|[0-9A-Fa-f]*)$|^\S+\s+([0-9A-Fa-f]{1,8})\s+\[\d+\]\s+(?:[0-9A-Fa-f]{2}\s*)+$|^([0-9A-Fa-f]{3}|[0-9A-Fa-f]{8})\s+(?:[0-9A-Fa-f]{2}\s*)+$/;
+function validate() {
+  let total = 0, comments = 0, bad = 0, diag = 0;
+  for (const raw of $('frames').value.split('\n')) {
+    const t = raw.trim(); if (!t) continue;
+    if (/^(\/\/|#|\\\\)/.test(t)) { comments++; continue; }
+    total++;
+    const m = LINE.exec(t.split('//')[0].trim());
+    if (!m) { bad++; continue; }
+    const id = (m[1] || m[3] || m[4] || '').toUpperCase();
+    const n = parseInt(id, 16);
+    if ((n >= 0x7E8 && n <= 0x7EF) || (id.length === 8 && id.startsWith('18DAF1')) || extraIds.includes(n)) diag++;
+  }
+  const v = $('vline'); v.replaceChildren();
+  if (!total) { v.textContent = 'No frames yet.'; return; }
+  const b = document.createElement('b'); b.textContent = total + ' frames';
+  v.append(b, document.createTextNode(` · ${diag} look like diagnostic responses · `));
+  const u = document.createElement('span'); u.className = bad ? 'bad' : ''; u.textContent = bad + ' unrecognised';
+  v.append(u, document.createTextNode(comments ? ` · ${comments} comment lines ignored` : ''));
+  if (!diag) v.append(document.createTextNode(' — no trouble codes can be found in this capture'));
+}
+$('frames').addEventListener('input', validate);
+const MAX_CHARS = 2000000;
+function loadFile(f) {
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    let text = String(r.result), note = '';
+    if (text.length > MAX_CHARS) { text = text.slice(0, text.lastIndexOf('\n', MAX_CHARS)); note = ' (file truncated to the first 2 MB)'; }
+    $('frames').value = text; $('sim').value = ''; extraIds = []; validate();
+    if (note) $('vline').append(document.createTextNode(note));
+  };
+  r.readAsText(f);
+}
+$('pick').onclick = () => $('file').click();
+$('file').onchange = e => loadFile(e.target.files[0]);
+['dragenter', 'dragover'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+$('drop').addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+$('sim').onchange = async () => {
+  if (!$('sim').value) return;
+  const d = await (await fetch('/demo/scenarios/' + $('sim').value)).json();
+  $('frames').value = d.frames.join('\n'); extraIds = d.extra_response_ids;
+  setCar(d.car.make, d.car.model, d.car.year, d.car.engine); validate();
+};
+validate();
+
+// ---- vehicle picker: makes/models/years come from the signal-map catalog; "Other" accepts any car ----
+const OTHER = '__other__';
+let TREE = {}, infoTimer = 0, infoSeq = 0;
+const span = sp => sp.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', ');
+function options(sel, items, otherLabel) {
+  sel.innerHTML = '';
+  items.forEach(([v, t]) => sel.add(new Option(t, v)));
+  sel.add(new Option(otherLabel, OTHER));
+}
+function fillMakes() { options($('make'), Object.keys(TREE).map(m => [m, m]), 'Other make…'); }
+function fillModels() {
+  const models = TREE[$('make').value] || {};
+  options($('model'), Object.entries(models).map(([m, sp]) => [m, `${m}  (${span(sp)})`]), 'Other model…');
+}
+function fillYears() {
+  const spans = (TREE[$('make').value] || {})[$('model').value] || [], ys = new Set();
+  spans.forEach(([a, b]) => { for (let y = b; y >= a; y--) ys.add(y); });
+  options($('year'), [...ys].sort((a, b) => b - a).map(y => [String(y), String(y)]), 'Other year…');
+}
+function pick(sel, value) {
+  const has = [...sel.options].some(o => o.value === String(value) && o.value !== OTHER);
+  sel.value = has ? String(value) : OTHER;
+  return has;
+}
+function syncOther() { for (const k of ['make', 'model', 'year']) $(k + '_x').hidden = $(k).value !== OTHER; }
+function getCar() {
+  const val = k => ($(k).value === OTHER ? $(k + '_x').value : $(k).value).trim();
+  return {make: val('make'), model: val('model'), year: val('year'), engine: $('engine').value.trim()};
+}
+function setCar(make, model, year, engine) {
+  if (!pick($('make'), make)) $('make_x').value = make;
+  fillModels();
+  if (!pick($('model'), model)) $('model_x').value = model;
+  fillYears();
+  if (year != null && !pick($('year'), year)) $('year_x').value = year;
+  if (engine !== undefined) $('engine').value = engine || '';
+  syncOther(); refreshInfo();
+}
+function refreshInfo() {
+  clearTimeout(infoTimer);
+  infoTimer = setTimeout(async () => {
+    const c = getCar(), box = $('carinfo'), seq = ++infoSeq;
+    const say = (cls, label, text) => { box.className = 'carinfo ' + cls; box.replaceChildren(); const b = document.createElement('b'); b.textContent = label; box.append(b, ' ' + text); };
+    if (!c.make || !c.model) { box.className = 'carinfo'; box.textContent = 'Choose a make and model.'; return; }
+    try {
+      const q = new URLSearchParams({make: c.make, model: c.model});
+      if (/^\d{4}$/.test(c.year)) q.set('year', c.year);
+      const r = await fetch('/v1/vehicles/match?' + q);
+      if (!r.ok) throw new Error(r.status);
+      const m = await r.json();
+      if (seq !== infoSeq) return;
+      const hit = m.matched ? `${m.matched.make} ${m.matched.model} ${m.matched.year_from}–${m.matched.year_to}` : '';
+      if (m.trusted) say('ok', 'Signal map available.', `${hit} (${m.dbc}).`);
+      else if (m.platform) say('warn', 'Not verified for this car.',
+        `Closest known: ${hit} (${m.dbc}).` + (m.candidates.length ? ` Unverified candidate: ${m.candidates.map(x => x.dbc).join(', ')}.` : '') + ' Trouble codes are still decoded.');
+      else say('', 'No signal map.', 'Trouble codes are still decoded and researched.');
+    } catch { if (seq === infoSeq) { box.className = 'carinfo'; box.textContent = ''; } }
+  }, 200);
+}
+$('make').onchange = () => { fillModels(); fillYears(); syncOther(); refreshInfo(); };
+$('model').onchange = () => { fillYears(); syncOther(); refreshInfo(); };
+$('year').onchange = () => { syncOther(); refreshInfo(); };
+['make_x', 'model_x', 'year_x'].forEach(id => $(id).oninput = refreshInfo);
+(async () => {
+  try { TREE = (await (await fetch('/v1/vehicles')).json()).vehicles || {}; } catch { TREE = {}; }
+  fillMakes();
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('candiag.car')); } catch {}
+  saved = saved && saved.make && saved.model ? saved : {make: 'Volkswagen', model: 'Tiguan', year: 2025, engine: '2.0 TDI'};
+  setCar(saved.make, saved.model, saved.year, saved.engine);
+})();
+
+async function post(path, body) {
+  const r = await fetch(path, {method:'POST', headers:{'content-type':'application/json', ...($('apikey').value ? {'X-API-Key': $('apikey').value} : {})}, body: JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail));
+  return data;
+}
+function busy(on, msg) {
+  $('run').disabled = on;
+  if (on) { $('out').innerHTML = `<div class="loading"><div class="spin"></div>${msg || 'Running the agents…'}</div>`; }
+}
+function fail(e) {
+  $('trace').hidden = true; $('rawbox').hidden = true; $('summary').hidden = true; $('toolbar').hidden = true;
+  const d = document.createElement('div'); d.className = 'err'; d.textContent = 'Error: ' + e.message;
+  $('out').replaceChildren(d);
+}
+function showTrace(trace) {
+  const t = $('trace'); t.hidden = false; t.replaceChildren();
+  trace.forEach((s, i) => {
+    if (i) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '›'; t.append(a); }
+    const c = document.createElement('span'); c.className = 'step';
+    const b = document.createElement('b'); b.textContent = s.agent; c.append(b, document.createTextNode(` ${s.ms} ms`));
+    t.append(c);
+  });
+}
+let last = null;
+function statBox(label, value, cls) {
+  const d = document.createElement('div'); d.className = 'stat ' + (cls || '');
+  const b = document.createElement('b'); b.textContent = value; const s = document.createElement('span'); s.textContent = label;
+  d.append(b, s); return d;
+}
+function showSummary(page) {
+  const box = $('summary'), sm = page.summary; box.replaceChildren();
+  if (!sm) { box.hidden = true; return; }
+  box.append(statBox('codes found', sm.codes), statBox('resolved', sm.resolved, sm.resolved ? 'good' : ''), statBox('unresolved', sm.unresolved, sm.unresolved ? 'warnc' : ''));
+  box.hidden = false;
+}
+function makeCollapsible() {
+  $('out').querySelectorAll('.cd-report section > h2').forEach(h => {
+    h.tabIndex = 0; h.setAttribute('role', 'button'); h.setAttribute('aria-expanded', 'true');
+    const toggle = () => { const c = h.parentElement.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!c)); };
+    h.onclick = toggle; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+  });
+}
+function setAll(collapsed) {
+  $('out').querySelectorAll('.cd-report section').forEach(sec => { sec.classList.toggle('collapsed', collapsed); const h = sec.querySelector(':scope > h2'); if (h) h.setAttribute('aria-expanded', String(!collapsed)); });
+}
+function pageText(page) {
+  const L = [page.title + ' - ' + page.vehicle, page.status.text, ''];
+  for (const s of page.sections) {
+    L.push(s.title.toUpperCase());
+    if (s.type === 'detected_codes') s.items.forEach(i => L.push(`  ${i.code}${i.description ? ' - ' + i.description : ''} (${i.system}, ${i.scope}) ${i.ecu || ''}`));
+    else if (s.type === 'diagnosis') {
+      if (s.explanation) L.push('  ' + s.explanation);
+      s.causes.forEach(c => L.push(`  cause [${c.likelihood}]: ${c.text}`));
+      s.solutions.forEach((x, n) => { L.push(`  ${n + 1}. ${x.title}${x.safety_note ? ' (' + x.safety_note + ')' : ''}`); x.steps.forEach(t => L.push('       - ' + t)); });
+      s.sources.forEach(r => L.push(`  ${r.id}: ${r.title} - ${r.url}`));
+    } else if (s.type === 'unresolved') s.items.forEach(i => L.push(`  ${i.key}: ${i.reason}`));
+    else if (s.type === 'notes') s.items.forEach(n => L.push('  - ' + n));
+    else if (s.type === 'questions') s.questions.forEach(q => L.push('  ? ' + q.text));
+    L.push('');
+  }
+  L.push(page.disclaimer); return L.join('\n');
+}
+$('expand').onclick = () => setAll(false); $('collapse').onclick = () => setAll(true); $('print').onclick = () => window.print();
+$('copy').onclick = async () => {
+  if (!last) return;
+  try { await navigator.clipboard.writeText(pageText(last.page)); $('copy').textContent = 'Copied'; }
+  catch { $('copy').textContent = 'Copy failed'; }
+  setTimeout(() => $('copy').textContent = 'Copy as text', 1500);
+};
+$('dl').onclick = () => {
+  if (!last) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(last, null, 2)], {type: 'application/json'}));
+  a.download = `candiag-${last.request_id}.json`; a.click(); URL.revokeObjectURL(a.href);
+};
+function show(data) {
+  last = data;
+  $('out').innerHTML = data.html;            // HTML produced (and escaped) by the formatter agent
+  showSummary(data.page); $('toolbar').hidden = false; makeCollapsible();
+  $('raw').textContent = JSON.stringify(data, null, 2); $('rawbox').hidden = false;
+  showTrace(data.trace);
+  const form = $('out').querySelector('form.cd-questions');
+  if (!form) return;
+  const extra = document.createElement('label'); extra.textContent = 'Anything else you noticed?';
+  const free = document.createElement('input'); free.type = 'text'; free.name = '_free'; free.placeholder = 'Optional free text'; extra.appendChild(free);
+  form.insertBefore(extra, form.querySelector('button'));
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    const answers = [...form.elements].filter(e => e.name && e.name !== '_free' && e.value.trim())
+                                      .map(e => ({question_id: e.name, answer: e.value}));
+    form.querySelector('button').disabled = true;
+    try { show(await post(`/v1/diagnose/${data.session_id}/answers`, {answers, free_text: free.value || null})); }
+    catch (e) { fail(e); }
+  };
+}
+$('run').onclick = async () => {
+  busy(true);
+  try {
+    const c = getCar(), car = {make: c.make, model: c.model};
+    if (!car.make || !car.model) throw new Error('Choose a make and model.');
+    if (/^\d{4}$/.test(c.year)) car.year = parseInt(c.year, 10);
+    else if (c.year) throw new Error('Year must be 4 digits, e.g. 2025.');
+    if (c.engine) car.engine = c.engine;
+    try { localStorage.setItem('candiag.car', JSON.stringify({...car})); } catch {}
+    show(await post('/v1/diagnose', {car, candump: $('frames').value, extra_response_ids: extraIds, language: $('lang').value}));
+  } catch (e) { fail(e); }
+  finally { $('run').disabled = false; }
+};
+</script>
+</body>
+</html>
