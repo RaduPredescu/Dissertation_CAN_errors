@@ -28,6 +28,7 @@ class FormatRequest(BaseModel):
     verdict: str | None = None
     questions: list[dict] = Field(default_factory=list)
     session_id: str | None = None
+    workshops: dict | None = None
 
 
 def _reason(lang: str, reason: str | None) -> str:
@@ -54,6 +55,23 @@ def _diagnosis_section(lang: str, it: dict) -> dict:
     }
 
 
+def _workshops_section(lang: str, req: FormatRequest) -> dict | None:
+    w = req.workshops
+    if not w:
+        return None
+    status = w.get('status')
+    msg = {'no_location': 'workshops_need_location', 'geocode_failed': 'workshops_geocode_failed', 'unavailable': 'workshops_unavailable'}.get(status)
+    items = []
+    for x in (w.get('workshops') or [])[:20]:
+        items.append({'name': str(x.get('name', ''))[:100], 'distance_km': x.get('distance_km'), 'address': x.get('address') or '', 'phone': x.get('phone'),
+                      'website': x.get('website'), 'hours': x.get('hours'), 'open_now': x.get('open_now'), 'serves_brand': bool(x.get('serves_brand')),
+                      'brand_label': t(lang, 'serves_brand', make=req.car.make) if x.get('serves_brand') else None, 'map_url': x.get('map_url')})
+    return {'type': 'workshops', 'title': t(lang, 'workshops_title'), 'status': status, 'location_label': w.get('location_label'),
+            'message': t(lang, msg) if msg else (t(lang, 'workshops_none', radius=int(w.get('radius_km') or 15)) if status == 'none_found' else None),
+            'items': items, 'note': t(lang, 'workshops_note') if items else None, 'attribution': w.get('attribution'),
+            'labels': {'open': t(lang, 'open_now'), 'closed': t(lang, 'closed_now'), 'unknown': t(lang, 'hours_unknown')}}
+
+
 def build_page(req: FormatRequest) -> dict:
     lang = req.language
     sections: list[dict] = []
@@ -73,6 +91,9 @@ def build_page(req: FormatRequest) -> dict:
         sections.append({'type': 'questions', 'title': t(lang, 'questions_title'), 'session_id': req.session_id,
                          'submit': {'method': 'POST', 'path': f'/v1/diagnose/{req.session_id}/answers', 'label': t(lang, 'submit')},
                          'questions': req.questions})
+    ws = _workshops_section(lang, req)
+    if ws:
+        sections.append(ws)
     notes = list(req.canfilter_notes) + [i['message'] for i in req.issues if i['severity'] == 'warning']
     if not req.codes:
         notes.insert(0, t(lang, 'no_codes'))
@@ -155,6 +176,26 @@ def render_html(page: dict, lang: str) -> str:
                     field = f'<input type="text" name="{qid}" maxlength="500">'
                 out.append(f'<label>{e(q["text"])} {field}</label>')
             out.append(f'<button type="submit">{e(s["submit"]["label"])}</button></form>')
+        elif s['type'] == 'workshops':
+            if s.get('location_label'):
+                out.append(f'<p class="cd-wsloc">{e(s["location_label"])}</p>')
+            if s.get('message'):
+                out.append(f'<p class="cd-wsmsg">{e(s["message"])}</p>')
+            lb = s['labels']
+            out.append('<ul class="cd-wslist">')
+            for w in s['items']:
+                state = ('open', lb['open']) if w['open_now'] is True else ('closed', lb['closed']) if w['open_now'] is False else ('unknown', lb['unknown'])
+                href = _safe_href(w['website']) if w.get('website') else None
+                maphref = _safe_href(w['map_url']) if w.get('map_url') else None
+                links = (f' <a href="{href}" rel="noopener noreferrer nofollow" target="_blank">website</a>' if href else '') + \
+                        (f' <a href="{maphref}" rel="noopener noreferrer nofollow" target="_blank">map</a>' if maphref else '')
+                out.append(f'<li><div class="cd-wshead"><strong>{e(w["name"])}</strong><span class="cd-wsdist">{e(str(w["distance_km"]))} km</span>'
+                           f'<span class="cd-wsstate cd-ws-{state[0]}">{e(state[1])}</span>'
+                           + (f'<span class="cd-agent">{e(w["brand_label"])}</span>' if w.get('brand_label') else '') + '</div>'
+                           '<div class="cd-wsmeta">' + e(' · '.join(x for x in (w['address'], w.get('phone'), w.get('hours')) if x)) + f'{links}</div></li>')
+            out.append('</ul>')
+            if s.get('note'):
+                out.append(f'<p class="cd-wsnote">{e(s["note"])}</p>')
         elif s['type'] == 'notes':
             out.append('<ul>' + ''.join(f'<li>{e(n)}</li>' for n in s['items']) + '</ul>')
         out.append('</section>')

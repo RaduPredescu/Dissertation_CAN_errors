@@ -47,9 +47,9 @@ variable "acr_sku" {
 }
 
 variable "node_count" {
-  description = "Number of system nodes. One node is only appropriate for a disposable lab."
+  description = "Number of system nodes. One D2as_v5 node cannot fit the 11 agent pods plus the AKS system pods (CPU requests), so the default is 2."
   type        = number
-  default     = 1
+  default     = 2
   validation {
     condition     = var.node_count >= 1 && var.node_count <= 3 && floor(var.node_count) == var.node_count
     error_message = "node_count must be an integer between 1 and 3."

@@ -21,8 +21,10 @@ secrets:
 image:
 	az acr build -r $(ACR) -t canlab-agents:$(TAG) .
 deploy:
+	@test -n "$(ACR)" || { echo "error: ACR is empty; run: make deploy ACR=<acr name> TAG=<tag>"; exit 1; }
 	rm -rf deploy/.build && cp -r deploy/k8s deploy/.build
-	cd deploy/.build && kustomize edit set image canlab-agents=$(ACR).azurecr.io/canlab-agents:$(TAG) && kubectl apply -k .
+	sed -i 's#REPLACE_ME.azurecr.io/canlab-agents#$(ACR).azurecr.io/canlab-agents#; s#newTag: .*#newTag: $(TAG)#' deploy/.build/kustomization.yaml
+	kubectl apply -k deploy/.build
 	rm -rf deploy/.build
 gen-dbc-frames:
 	$(PY) -m candiag.vehicle.framegen --scenario all

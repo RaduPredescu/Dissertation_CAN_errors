@@ -6,6 +6,7 @@
 <meta name="api-base" content="">
 <meta name="ui-mode" content="demo">
 <title>candiag · CAN diagnostics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M4 17h6l3-8 5 14 3-6h7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f4f6fa; --panel:#fff; --panel2:#f8fafc; --line:#e3e8ef; --text:#0f172a; --muted:#64748b;
@@ -45,7 +46,7 @@ button.primary:hover{filter:brightness(1.08)}button.primary:active{transform:tra
 .carinfo b{font-weight:650}
 .carinfo.ok{background:var(--okbg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
 .carinfo.warn{background:var(--warnbg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
-.results{min-height:420px;padding:0;overflow:hidden}
+.results{min-height:420px;padding:0;overflow:hidden;scroll-margin-top:88px}
 .trace{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:12px;color:var(--muted);align-items:center}
 .trace .step{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .trace .step b{font-weight:600;color:var(--text)}.trace .arrow{opacity:.4}
@@ -120,17 +121,152 @@ pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;
   .cd-report section.collapsed>:not(h2){display:block!important}
 }
 
+
+/* ---- v2 look ---- */
+:root{--carbody:#cfd8e6;--carline:#8b9ab3;--glass:#eef3fa;--archbg:var(--panel);--sys-powertrain:#2563eb;--sys-chassis:#d97706;--sys-body:#7c3aed;--sys-network:#0d9488}
+@media (prefers-color-scheme:dark){:root{--carbody:#3a4863;--carline:#6b7fa3;--glass:#1b2640}}
+body{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),radial-gradient(900px 400px at -10% 10%,color-mix(in srgb,#7c3aed 7%,transparent),transparent 55%),var(--bg);background-attachment:fixed}
+.top{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--panel) 88%,transparent)}
+.logo{box-shadow:0 4px 14px color-mix(in srgb,#2563eb 40%,transparent)}
+.top h1{font-size:18px;letter-spacing:.3px}
+.card{border-radius:16px}
+.hero{margin:-4px -4px 14px;padding:12px 12px 10px;border-radius:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 10%,var(--panel2)),var(--panel2));border:1px solid var(--line)}
+.herocar{padding:6px 6px 0}
+.carsvg{display:block;width:100%;height:auto;max-height:150px;overflow:visible}
+.heroname{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:2px 4px 0;flex-wrap:wrap}
+.heroname b{font-size:16px}.heroname span{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.legend .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.legend .chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.legend .chip.on{color:var(--text);border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,var(--panel))}
+.legend .chip:not(.on){opacity:.55}
+button.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#7c3aed));box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent);display:flex;align-items:center;justify-content:center;gap:8px}
+button.primary::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 13h4l2.5-6 4 12 2.5-6H22'/%3E%3C/svg%3E")}
+.empty{padding:56px 30px 64px}
+.emptycar{max-width:380px;margin:0 auto 6px;filter:drop-shadow(0 18px 18px color-mix(in srgb,var(--accent) 10%,transparent))}
+.empty b{font-size:20px}.empty p{max-width:420px;margin:4px auto 18px}
+.how{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:0}
+.how li{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text)}
+.how i{font-style:normal;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+.loading{padding:46px 20px 52px}
+.scanwrap{position:relative;overflow:hidden;max-width:380px;margin:0 auto 14px;border-radius:12px}
+.scanwrap::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 38%,transparent),transparent);animation:scan 1.5s ease-in-out infinite}
+@keyframes scan{to{left:100%}}
+.steps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+.steps span{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}30%{opacity:1;border-color:var(--accent);color:var(--accent)}}
+@media (prefers-reduced-motion:reduce){.scanwrap::after,.steps span{animation:none}}
+.summary{align-items:center;gap:16px;background:linear-gradient(180deg,var(--panel2),transparent)}
+.ring{width:84px;height:84px;flex:none;color:var(--text)}
+.summary .stats{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.stat{border-radius:12px}
+.tl{padding:12px 18px 10px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tlbar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px;background:var(--line)}
+.tlbar span{min-width:6px;border-radius:2px;background:var(--c)}
+.tllab{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:9px;font-size:12px;color:var(--muted)}
+.tllab span{display:inline-flex;align-items:center;gap:6px}.tllab i{width:9px;height:9px;border-radius:3px;background:var(--c)}.tllab b{color:var(--text);font-weight:600}
+.tltot{margin-left:auto;color:var(--text);font-weight:600}
+.cd-head{background:linear-gradient(180deg,var(--panel2),transparent)}
+.cd-codelist > li{border-left:5px solid var(--sys,var(--line));border-radius:12px}
+.cd-codelist .cd-meta::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sys,var(--muted));margin-right:6px}
+.cd-code{background:linear-gradient(135deg,#0b1220,#16213a)}
+.cd-diagnosis{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 140px)}
+.cd-causes li{border-radius:8px}
+
+/* ---- top-down locator ---- */
+.reg{opacity:.55}
+.reg *{fill:none;stroke:var(--carline);stroke-width:1.2;stroke-dasharray:3 3;transition:all .35s}
+.reg.on{opacity:1}
+.reg.on *{stroke:var(--c);stroke-width:2.4;stroke-dasharray:none}
+.reg.on rect{fill:color-mix(in srgb,var(--c) 28%,transparent)}
+.reg.on{animation:glow 1.8s ease-in-out infinite}
+.reg.hl *{stroke-width:3.6}
+@keyframes glow{50%{filter:drop-shadow(0 0 5px var(--c))}}
+.bus:not(.on){display:none}
+.bus{fill:none;stroke:var(--sys-network);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+.pin{cursor:pointer;animation:drop .45s cubic-bezier(.2,1.4,.4,1) both}
+.pin .halo{fill:var(--c);opacity:.35;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+.pin .dot{fill:var(--c);stroke:var(--panel);stroke-width:2}
+.pin text{font:700 10.5px system-ui,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.pin.hl .dot{stroke:var(--text);stroke-width:2.5}
+@keyframes drop{from{transform:translate(var(--x),calc(var(--y) - 14px)) scale(.4);opacity:0}to{transform:translate(var(--x),var(--y)) scale(1);opacity:1}}
+@keyframes ping{from{transform:scale(.7);opacity:.5}to{transform:scale(2.1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.reg.on,.bus,.pin,.pin .halo{animation:none}.pin{transform:translate(var(--x),var(--y))}}
+.flist{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.flist button{display:flex;align-items:center;gap:9px;text-align:left;width:100%;font:inherit;font-size:12.5px;color:var(--text);padding:6px 9px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;border-left:4px solid var(--c)}
+.flist button:hover,.flist button.hl{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.flist .n{flex:none;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:11.5px;display:grid;place-items:center}
+.flist .t{flex:1;min-width:0}.flist .t b{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.flist .t em{display:block;font-style:normal;color:var(--muted);font-size:11.5px}
+.flist .ap{flex:none;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:999px;background:var(--warnbg);color:var(--warn)}
+.flnote{font-size:11px;color:var(--muted);margin:6px 2px 0}
+.cd-codelist > li.hl{outline:2px solid var(--sys,var(--accent));outline-offset:1px}
+
+/* ---- workshops ---- */
+.locrow{display:flex;gap:6px;margin-top:4px}.locrow input{margin-top:0;flex:1}
+.locrow button{flex:none;width:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.locrow button:hover{border-color:var(--accent);color:var(--accent)}
+.locnote{display:block;margin-top:5px;font-size:11px;line-height:1.35;color:var(--muted)}
+.cd-workshops{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 6%,transparent),transparent 140px)}
+.cd-wsloc{margin:0 0 10px;font-size:13px;color:var(--muted)}.cd-wsmsg{margin:0 0 6px}
+.cd-report ul.cd-wslist{list-style:none;padding:0}
+.cd-wslist li{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin:0 0 9px}
+.cd-wshead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.cd-wshead strong{font-size:14.5px}
+.cd-wsdist{font-size:12.5px;color:var(--muted)}
+.cd-wsstate{margin-left:auto;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.cd-ws-open{background:var(--okbg);color:var(--ok)}.cd-ws-closed{background:var(--badbg);color:var(--bad)}.cd-ws-unknown{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.cd-wsmeta{margin-top:5px;font-size:13px;color:var(--muted)}.cd-wsmeta a{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;margin-left:6px}
+.cd-wsnote{margin:10px 0 0;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<g id="car">
+  <g fill="#1e293b"><rect x="62" y="27" width="40" height="17" rx="5"/><rect x="62" y="106" width="40" height="17" rx="5"/><rect x="248" y="27" width="40" height="17" rx="5"/><rect x="248" y="106" width="40" height="17" rx="5"/></g>
+  <g fill="#334155"><rect x="70" y="30" width="24" height="3" rx="1.5"/><rect x="70" y="110" width="24" height="3" rx="1.5"/><rect x="256" y="30" width="24" height="3" rx="1.5"/><rect x="256" y="110" width="24" height="3" rx="1.5"/></g>
+  <path d="M28 62 Q26 75 28 88 Q30 106 54 108 L292 108 Q322 106 334 94 Q342 75 334 56 Q322 44 292 42 L54 42 Q30 44 28 62 Z" fill="var(--carbody)" stroke="var(--carline)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M236 50 Q298 43 330 60 M236 100 Q298 107 330 90" fill="none" stroke="var(--carline)" stroke-width="1.4" opacity=".7"/>
+  <ellipse cx="226" cy="38" rx="8" ry="4.5" fill="var(--carbody)" stroke="var(--carline)" stroke-width="1.5"/><ellipse cx="226" cy="112" rx="8" ry="4.5" fill="var(--carbody)" stroke="var(--carline)" stroke-width="1.5"/>
+  <rect x="104" y="52" width="124" height="46" rx="14" fill="var(--glass)" stroke="var(--carline)" stroke-width="1.6"/>
+  <rect x="126" y="57" width="76" height="36" rx="10" fill="var(--carbody)" stroke="var(--carline)" stroke-width="1.4"/>
+  <path d="M164 52 V57 M164 93 V98" stroke="var(--carline)" stroke-width="1.4"/>
+  <rect x="324" y="52" width="9" height="8" rx="3" fill="#fde68a"/><rect x="324" y="90" width="9" height="8" rx="3" fill="#fde68a"/>
+  <rect x="29" y="54" width="6" height="12" rx="2" fill="#ef4444"/><rect x="29" y="84" width="6" height="12" rx="2" fill="#ef4444"/>
+</g></defs></svg>
 <div class="top">
-  <div class="logo">c</div>
+  <div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4l2.5-6 4 12 2.5-6H22"/></svg></div>
   <div><h1>candiag</h1><small>CAN trouble-code diagnostics</small></div>
   <span class="pill" id="pill" title="No LLM and no web search are used. Forum results come from a local fixture file: titles are marked [fixture] and the links are not real threads. Simulator frames are synthetic.">Demo data · fixtures, no LLM</span>
 </div>
 
 <div class="wrap">
   <aside class="card input">
+    <div class="hero">
+      <div class="herocar"><svg class="carsvg" id="herocar" viewBox="0 0 360 150" role="img" aria-label="Top-down car view showing where each trouble code is located"><use href="#car"/>
+        <path class="bus" id="bus" d="M40 75 H326"/>
+        <g id="regions">
+          <g class="reg" data-r="engine"><rect x="262" y="58" width="58" height="36" rx="8"/></g>
+          <g class="reg" data-r="intake"><rect x="294" y="46" width="30" height="9" rx="4"/></g>
+          <g class="reg" data-r="battery"><rect x="268" y="97" width="24" height="9" rx="3"/></g>
+          <g class="reg" data-r="ecu"><rect x="244" y="58" width="14" height="12" rx="3"/></g>
+          <g class="reg" data-r="abs"><rect x="244" y="96" width="14" height="10" rx="3"/></g>
+          <g class="reg" data-r="gateway"><rect x="232" y="44" width="16" height="10" rx="3"/></g>
+          <g class="reg" data-r="transmission"><rect x="206" y="66" width="38" height="18" rx="6"/></g>
+          <g class="reg" data-r="awd"><rect x="76" y="62" width="24" height="26" rx="6"/><path d="M206 75 H100" fill="none"/></g>
+          <g class="reg" data-r="fuel"><rect x="112" y="57" width="34" height="36" rx="9"/></g>
+          <g class="reg" data-r="exhaust"><path d="M262 90 H190 L120 100 H48" fill="none"/><rect x="150" y="92" width="34" height="12" rx="5"/><rect x="46" y="94" width="30" height="12" rx="5"/></g>
+          <g class="reg" data-r="cabin"><rect x="104" y="52" width="124" height="46" rx="14"/></g>
+          <g class="reg" data-r="fl"><rect x="248" y="27" width="40" height="17" rx="5"/></g>
+          <g class="reg" data-r="fr"><rect x="248" y="106" width="40" height="17" rx="5"/></g>
+          <g class="reg" data-r="rl"><rect x="62" y="27" width="40" height="17" rx="5"/></g>
+          <g class="reg" data-r="rr"><rect x="62" y="106" width="40" height="17" rx="5"/></g>
+        </g>
+        <g id="pins"></g>
+      </svg></div>
+      <div class="heroname"><b id="heroname">Choose a vehicle</b><span id="herosub"></span></div>
+      <div class="flist" id="legend" hidden></div>
+    </div>
     <h2>Vehicle</h2>
     <label class="f">Make<select id="make"></select><input id="make_x" class="other" type="text" maxlength="40" placeholder="Type the make" hidden></label>
     <label class="f">Model<select id="model"></select><input id="model_x" class="other" type="text" maxlength="60" placeholder="Type the model" hidden></label>
@@ -139,6 +275,9 @@ pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;
       <label class="f">Engine (optional)<input id="engine" type="text" maxlength="60" placeholder="e.g. 2.0 TDI"></label>
     </div>
     <p class="carinfo" id="carinfo" aria-live="polite">Choose a vehicle.</p>
+    <label class="f">Your location (optional)
+      <span class="locrow"><input id="loc" type="text" maxlength="120" placeholder="City or address" autocomplete="off"><button type="button" id="geo" title="Use my current position" aria-label="Use my current position"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button></span>
+      <small class="locnote">Only used to list nearby workshops if no solution is found. It is sent to OpenStreetMap services.</small></label>
     <label class="f">Language<select id="lang"><option value="en">English</option><option value="ro">Română</option></select></label>
     <label class="f">API key (only if the server requires one)<input id="apikey" type="password" autocomplete="off"></label>
     <div class="sep"></div>
@@ -160,7 +299,7 @@ pre{background:var(--code);color:var(--codeink);padding:12px;border-radius:10px;
       <span class="sp"></span>
       <button type="button" id="copy">Copy as text</button><button type="button" id="dl">Download JSON</button><button type="button" id="print">Print</button>
     </div>
-    <div id="out" aria-live="polite"><div class="empty"><div><div class="big">🔎</div><b>No diagnosis yet</b>Pick an example or a simulator scenario, then press Diagnose.</div></div></div>
+    <div id="out" aria-live="polite"><div class="empty"><div class="emptycar"><svg class="carsvg big" viewBox="0 0 360 150" aria-hidden="true"><use href="#car"/></svg></div><b>Ready to read the bus</b><p>Pick a vehicle, add CAN frames from a diagnostic session, then press Diagnose.</p><ol class="how"><li><i>1</i>Choose the car</li><li><i>2</i>Paste or drop a candump</li><li><i>3</i>Get causes and fixes</li></ol></div></div>
     <details class="raw" id="rawbox" hidden><summary>Raw response (JSON)</summary><pre id="raw"></pre></details>
   </main>
 </div>
@@ -178,7 +317,100 @@ const $ = id => document.getElementById(id);
 const meta = n => document.querySelector(`meta[name=${n}]`).content;
 const API = meta('api-base').replace(/\/$/, '');   // '' = same origin as this page; '/api' behind the ingress
 const DEMO = meta('ui-mode') === 'demo';            // demo mode: fixtures banner + simulator scenarios
-let extraIds = [];
+let extraIds = [], geoCoords = null;
+function localIso() {
+  const d = new Date(), off = -d.getTimezoneOffset(), sg = off >= 0 ? '+' : '-', a = Math.abs(off), p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${sg}${p(Math.floor(a / 60))}:${p(a % 60)}`;
+}
+function getLocation() {
+  const text = $('loc').value.trim();
+  if (geoCoords && text.startsWith('Current position')) return {lat: geoCoords.lat, lon: geoCoords.lon};
+  return text ? {query: text} : null;
+}
+const SYS = {powertrain: 'Powertrain', chassis: 'Chassis', body: 'Body', network: 'Network'};
+const REGIONS = {
+  engine: ['Engine', 291, 76], intake: ['Air intake / turbo', 309, 38], battery: ['Battery / charging', 280, 117], ecu: ['Engine control unit', 251, 64],
+  abs: ['ABS / brake module', 251, 116], gateway: ['CAN gateway', 240, 33], transmission: ['Transmission', 225, 75], awd: ['AWD coupling / rear axle', 88, 75],
+  fuel: ['Fuel system', 129, 75], exhaust: ['Exhaust / DPF', 167, 118], cabin: ['Cabin / body electronics', 166, 75],
+  fl: ['Front-left wheel', 268, 17], fr: ['Front-right wheel', 268, 133], rl: ['Rear-left wheel', 82, 17], rr: ['Rear-right wheel', 82, 133],
+};
+const wheelPos = t => /front right|right front|\bfr\b|\brf\b/.test(t) ? 'fr' : /front left|left front|\bfl\b|\blf\b/.test(t) ? 'fl'
+  : /rear right|right rear|\brr\b/.test(t) ? 'rr' : /rear left|left rear|\brl\b|\blr\b/.test(t) ? 'rl' : null;
+const KEYWORDS = [
+  [/awd|4wd|4motion|all.wheel|transfer case|haldex|differential|coupling/, 'awd'],
+  [/particulate|dpf|catalyst|o2 sensor|oxygen|lambda|nox|scr\b|exhaust temp|exhaust(?! gas recirc)/, 'exhaust'],
+  [/egr|exhaust gas recirc/, 'engine'],
+  [/turbo|boost|charge air|intake|mass air|air flow|maf\b|manifold pressure|throttle/, 'intake'],
+  [/fuel pump|fuel level|fuel tank|evap|purge/, 'fuel'],
+  [/transmission|gear|clutch|torque converter|shift|dsg|mechatronic/, 'transmission'],
+  [/injector|fuel rail|rail pressure|fuel pressure|misfire|cylinder|crankshaft|camshaft|ignition|glow|knock|coolant|thermostat|engine oil|oil pressure/, 'engine'],
+  [/system voltage|battery|charging|alternator|generator/, 'battery'],
+  [/wheel|abs\b|anti-lock|brake|traction|stability/, 'WHEEL'],
+  [/airbag|seat|door|window|lamp|light|wiper|mirror|lock|immobili|key\b/, 'cabin'],
+];
+const MODULES = [[/transmission control/, 'transmission'], [/anti-lock|abs\b|brake/, 'abs'], [/ecm|pcm|engine control|engine module/, 'ecu'], [/airbag|body control|door|seat/, 'cabin']];
+function locate(item) {
+  const code = String(item.code || '').toUpperCase(), letter = code[0], text = String(item.description || '').toLowerCase();
+  if (letter === 'U') {                      // lost communication: point at the module that went silent, and light the bus
+    const m = MODULES.find(([re]) => re.test(text));
+    return {region: m ? m[1] : 'gateway', via: text ? 'description' : 'code range', bus: true};
+  }
+  for (const [re, region] of KEYWORDS) if (re.test(text)) return {region: region === 'WHEEL' ? (wheelPos(text) || 'abs') : region, via: 'description', bus: false};
+  const n = code.slice(1);                   // no description keyword: fall back to the SAE code range
+  let region = 'ecu';
+  if (letter === 'P') region = {'0': 'engine', '1': 'engine', '2': 'engine', '3': 'engine', '4': 'exhaust', '5': 'ecu', '6': 'ecu', '7': 'transmission', '8': 'transmission', '9': 'transmission'}[n[1]] || 'ecu';
+  if (letter === 'P' && n[0] === '1') region = 'ecu';       // manufacturer specific: cannot say more
+  if (letter === 'C') region = wheelPos(text) || 'abs';
+  if (letter === 'B') region = 'cabin';
+  return {region, via: 'code range', bus: false};
+}
+const SYS_OF = {P: 'powertrain', C: 'chassis', B: 'body', U: 'network'};
+const EMPTY_HTML = document.getElementById('out').innerHTML;
+const AGENT_STEPS = ['canfilter', 'vehicle', 'forum-a', 'forum-b', 'validator', 'formatter'];
+function updateHero() {
+  const c = getCar();
+  $('heroname').textContent = [c.make, c.model].filter(Boolean).join(' ') || 'Choose a vehicle';
+  $('herosub').textContent = [/^\d{4}$/.test(c.year) ? c.year : '', c.engine].filter(Boolean).join(' · ');
+}
+let faultRows = [];
+function hlFault(i, on) {
+  document.querySelectorAll(`[data-i="${i}"]`).forEach(el => el.classList.toggle('hl', on));
+  const f = faultRows[i]; if (f) document.querySelector(`.reg[data-r="${f.region}"]`)?.classList.toggle('hl', on);
+}
+function paintFaults(items) {
+  const lg = $('legend'), pins = $('pins'); lg.replaceChildren(); pins.replaceChildren(); faultRows = [];
+  document.querySelectorAll('#regions .reg').forEach(r => { r.classList.remove('on', 'hl'); r.style.removeProperty('--c'); });
+  $('bus').classList.remove('on');
+  if (!items || !items.length) { lg.hidden = true; return; }
+  const used = {};
+  items.forEach((it, i) => {
+    const loc = locate(it), sys = SYS_OF[String(it.code || '')[0].toUpperCase()] || 'powertrain', c = `var(--sys-${sys})`, [label, x0, y0] = REGIONS[loc.region];
+    const k = used[loc.region] = (used[loc.region] || 0) + 1, x = x0 + (k - 1) * 17, y = y0;
+    faultRows.push({region: loc.region});
+    const reg = document.querySelector(`.reg[data-r="${loc.region}"]`); reg.classList.add('on'); reg.style.setProperty('--c', c);
+    if (loc.bus) $('bus').classList.add('on');
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'pin'); g.dataset.i = i; g.style.setProperty('--c', c);
+    g.style.setProperty('--x', x + 'px'); g.style.setProperty('--y', y + 'px'); g.style.animationDelay = (i * 0.12) + 's';
+    g.innerHTML = '<circle class="halo" r="8.5"/><circle class="dot" r="9"/><text y="3.8"></text><title></title>';
+    g.querySelector('text').textContent = String(i + 1); g.querySelector('title').textContent = `${it.code} · ${label}`;
+    pins.append(g);
+    const row = document.createElement('button'); row.type = 'button'; row.dataset.i = i; row.style.setProperty('--c', c);
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
+    const t = document.createElement('span'); t.className = 't'; const b = document.createElement('b'); b.textContent = it.code;
+    const em = document.createElement('em'); em.textContent = '→ ' + label; t.append(b, em); row.append(n, t);
+    if (loc.via !== 'description') { const ap = document.createElement('span'); ap.className = 'ap'; ap.textContent = 'approx.'; ap.title = 'Location inferred from the code range only'; row.append(ap); }
+    lg.append(row);
+    const goto = () => document.querySelectorAll('#out .cd-codelist > li')[i]?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    [g, row].forEach(el => { el.onmouseenter = () => hlFault(i, true); el.onmouseleave = () => hlFault(i, false); el.onclick = goto; });
+  });
+  const note = document.createElement('p'); note.className = 'flnote'; note.textContent = 'Locations are approximate: derived from the code and its description, not from the car\'s own data.';
+  lg.append(note); lg.hidden = false;
+  $('out').querySelectorAll('.cd-codelist > li').forEach((li, i) => {
+    if (!items[i]) return;
+    li.dataset.i = i; li.style.setProperty('--sys', `var(--sys-${SYS_OF[String(items[i].code)[0].toUpperCase()] || 'powertrain'})`);
+    li.onmouseenter = () => hlFault(i, true); li.onmouseleave = () => hlFault(i, false);
+  });
+}
 for (const k of Object.keys(PRESETS)) $('preset').add(new Option(k, k));
 const load = () => $('frames').value = PRESETS[$('preset').value].join('\n');
 $('preset').onchange = () => { extraIds = []; $('sim').value = ''; load(); validate(); }; load();
@@ -270,6 +502,7 @@ function setCar(make, model, year, engine) {
   syncOther(); refreshInfo();
 }
 function refreshInfo() {
+  updateHero();
   clearTimeout(infoTimer);
   infoTimer = setTimeout(async () => {
     const c = getCar(), box = $('carinfo'), seq = ++infoSeq;
@@ -290,6 +523,17 @@ function refreshInfo() {
     } catch { if (seq === infoSeq) { box.className = 'carinfo'; box.textContent = ''; } }
   }, 200);
 }
+$('loc').addEventListener('input', () => { if (!$('loc').value.startsWith('Current position')) geoCoords = null; try { localStorage.setItem('candiag.loc', geoCoords ? '' : $('loc').value); } catch {} });
+try { $('loc').value = localStorage.getItem('candiag.loc') || ''; } catch {}
+if (DEMO) $('loc').placeholder = 'Demo data: try Cluj-Napoca';
+$('geo').onclick = () => {
+  if (!navigator.geolocation) { $('loc').placeholder = 'Geolocation is not available'; return; }
+  $('geo').disabled = true;
+  navigator.geolocation.getCurrentPosition(pos => {
+    geoCoords = {lat: +pos.coords.latitude.toFixed(4), lon: +pos.coords.longitude.toFixed(4)};
+    $('loc').value = `Current position (${geoCoords.lat}, ${geoCoords.lon})`; $('geo').disabled = false;
+  }, () => { $('loc').value = ''; $('loc').placeholder = 'Could not get your position: type a city'; $('geo').disabled = false; }, {timeout: 10000, maximumAge: 300000});
+};
 $('make').onchange = () => { fillModels(); fillYears(); syncOther(); refreshInfo(); };
 $('model').onchange = () => { fillYears(); syncOther(); refreshInfo(); };
 $('year').onchange = () => { syncOther(); refreshInfo(); };
@@ -311,21 +555,31 @@ async function post(path, body) {
 }
 function busy(on, msg) {
   $('run').disabled = on;
-  if (on) { $('out').innerHTML = `<div class="loading"><div class="spin"></div>${msg || 'Running the agents…'}</div>`; }
+  if (on) {
+    paintFaults(null);
+    const card = document.querySelector('main.results'); if (card.getBoundingClientRect().top < 70) card.scrollIntoView({behavior: 'smooth', block: 'start'});
+    $('out').innerHTML = `<div class="loading"><div class="scanwrap"><svg class="carsvg" viewBox="0 0 360 150" aria-hidden="true"><use href="#car"/></svg></div>`
+      + `<div class="steps">${AGENT_STEPS.map((a, i) => `<span style="animation-delay:${(i * 0.5).toFixed(1)}s">${a}</span>`).join('')}</div>${msg || 'Running the agents…'}</div>`;
+  }
 }
 function fail(e) {
-  $('trace').hidden = true; $('rawbox').hidden = true; $('summary').hidden = true; $('toolbar').hidden = true;
+  $('trace').hidden = true; $('rawbox').hidden = true; $('summary').hidden = true; $('toolbar').hidden = true; paintFaults(null);
   const d = document.createElement('div'); d.className = 'err'; d.textContent = 'Error: ' + e.message;
   $('out').replaceChildren(d);
 }
 function showTrace(trace) {
-  const t = $('trace'); t.hidden = false; t.replaceChildren();
-  trace.forEach((s, i) => {
-    if (i) { const a = document.createElement('span'); a.className = 'arrow'; a.textContent = '›'; t.append(a); }
-    const c = document.createElement('span'); c.className = 'step';
-    const b = document.createElement('b'); b.textContent = s.agent; c.append(b, document.createTextNode(` ${s.ms} ms`));
-    t.append(c);
+  const t = $('trace'); t.hidden = false; t.className = 'tl'; t.replaceChildren();
+  const total = trace.reduce((n, x) => n + (Number(x.ms) || 0), 0) || 1;
+  const bar = document.createElement('div'); bar.className = 'tlbar'; bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', 'Time spent per agent');
+  const lab = document.createElement('div'); lab.className = 'tllab';
+  trace.forEach((x, i) => {
+    const col = `hsl(${205 + i * 31} 70% 56%)`, ms = Number(x.ms) || 0;
+    const seg = document.createElement('span'); seg.style.flex = String(Math.max(ms, total * 0.012)); seg.style.setProperty('--c', col); seg.title = `${x.agent} ${ms} ms`; bar.append(seg);
+    const l = document.createElement('span'); l.style.setProperty('--c', col);
+    const d = document.createElement('i'), n = document.createElement('b'); n.textContent = x.agent; l.append(d, n, document.createTextNode(` ${ms} ms`)); lab.append(l);
   });
+  const tot = document.createElement('span'); tot.className = 'tltot'; tot.textContent = `total ${(total / 1000).toFixed(1)} s`; lab.append(tot);
+  t.append(bar, lab);
 }
 let last = null;
 function statBox(label, value, cls) {
@@ -333,11 +587,25 @@ function statBox(label, value, cls) {
   const b = document.createElement('b'); b.textContent = value; const s = document.createElement('span'); s.textContent = label;
   d.append(b, s); return d;
 }
+function ringSvg(done, total) {
+  done = Number(done) || 0; total = Number(total) || 0;
+  const R = 34, C = 2 * Math.PI * R, frac = total ? Math.min(done / total, 1) : 0;
+  const col = !total ? 'var(--muted)' : done >= total ? 'var(--ok)' : 'var(--warn)';
+  return `<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="${done} of ${total} codes resolved"><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--line)" stroke-width="9"/>`
+    + `<circle cx="42" cy="42" r="${R}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(frac * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/>`
+    + `<text x="42" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${total ? done + '/' + total : '–'}</text></svg>`;
+}
 function showSummary(page) {
   const box = $('summary'), sm = page.summary; box.replaceChildren();
   if (!sm) { box.hidden = true; return; }
-  box.append(statBox('codes found', sm.codes), statBox('resolved', sm.resolved, sm.resolved ? 'good' : ''), statBox('unresolved', sm.unresolved, sm.unresolved ? 'warnc' : ''));
-  box.hidden = false;
+  box.insertAdjacentHTML('afterbegin', ringSvg(sm.resolved, sm.codes));
+  const stats = document.createElement('div'); stats.className = 'stats';
+  stats.append(statBox('codes found', sm.codes), statBox('resolved', sm.resolved, sm.resolved ? 'good' : ''), statBox('unresolved', sm.unresolved, sm.unresolved ? 'warnc' : ''));
+  box.append(stats); box.hidden = false;
+}
+function paintSystems(page) {
+  const sec = page.sections.find(x => x.type === 'detected_codes');
+  paintFaults(sec ? sec.items : null);
 }
 function makeCollapsible() {
   $('out').querySelectorAll('.cd-report section > h2').forEach(h => {
@@ -381,7 +649,7 @@ $('dl').onclick = () => {
 function show(data) {
   last = data;
   $('out').innerHTML = data.html;            // HTML produced (and escaped) by the formatter agent
-  showSummary(data.page); $('toolbar').hidden = false; makeCollapsible();
+  showSummary(data.page); $('toolbar').hidden = false; makeCollapsible(); paintSystems(data.page);
   $('raw').textContent = JSON.stringify(data, null, 2); $('rawbox').hidden = false;
   showTrace(data.trace);
   const form = $('out').querySelector('form.cd-questions');
@@ -407,7 +675,9 @@ $('run').onclick = async () => {
     else if (c.year) throw new Error('Year must be 4 digits, e.g. 2025.');
     if (c.engine) car.engine = c.engine;
     try { localStorage.setItem('candiag.car', JSON.stringify({...car})); } catch {}
-    show(await post('/v1/diagnose', {car, candump: $('frames').value, extra_response_ids: extraIds, language: $('lang').value}));
+    const body = {car, candump: $('frames').value, extra_response_ids: extraIds, language: $('lang').value, client_time: localIso()};
+    const location = getLocation(); if (location) body.location = location;
+    show(await post('/v1/diagnose', body));
   } catch (e) { fail(e); }
   finally { $('run').disabled = false; }
 };

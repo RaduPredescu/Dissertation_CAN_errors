@@ -141,21 +141,32 @@ class DiagFlow:
         ok = all(a['ready'] and a.get('llm', {}).get('ok', True) for a in agents.values())
         return {'ok': ok, 'agents': agents}
 
-    def _format(self, kind: str, ctx: dict, rid: str, trace: list[dict], items, issues, questions=None, session_id=None) -> dict:
+    def _workshops(self, ctx: dict, rid: str, trace: list[dict]) -> dict | None:
+        """Last resort when no solution was found: nearby workshops. Optional agent; a failure never blocks the answer."""
+        if 'workshops' not in self.urls:
+            return None
+        try:
+            return self._call('workshops', '/v1/run', {'car': ctx['car'], 'location': ctx.get('location'), 'now': ctx.get('client_time'),
+                                                       'language': ctx['language']}, rid, trace)
+        except AgentError as exc:
+            return {'status': 'unavailable', 'detail': exc.detail[:120], 'workshops': []}
+
+    def _format(self, kind: str, ctx: dict, rid: str, trace: list[dict], items, issues, questions=None, session_id=None, workshops=None) -> dict:
         out = self._call('formatter', '/v1/run', {
             'kind': kind, 'car': ctx['car'], 'language': ctx['language'], 'codes': ctx['codes'],
             'canfilter_notes': ctx['notes'], 'items': items, 'issues': issues, 'verdict': overall_verdict(items, issues),
-            'questions': questions or [], 'session_id': session_id}, rid, trace)
+            'questions': questions or [], 'session_id': session_id, 'workshops': workshops}, rid, trace)
         status = {'result': 'complete', 'needs_input': 'needs_input', 'no_solution': 'no_solution'}[kind]
         return {'request_id': rid, 'status': status, 'session_id': session_id, 'schema_version': out['schema_version'],
-                'page': out['page'], 'html': out['html'], 'vehicle': ctx.get('vehicle'), 'trace': trace}
+                'page': out['page'], 'html': out['html'], 'vehicle': ctx.get('vehicle'), 'workshops': workshops, 'trace': trace}
 
-    def diagnose(self, car: dict, frames: list, candump: str | None, language: str, extra_response_ids: list[int] | None = None) -> dict:
+    def diagnose(self, car: dict, frames: list, candump: str | None, language: str, extra_response_ids: list[int] | None = None,
+                 location: dict | None = None, client_time: str | None = None) -> dict:
         rid, trace = uuid.uuid4().hex[:12], []
         cf = self._call('canfilter', '/v1/run', {'car': car, 'frames': frames, 'candump': candump, 'extra_response_ids': extra_response_ids or []}, rid, trace)
         codes = [{**{k: c[k] for k in ('code', 'system', 'scope')}, 'description': c.get('description')} for c in cf['codes']]
         vehicle = self._vehicle(cf['car'], rid, trace)
-        ctx = {'car': cf['car'], 'language': language, 'codes': cf['codes'], 'vehicle': vehicle,
+        ctx = {'car': cf['car'], 'language': language, 'codes': cf['codes'], 'vehicle': vehicle, 'location': location, 'client_time': client_time,
                'notes': cf['notes'] + ([vehicle_note(vehicle)] if vehicle else [])}
         items: list[dict] = []
         issues: list[dict] = []
@@ -204,6 +215,8 @@ class DiagFlow:
         items = s['items'] + val['items']
         issues = s['issues'] + val['issues']
         any_resolved = any(i['status'] == 'resolved' for i in items)
-        response = self._format('result' if any_resolved else 'no_solution', ctx, rid, trace, items, issues)
+        symptoms_solved = any(i['topic_type'] == 'symptoms' and i['status'] == 'resolved' for i in val['items'])
+        workshops = None if symptoms_solved else self._workshops(ctx, rid, trace)  # nothing found online: point to a workshop
+        response = self._format('result' if any_resolved else 'no_solution', ctx, rid, trace, items, issues, workshops=workshops)
         s['done'], s['last'] = True, response
         return response

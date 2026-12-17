@@ -10,9 +10,10 @@ from candiag.forum_b.app import app as forum_b
 from candiag.symptoms.app import app as symptoms
 from candiag.validator.app import app as validator
 from candiag.vehicle.app import app as vehicle
+from candiag.workshops.app import app as workshops
 
 DIAG_APPS = {'canfilter': canfilter, 'forum-a': forum_a, 'forum-b': forum_b, 'symptoms': symptoms,
-             'validator': validator, 'formatter': formatter, 'vehicle': vehicle}
+             'validator': validator, 'formatter': formatter, 'vehicle': vehicle, 'workshops': workshops}
 
 
 class DiagRouter(httpx.BaseTransport):

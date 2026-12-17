@@ -11,6 +11,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, model_validator
 
 from ..common.car import Car
+from ..common.location import Location
 from ..common.service import create_app
 from ..vehicle.resolver import lookup, vehicle_tree
 from .flow import AGENTS, AgentError, DiagFlow, SessionClosed, SessionNotFound, UnknownQuestion
@@ -31,8 +32,9 @@ def require_api_key(x_api_key: str | None = Header(default=None)):
 
 def agent_urls() -> dict[str, str]:
     urls = {a: os.environ.get(f'{a.upper().replace("-", "_")}_URL', f'http://{a}.agent-{a}.svc.cluster.local:8080') for a in AGENTS}
-    if os.environ.get('VEHICLE_URL'):  # optional agent: signal-map lookup for the car
-        urls['vehicle'] = os.environ['VEHICLE_URL']
+    for optional in ('vehicle', 'workshops'):  # optional agents: signal-map lookup, nearby workshops
+        if os.environ.get(f'{optional.upper()}_URL'):
+            urls[optional] = os.environ[f'{optional.upper()}_URL']
     return urls
 
 
@@ -49,6 +51,8 @@ class DiagnoseRequest(BaseModel):
     candump: str | None = Field(default=None, max_length=2_000_000)
     extra_response_ids: list[int] = Field(default_factory=list, max_length=32)
     language: str = Field(default='en', pattern=r'^[a-z]{2}$')
+    location: Location | None = None      # used only to find workshops when no solution is found
+    client_time: str | None = Field(default=None, pattern=r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})?$')
 
     @model_validator(mode='after')
     def _has_input(self):
@@ -82,7 +86,8 @@ def _agent_http_error(exc: AgentError) -> HTTPException:
 @app.post('/v1/diagnose', dependencies=[Depends(require_api_key)])
 def diagnose(req: DiagnoseRequest):
     try:
-        return get_flow().diagnose(req.car.model_dump(), req.frames, req.candump, req.language, req.extra_response_ids)
+        return get_flow().diagnose(req.car.model_dump(), req.frames, req.candump, req.language, req.extra_response_ids,
+                                  req.location.model_dump(exclude_none=True) if req.location else None, req.client_time)
     except AgentError as exc:
         raise _agent_http_error(exc)
 

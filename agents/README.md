@@ -19,6 +19,7 @@ car + frames ─► canfilter ─► forum-a ─┐
 | vehicle (optional) | `agent-vehicle` | fallback only | Car make/model/year -> platform + signal map (DBC) from vendored opendbc (MIT). `trusted` only for a model+year the catalog lists; otherwise the closest platform is reported as unverified. Orchestrator calls it when `VEHICLE_URL` is set; failures never block a diagnosis. Rebuild the catalog with `scripts/build_vehicle_catalog.py <opendbc checkout>` |
 | web-ui | `web-ui` | no | Serves the single-page app (`candiag/web_ui/index.html`) with its API base and CSP; production mode hides the demo banner and simulator picker |
 | api-gateway | `web-api` | no | Public API: forwards an allow-list of routes (`/api/v1/...`) to the orchestrator, adds the orchestrator key server-side, optional `PUBLIC_API_KEY`, body-size limit. The only caller the orchestrator accepts |
+| workshops (optional) | `agent-workshops` | no | Last resort: when the symptoms search also finds nothing, lists car workshops near the client (OpenStreetMap: Nominatim + Overpass), ranked open now, then unknown hours, then closed, with make match and distance. Needs the client's location (UI field or coordinates) and `WORKSHOPS_CONTACT` (Nominatim usage policy). Hours are evaluated only for simple `opening_hours` patterns; otherwise "not verified". Orchestrator calls it when `WORKSHOPS_URL` is set; failures never block the answer |
 | formatter | `agent-formatter` | no | Page model v1.0 (JSON, plain text) + escaped HTML fragment; en/ro |
 | diag-orchestrator | `diag-orchestrator` | no | Runs the flow, keeps the symptoms session |
 
@@ -51,7 +52,7 @@ Score the flow against the simulator's ground truth (stack running, e.g. `make r
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 make test
 make run-diag-mock      # no LLM/search keys: rule-based stand-ins + tests/fixtures_search.json; demo UI at http://127.0.0.1:8200/demo
-# real: export LITELLM_BASE_URL LITELLM_API_KEY LLM_MODEL SEARCH_PROVIDER=searxng SEARXNG_URL=...   then: make run-diag
+# real: export LLM_MODE=groq GROQ_API_KEY LLM_MODEL SEARCH_PROVIDER=searxng SEARXNG_URL=...   then: make run-diag
 ```
 Forum domains are in [candiag/forum/forums.yaml](candiag/forum/forums.yaml) — starting defaults, verify them for your cars.
 
@@ -70,7 +71,7 @@ The Azure foundation (resource group, VNet, ACR, AKS) is in [../infra/](../infra
 az aks get-credentials -g rg-canlab-dev -n aks-canlab-dev
 make image ACR=<acr_name> TAG=<tag>            # az acr build, no local Docker needed
 
-export LITELLM_BASE_URL=https://<litellm-host>/v1 LITELLM_API_KEY=... LLM_MODEL=<alias>
+export GROQ_API_KEY=gsk_... LLM_MODEL=<groq model id>   # Groq Cloud. Other OpenAI-compatible proxy: LLM_PROVIDER=litellm LITELLM_BASE_URL=... LITELLM_API_KEY=... LLM_MODEL=...
 export SEARCH_PROVIDER=searxng API_KEY=generate  # or brave + BRAVE_API_KEY; API_KEY is optional
 make secrets                                    # creates the namespaces + secrets; values never touch a file or command line
 make deploy ACR=<acr_name> TAG=<tag>

@@ -8,7 +8,7 @@ from candiag.common.llm import LLMClient, LLMUnavailable, extract_json
 
 def client_with(handler, **env):
     c = LLMClient()
-    c.mode, c.base_url, c.api_key, c.max_retries = 'litellm', 'http://litellm.test/v1', 'sk-test', 3
+    c.mode, c.base_url, c.api_key, c.max_retries, c.model = 'litellm', 'http://litellm.test/v1', 'sk-test', 3, c.model or 'test-model'
     c._transport = httpx.MockTransport(handler)
     return c
 
@@ -66,3 +66,32 @@ def test_gives_up_after_bad_json(monkeypatch):
     monkeypatch.setattr('candiag.common.llm.time.sleep', lambda s: None)
     with pytest.raises(LLMUnavailable):
         client_with(lambda r: chat('not json at all')).complete_json('s', 'u')
+
+
+def test_groq_mode_and_qwen_think_blocks(monkeypatch):
+    monkeypatch.setenv('LLM_MODE', 'groq')
+    monkeypatch.setenv('GROQ_API_KEY', 'gsk-test')
+    monkeypatch.setenv('LLM_MODEL', 'qwen/qwen3-32b')
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        text = '<think>maybe {"x": 1} first</think>\n{"ok": true}'
+        return httpx.Response(200, json={'choices': [{'message': {'content': text}}]})
+
+    c = LLMClient()
+    c._transport = httpx.MockTransport(handler)
+    assert c.complete_json('sys', 'hi') == {'ok': True}
+    r = seen[0]
+    assert str(r.url) == 'https://api.groq.com/openai/v1/chat/completions' and r.headers['authorization'] == 'Bearer gsk-test'
+    assert json.loads(r.content)['model'] == 'qwen/qwen3-32b' and c.check()['mode'] == 'groq'
+    monkeypatch.setenv('LLM_REASONING_FORMAT', 'hidden')
+    c2 = LLMClient()
+    c2._transport = httpx.MockTransport(handler)
+    c2.complete_json('s', 'u')
+    assert json.loads(seen[-1].content)['reasoning_format'] == 'hidden'
+    monkeypatch.delenv('GROQ_API_KEY')
+    assert 'GROQ_API_KEY' in LLMClient().config_error()
+    monkeypatch.setenv('GROQ_API_KEY', 'k')
+    monkeypatch.delenv('LLM_MODEL')
+    assert LLMClient().config_error() == 'LLM_MODEL is not set'
