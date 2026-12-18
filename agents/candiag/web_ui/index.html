@@ -272,7 +272,7 @@ button.primary::before{content:"";width:16px;height:16px;background:currentColor
     <label class="f">Model<select id="model"></select><input id="model_x" class="other" type="text" maxlength="60" placeholder="Type the model" hidden></label>
     <div class="grid2">
       <label class="f">Year<select id="year"></select><input id="year_x" class="other" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2025" hidden></label>
-      <label class="f">Engine (optional)<input id="engine" type="text" maxlength="60" placeholder="e.g. 2.0 TDI"></label>
+      <label class="f">Engine (optional)<input id="engine" type="text" maxlength="60" list="engine_list" autocomplete="off" placeholder="Pick or type"><datalist id="engine_list"></datalist></label>
     </div>
     <p class="carinfo" id="carinfo" aria-live="polite">Choose a vehicle.</p>
     <label class="f">Your location (optional)
@@ -465,7 +465,7 @@ validate();
 
 // ---- vehicle picker: makes/models/years come from the signal-map catalog; "Other" accepts any car ----
 const OTHER = '__other__';
-let TREE = {}, infoTimer = 0, infoSeq = 0;
+let TREE = {}, ENGINES = {}, infoTimer = 0, infoSeq = 0;
 const span = sp => sp.map(([a, b]) => a === b ? a : `${a}–${b}`).join(', ');
 function options(sel, items, otherLabel) {
   sel.innerHTML = '';
@@ -476,6 +476,14 @@ function fillMakes() { options($('make'), Object.keys(TREE).map(m => [m, m]), 'O
 function fillModels() {
   const models = TREE[$('make').value] || {};
   options($('model'), Object.entries(models).map(([m, sp]) => [m, `${m}  (${span(sp)})`]), 'Other model…');
+}
+function fillEngines() {
+  const make = $('make').value === OTHER ? $('make_x').value.trim() : $('make').value, model = $('model').value === OTHER ? $('model_x').value.trim() : $('model').value;
+  const year = +($('year').value === OTHER ? $('year_x').value : $('year').value), spans = (ENGINES[make] || {})[model] || [];
+  const hit = spans.filter(x => year >= x.from && year <= x.to), list = hit.length ? hit : spans;
+  const names = [...new Set(list.flatMap(x => x.engines))];
+  $('engine_list').replaceChildren(...names.map(n => Object.assign(document.createElement('option'), {value: n})));
+  if (names.length === 1 && !$('engine').value) $('engine').value = names[0];
 }
 function fillYears() {
   const spans = (TREE[$('make').value] || {})[$('model').value] || [], ys = new Set();
@@ -499,7 +507,7 @@ function setCar(make, model, year, engine) {
   fillYears();
   if (year != null && !pick($('year'), year)) $('year_x').value = year;
   if (engine !== undefined) $('engine').value = engine || '';
-  syncOther(); refreshInfo();
+  fillEngines(); syncOther(); refreshInfo();
 }
 function refreshInfo() {
   updateHero();
@@ -534,12 +542,13 @@ $('geo').onclick = () => {
     $('loc').value = `Current position (${geoCoords.lat}, ${geoCoords.lon})`; $('geo').disabled = false;
   }, () => { $('loc').value = ''; $('loc').placeholder = 'Could not get your position: type a city'; $('geo').disabled = false; }, {timeout: 10000, maximumAge: 300000});
 };
-$('make').onchange = () => { fillModels(); fillYears(); syncOther(); refreshInfo(); };
-$('model').onchange = () => { fillYears(); syncOther(); refreshInfo(); };
-$('year').onchange = () => { syncOther(); refreshInfo(); };
-['make_x', 'model_x', 'year_x'].forEach(id => $(id).oninput = refreshInfo);
+$('make').onchange = () => { $('engine').value = ''; fillModels(); fillYears(); fillEngines(); syncOther(); refreshInfo(); };
+$('model').onchange = () => { $('engine').value = ''; fillYears(); fillEngines(); syncOther(); refreshInfo(); };
+$('year').onchange = () => { fillEngines(); syncOther(); refreshInfo(); };
+['make_x', 'model_x', 'year_x'].forEach(id => $(id).addEventListener('input', () => { if (id !== 'year_x') $('engine').value = ''; fillEngines(); }));
+['make_x', 'model_x', 'year_x', 'engine'].forEach(id => $(id).addEventListener('input', refreshInfo));
 (async () => {
-  try { TREE = (await (await fetch(API + '/v1/vehicles')).json()).vehicles || {}; } catch { TREE = {}; }
+  try { const d = await (await fetch(API + '/v1/vehicles')).json(); TREE = d.vehicles || {}; ENGINES = d.engines || {}; } catch { TREE = {}; }
   fillMakes();
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('candiag.car')); } catch {}

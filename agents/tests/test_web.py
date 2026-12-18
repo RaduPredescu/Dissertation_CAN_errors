@@ -175,3 +175,12 @@ def test_only_the_gateway_may_call_the_orchestrator():
     env = {e['name'] for e in dep['spec']['template']['spec']['containers'][0]['env']}
     assert 'DEMO_UI' not in env
     assert (K8S / 'kustomization.yaml').read_text().count('web.yaml') == 1
+
+
+def test_vehicles_endpoint_lists_engines():
+    from candiag.vehicle.resolver import engine_options, vehicle_tree
+    tree, eng = vehicle_tree(), engine_options()
+    for make, models in eng.items():
+        for model, spans in models.items():
+            assert model in tree[make], f'{make} {model} not in catalog'
+            assert all(s['from'] <= s['to'] and s['engines'] for s in spans)

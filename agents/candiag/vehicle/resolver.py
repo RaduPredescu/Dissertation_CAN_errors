@@ -67,6 +67,11 @@ def vehicle_tree() -> dict[str, dict[str, list[list[int]]]]:
     return tree
 
 
+@lru_cache(maxsize=1)
+def engine_options() -> dict[str, dict[str, list[dict]]]:
+    return json.loads((ROOT / 'engines.json').read_text(encoding='utf-8'))['engines']
+
+
 def known_makes() -> list[str]:
     return sorted({r['car']['make'] for r in _index()})
 

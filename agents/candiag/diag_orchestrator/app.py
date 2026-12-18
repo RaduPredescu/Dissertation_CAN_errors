@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field, model_validator
 from ..common.car import Car
 from ..common.location import Location
 from ..common.service import create_app
-from ..vehicle.resolver import lookup, vehicle_tree
+from ..vehicle.resolver import engine_options, lookup, vehicle_tree
 from .flow import AGENTS, AgentError, DiagFlow, SessionClosed, SessionNotFound, UnknownQuestion
 
 app = create_app('diag-orchestrator')
@@ -109,7 +109,7 @@ def answers(session_id: str, req: AnswersRequest):
 @app.get('/v1/vehicles')
 def vehicles():
     """Cars with a known signal map (opendbc catalog), for pickers. Public reference data; the client may still send any car."""
-    return {'vehicles': vehicle_tree()}
+    return {'vehicles': vehicle_tree(), 'engines': engine_options()}
 
 
 @app.get('/v1/vehicles/match')
