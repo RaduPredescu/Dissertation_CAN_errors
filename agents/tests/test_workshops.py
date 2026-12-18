@@ -242,3 +242,19 @@ def test_manifests_add_the_workshops_agent_with_egress_but_no_secrets_mount_requ
     assert any(e.get('to') == [{'ipBlock': {'cidr': '0.0.0.0/0'}}] for e in np['spec']['egress'])
     orch_dep = next(d for d in docs if d['kind'] == 'Deployment' and d['metadata']['namespace'] == 'diag-orchestrator')
     assert any(e['name'] == 'WORKSHOPS_URL' for e in orch_dep['spec']['template']['spec']['containers'][0]['env'])
+
+
+def test_overpass_falls_back_to_next_mirror(osm):
+    class Flaky(FakeOSM):
+        def handle_request(self, request):
+            self.requests.append(request)
+            if 'nominatim' in request.url.host:
+                return httpx.Response(200, json=[{'lat': '46.77', 'lon': '23.62', 'display_name': 'Cluj'}])
+            if request.url.host == 'overpass-api.de':
+                return httpx.Response(502)
+            return httpx.Response(200, json={'elements': [{'type': 'node', 'id': 1, 'lat': 46.76, 'lon': 23.63, 'tags': {'name': 'Garage 1'}}]})
+    t = Flaky()
+    ws_mod.app.state.transport = t
+    out = run(location={'query': 'Cluj'}, now=MON_10)
+    assert out['status'] == 'ok' and [w['name'] for w in out['workshops']] == ['Garage 1']
+    assert [r.url.host for r in t.requests if 'overpass' in r.url.host][:2] == ['overpass-api.de', 'overpass.private.coffee']

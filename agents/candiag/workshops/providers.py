@@ -10,7 +10,8 @@ from pathlib import Path
 import httpx
 
 NOMINATIM = 'https://nominatim.openstreetmap.org/search'
-OVERPASS = 'https://overpass-api.de/api/interpreter'
+OVERPASS = ('https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter,'
+            'https://overpass.kumi.systems/api/interpreter')
 
 
 class ProviderError(RuntimeError):
@@ -56,7 +57,7 @@ class OSM:
         self.timeout = float(os.environ.get('WORKSHOPS_TIMEOUT_S', '25'))
         self.transport = transport
         self.nominatim = os.environ.get('NOMINATIM_URL', NOMINATIM)
-        self.overpass = os.environ.get('OVERPASS_URL', OVERPASS)
+        self.overpass = [u.strip() for u in os.environ.get('OVERPASS_URL', OVERPASS).split(',') if u.strip()]
 
     def config_error(self) -> str | None:
         if not self.contact:
@@ -91,13 +92,19 @@ class OSM:
 
     def places(self, lat: float, lon: float, radius_km: float) -> list[dict]:
         q = f'[out:json][timeout:20];nwr["shop"="car_repair"](around:{int(radius_km * 1000)},{lat:.5f},{lon:.5f});out center 80;'
-        try:
-            with self._client() as c:
-                r = c.post(self.overpass, data={'data': q})
-            r.raise_for_status()
-            elements = r.json().get('elements', [])
-        except (httpx.HTTPError, ValueError, AttributeError) as exc:
-            raise ProviderError(f'workshop search failed: {exc}') from exc
+        errors = []
+        elements = None
+        with self._client() as c:
+            for url in self.overpass:  # public mirrors fail often (502/429); try the next one
+                try:
+                    r = c.post(url, data={'data': q})
+                    r.raise_for_status()
+                    elements = r.json().get('elements', [])
+                    break
+                except (httpx.HTTPError, ValueError, AttributeError) as exc:
+                    errors.append(f'{url}: {exc}')
+        if elements is None:
+            raise ProviderError(f'workshop search failed on all Overpass endpoints: {"; ".join(errors)}')
         out = []
         for e in elements:
             c = e.get('center') or e
