@@ -158,7 +158,7 @@ def test_demo_page_is_gated_by_env(make, monkeypatch):
     assert client.get('/demo').status_code == 404
     monkeypatch.setenv('DEMO_UI', '1')
     r = client.get('/demo')
-    assert r.status_code == 200 and 'CAN diagnostics' in r.text
+    assert r.status_code == 200 and 'CAN fault diagnosis' in r.text
 
 
 def _sim_frames(name):
