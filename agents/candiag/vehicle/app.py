@@ -6,11 +6,13 @@ make's catalog entries; the answer is validated against the catalog and reported
 from __future__ import annotations
 import json
 
-from pydantic import BaseModel
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
 
 from ..common.car import Car
 from ..common.llm import LLMBadOutput, LLMClient, LLMUnavailable
 from ..common.service import create_app
+from . import synth
 from .resolver import catalog, dbc_summary, lookup, platform_by_id, platform_choices
 
 llm = LLMClient('VEHICLE_MODEL')
@@ -66,4 +68,28 @@ def run(req: VehicleRequest):
     result['decoder_available'] = bool(name)
     result['trusted'] = result['status'] == 'verified'  # only a model+year match listed by opendbc; everything else is a best guess
     result['source'] = catalog()['source']
+    result['sample_scenarios'] = synth.supported_scenarios(name) if name else []
     return result
+
+
+class GenerateRequest(BaseModel):
+    car: Car
+    scenario: str = Field(default='healthy', pattern=r'^[a-z_]{1,30}$')
+    seconds: float = Field(default=10.0, ge=4, le=synth.MAX_SECONDS)
+    wheel: str = Field(default='fr', pattern='^(fl|fr|rl|rr)$')
+    seed: int = Field(default=1, ge=0, le=10_000)
+
+
+@app.post('/v1/generate')
+def generate(req: GenerateRequest):
+    """Synthetic candump for this car: real message layouts from its DBC, scripted values. See the returned report for what is real."""
+    match = lookup(req.car)
+    name = (match['dbc'] or {}).get('name')
+    if not name:
+        raise HTTPException(status_code=422, detail='no signal map is known for this car, so no frames can be generated')
+    try:
+        out = synth.generate(name, req.scenario, req.seconds, req.wheel, None, req.seed)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    out['report']['vehicle_match'] = {'status': match['status'], 'platform': match['platform'], 'notes': match['notes']}
+    return out

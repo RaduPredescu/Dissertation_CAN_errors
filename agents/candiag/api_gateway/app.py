@@ -69,6 +69,12 @@ def vehicle_match(request: Request):
     return forward(request, 'GET', '/v1/vehicles/match')
 
 
+@app.post('/api/v1/vehicles/sample')
+async def vehicle_sample(request: Request):
+    check_key(request)
+    return forward(request, 'POST', '/v1/vehicles/sample', await read_body(request))
+
+
 @app.post('/api/v1/diagnose')
 async def diagnose(request: Request):
     check_key(request)

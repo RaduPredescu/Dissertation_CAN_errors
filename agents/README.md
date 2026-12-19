@@ -48,6 +48,14 @@ Score the flow against the simulator's ground truth (stack running, e.g. `make r
 
 `make gen-dbc-frames` encodes the simulator's telemetry with the real `vw_mqb.dbc` (real IDs, byte layouts, scales; ESP_21 also gets the published VW CRC and a rolling counter) and writes **new** files next to the simulator output: `dbc_candump.log`, `dbc_diag_candump.log` (adds the simulated tester session) and `evaluation/<scenario>/dbc_generation.json`. Carried: wheel speeds, vehicle speed, RPM, coolant, gear, ABS silence. Not carried (no signal in this DBC): battery voltage, DPF, EGR, DSG temperature, AWD, so those faults appear only as diagnostic codes. Cycle times are assumed and the layout is verified for Tiguan 2018-24, not the 2025 car. Synthetic: never replay onto a vehicle bus.
 
+## Sample frames for every car (generated from its own DBC)
+
+`POST /api/v1/vehicles/sample` (UI: **Generate sample frames** under Recorded data) writes a synthetic candump for the selected car. The car's DBC supplies the **real** message ids, byte layouts, scaling and offsets; the generator finds the speed, engine rpm, wheel-speed, coolant and battery signals by name, drives them with a scripted drive (idle, accelerate to 50 km/h, cruise), injects one fault, and appends standard OBD-II mode-03 fault-code frames. A scenario is offered for a car only when its DBC has the signals it needs, so the list differs per car (313 of the 372 catalog cars get fault scenarios; Ford and a few others get none because their signals are not recognisable).
+
+Scenarios: `healthy`, `wheel_sensor_fault`, `ecu_dropout`, `overheating`, `low_voltage`, `rpm_signal_loss`, `unstable_idle`. Every run returns a `report` saying what is real (ids, layouts, scales, fault-code frames, VW ESP_21 CRC) and what is invented (all values, send intervals, counters/checksums without a published rule, the exact model/year). Never replay these frames onto a real vehicle bus.
+
+Because the fault is planted, the signals agent can be scored against ground truth: `make eval-signals` generates every scenario for every DBC in the catalog and writes `evaluation/signals_eval.json` (currently 124 of 125 planted faults found, no findings on the 32 healthy runs; the miss is a single-message DBC that the agent's map-trust gate refuses to decode).
+
 ## Run locally (tests need no network)
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt

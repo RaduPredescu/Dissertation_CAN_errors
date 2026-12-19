@@ -26,7 +26,10 @@ deploy:
 	sed -i 's#REPLACE_ME.azurecr.io/canlab-agents#$(ACR).azurecr.io/canlab-agents#; s#newTag: .*#newTag: $(TAG)#' deploy/.build/kustomization.yaml
 	kubectl apply -k deploy/.build
 	rm -rf deploy/.build
+eval-signals:
+	PYTHONPATH=. $(PY) scripts/eval_signals.py
+
 gen-dbc-frames:
 	$(PY) -m candiag.vehicle.framegen --scenario all
 
-.PHONY: gen-dbc-frames manifests validate-manifests secrets image deploy run-diag-mock run-diag test eval
+.PHONY: eval-signals gen-dbc-frames manifests validate-manifests secrets image deploy run-diag-mock run-diag test eval

@@ -61,6 +61,10 @@ label.f{display:block;font:11px var(--mono);letter-spacing:.06em;text-transform:
 .locnote{display:block;margin-top:6px;font:11px/1.4 var(--sans);text-transform:none;letter-spacing:0;color:#6d727c}
 .sep{height:22px}
 .drop{border:1px dashed var(--conline);border-radius:2px;padding:8px 10px;margin:0 0 12px;font:12px var(--sans);color:var(--conmuted);display:flex;gap:8px;align-items:center;justify-content:space-between}
+.gen{margin:0 0 14px}
+.gen button{border:1px solid var(--conline);background:transparent;color:var(--context);border-radius:2px;padding:7px 12px;cursor:pointer;font:12px var(--mono);width:100%}
+.gen button:hover{border-color:var(--acc);color:var(--acc)}.gen button:disabled{opacity:.55;cursor:progress}
+.gen .vline{margin:8px 0 0;line-height:1.5;text-transform:none}
 .drop.over{border-color:var(--acc);color:var(--context)}
 .drop button{border:1px solid var(--conline);background:transparent;color:var(--context);border-radius:2px;padding:3px 10px;cursor:pointer;font:12px var(--mono)}
 .drop button:hover{border-color:var(--acc)}
@@ -278,6 +282,11 @@ pre{background:#14161a;color:#c8d3e2;padding:12px;border-radius:2px;overflow:aut
     <h2>Recorded data</h2>
     <label class="f">Example<select id="preset"></select></label>
     <label class="f" id="simbox">Simulator scenario (VW Tiguan 2025)<select id="sim"><option value="">None</option></select></label>
+    <div class="gen" id="genbox" hidden>
+      <label class="f">Sample frames for this car<select id="gen_scn"></select></label>
+      <button type="button" id="gen">Generate sample frames</button>
+      <p class="vline" id="genmsg" aria-live="polite"></p>
+    </div>
     <div class="drop" id="drop"><span>Drop a candump <code>.log</code> here, or</span><button type="button" id="pick">Choose file</button><input type="file" id="file" accept=".log,.txt,.asc,text/plain" hidden aria-label="Upload CAN log file"></div>
     <label class="f">CAN frames, one candump line each<textarea id="frames" spellcheck="false"></textarea></label>
     <p class="vline" id="vline" aria-live="polite"></p>
@@ -503,13 +512,32 @@ function setCar(make, model, year, engine) {
   if (engine !== undefined) $('engine').value = engine || '';
   fillEngines(); syncOther(); refreshInfo();
 }
+function fillScenarios(list) {
+  const sel = $('gen_scn'), keep = sel.value;
+  sel.replaceChildren(...list.map(x => new Option(x.title, x.id)));
+  if (list.some(x => x.id === keep)) sel.value = keep;
+  $('genbox').hidden = !list.length;
+}
+$('gen').onclick = async () => {
+  const c = getCar(), msg = $('genmsg');
+  $('gen').disabled = true; msg.className = 'vline'; msg.textContent = 'Generating…';
+  try {
+    const car = {make: c.make, model: c.model};
+    if (/^\d{4}$/.test(c.year)) car.year = parseInt(c.year, 10);
+    const out = await post('/v1/vehicles/sample', {car, scenario: $('gen_scn').value, seconds: 10});
+    extraIds = []; $('sim').value = ''; $('frames').value = out.candump.trimEnd(); validate();
+    const r = out.report, codes = r.trouble_codes.length ? ` Trouble code${r.trouble_codes.length > 1 ? 's' : ''} in the data: ${r.trouble_codes.join(', ')}.` : ' No trouble codes in this one.';
+    msg.textContent = `${r.frames.total} synthetic frames with the real layout of ${r.dbc}.${codes} Values and timing are simulated.`;
+  } catch (e) { msg.className = 'vline bad'; msg.textContent = e.message; }
+  finally { $('gen').disabled = false; }
+};
 function refreshInfo() {
   updateHero();
   clearTimeout(infoTimer);
   infoTimer = setTimeout(async () => {
     const c = getCar(), box = $('carinfo'), seq = ++infoSeq;
     const say = (cls, label, text) => { box.className = 'carinfo ' + cls; box.replaceChildren(); const b = document.createElement('b'); b.textContent = label; box.append(b, ' ' + text); };
-    if (!c.make || !c.model) { box.className = 'carinfo'; box.textContent = 'Choose a make and model.'; return; }
+    if (!c.make || !c.model) { box.className = 'carinfo'; box.textContent = 'Choose a make and model.'; fillScenarios([]); return; }
     try {
       const q = new URLSearchParams({make: c.make, model: c.model});
       if (/^\d{4}$/.test(c.year)) q.set('year', c.year);
@@ -517,12 +545,13 @@ function refreshInfo() {
       if (!r.ok) throw new Error(r.status);
       const m = await r.json();
       if (seq !== infoSeq) return;
+      fillScenarios(m.scenarios || []);
       const hit = m.matched ? `${m.matched.make} ${m.matched.model} ${m.matched.year_from}–${m.matched.year_to}` : '';
       if (m.trusted) say('ok', 'Signal map available.', `${hit} (${m.dbc}).`);
       else if (m.platform) say('warn', 'Not verified for this car.',
         `Closest known: ${hit} (${m.dbc}).` + (m.candidates.length ? ` Unverified candidate: ${m.candidates.map(x => x.dbc).join(', ')}.` : '') + ' Trouble codes are still decoded.');
       else say('', 'No signal map.', 'Trouble codes are still decoded and researched.');
-    } catch { if (seq === infoSeq) { box.className = 'carinfo'; box.textContent = ''; } }
+    } catch { if (seq === infoSeq) { box.className = 'carinfo'; box.textContent = ''; fillScenarios([]); } }
   }, 200);
 }
 $('loc').addEventListener('input', () => { if (!$('loc').value.startsWith('Current position')) geoCoords = null; try { localStorage.setItem('candiag.loc', geoCoords ? '' : $('loc').value); } catch {} });
