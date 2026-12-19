@@ -53,12 +53,14 @@ class SearxngProvider(SearchProvider):
 
     def __init__(self, base_url: str, transport: httpx.BaseTransport | None = None, timeout: float = 20.0):
         self.base_url, self.transport, self.timeout = base_url.rstrip('/'), transport, timeout
+        # DuckDuckGo and Google block cloud IP ranges; Yahoo and Bing answer. Set SEARXNG_ENGINES to a comma list, or empty to use SearXNG's defaults.
+        self.engines = os.environ.get('SEARXNG_ENGINES', 'yahoo,bing').strip()
         self.degraded: list[str] = []  # upstream engines SearXNG could not use (blocked, rate-limited); an empty result may then mean "could not search"
 
     def _raw(self, query: str, limit: int) -> list[dict]:
         try:
             with httpx.Client(timeout=self.timeout, transport=self.transport) as c:
-                r = c.get(f'{self.base_url}/search', params={'q': query, 'format': 'json'})
+                r = c.get(f'{self.base_url}/search', params={'q': query, 'format': 'json', **({'engines': self.engines} if self.engines else {})})
             r.raise_for_status()
             data = r.json()
         except (httpx.HTTPError, ValueError) as exc:

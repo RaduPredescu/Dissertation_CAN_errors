@@ -95,3 +95,17 @@ def test_groq_mode_and_qwen_think_blocks(monkeypatch):
     monkeypatch.setenv('GROQ_API_KEY', 'k')
     monkeypatch.delenv('LLM_MODEL')
     assert LLMClient().config_error() == 'LLM_MODEL is not set'
+
+
+def test_429_waits_for_retry_after_and_keeps_the_providers_reason(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr('candiag.common.llm.time.sleep', lambda s: sleeps.append(s))
+    n = {'i': 0}
+
+    def handler(request):
+        n['i'] += 1
+        body = {'error': {'message': 'Rate limit reached for model on tokens per minute (TPM): Limit 8000'}}
+        return httpx.Response(429, json=body, headers={'retry-after': '7'}) if n['i'] < 3 else chat('{"ok": 1}')
+    assert client_with(handler).complete_json('s', 'u') == {'ok': 1} and sleeps == [7.0, 7.0]
+    with pytest.raises(LLMUnavailable, match='tokens per minute'):
+        client_with(lambda r: httpx.Response(429, json={'error': {'message': 'Rate limit reached for model on tokens per minute (TPM)'}})).complete_json('s', 'u')

@@ -100,7 +100,8 @@ class LLMClient:
                 user = user + '\n\nPrevious output was not valid JSON. Return ONLY one JSON object.'
             except (httpx.TransportError, _Retryable) as exc:
                 last_exc = exc
-                time.sleep(min(2 ** attempt, 8))
+                wait = getattr(exc, 'wait_s', None)
+                time.sleep(min(wait if wait else 2 ** attempt, 20))  # honour Retry-After (per-minute limits reset within seconds)
         raise LLMUnavailable(f'LLM call failed after {self.max_retries} attempts: {last_exc}')
 
     def _chat(self, system: str, user: str) -> str:
@@ -116,7 +117,7 @@ class LLMClient:
                 payload.pop('reasoning_format', None)
                 r = self._post(client, payload)
         if r.status_code in (408, 429) or r.status_code >= 500:
-            raise _Retryable(f'HTTP {r.status_code}')
+            raise _Retryable(f'HTTP {r.status_code}{_api_message(r)}', _retry_after(r))
         if r.status_code >= 400:
             raise LLMUnavailable(f'LLM API returned HTTP {r.status_code}: {r.text[:300]}')
         try:
@@ -130,4 +131,22 @@ class LLMClient:
 
 
 class _Retryable(RuntimeError):
-    pass
+    def __init__(self, message: str, wait_s: float | None = None):
+        super().__init__(message)
+        self.wait_s = wait_s
+
+
+def _api_message(r: httpx.Response) -> str:
+    """The provider's own explanation (e.g. which rate limit was hit), so it is not lost behind a bare status code."""
+    try:
+        msg = r.json().get('error', {}).get('message')
+    except (ValueError, AttributeError):
+        msg = None
+    return f': {" ".join(str(msg).split())[:220]}' if msg else ''
+
+
+def _retry_after(r: httpx.Response) -> float | None:
+    try:
+        return float(r.headers.get('retry-after', ''))
+    except ValueError:
+        return None

@@ -251,3 +251,16 @@ def test_brave_retries_when_rate_limited(monkeypatch):
     always = search.BraveProvider('k', transport=httpx.MockTransport(lambda r: httpx.Response(429)))
     with pytest.raises(search.SearchError):
         always.search('q', [])
+
+
+def test_searxng_is_pinned_to_engines_that_work_from_cloud_ips(monkeypatch):
+    import httpx
+    from candiag.common.search import SearxngProvider
+    seen = []
+    t = httpx.MockTransport(lambda r: (seen.append(dict(r.url.params)), httpx.Response(200, json={'results': []}))[1])
+    SearxngProvider('http://s.test', transport=t).search('q', [])
+    monkeypatch.setenv('SEARXNG_ENGINES', 'mojeek')
+    SearxngProvider('http://s.test', transport=t).search('q', [])
+    monkeypatch.setenv('SEARXNG_ENGINES', '')
+    SearxngProvider('http://s.test', transport=t).search('q', [])
+    assert seen[0]['engines'] == 'yahoo,bing' and seen[1]['engines'] == 'mojeek' and 'engines' not in seen[2]
