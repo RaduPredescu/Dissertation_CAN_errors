@@ -148,6 +148,11 @@ def synthesize(llm: LLMClient, car: Car, topic: str, results: list[dict], langua
             'confidence': raw.get('confidence') if raw.get('confidence') in ('high', 'medium', 'low') else 'low'}
 
 
+def empty_reason(provider) -> str:
+    """Why a search came back empty: a degraded search backend must not be reported as "nothing exists on the forums"."""
+    return 'search_degraded' if getattr(provider, 'degraded', None) else 'no_results'
+
+
 def make_item(topic_type: str, key: str, results: list[dict], sites: list[str], queries: list[str], syn: dict | None,
               reason: str | None = None) -> dict:
     found = bool(syn and syn['relevant'])
@@ -205,7 +210,7 @@ def build_forum_app(role: str, kind: str):
             except SearchError as exc:
                 return make_item('code', c.code, [], sites, queries, None, f'search_failed: {exc}'), True
             if not results:
-                item = make_item('code', c.code, [], sites, queries, None, 'no_results')
+                item = make_item('code', c.code, [], sites, queries, None, empty_reason(provider))
             else:
                 topic = f'diagnostic trouble code {c.code}' + (f' ({c.description})' if c.description else '')
                 try:

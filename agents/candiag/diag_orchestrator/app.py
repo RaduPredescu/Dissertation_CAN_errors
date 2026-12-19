@@ -32,7 +32,7 @@ def require_api_key(x_api_key: str | None = Header(default=None)):
 
 def agent_urls() -> dict[str, str]:
     urls = {a: os.environ.get(f'{a.upper().replace("-", "_")}_URL', f'http://{a}.agent-{a}.svc.cluster.local:8080') for a in AGENTS}
-    for optional in ('vehicle', 'workshops'):  # optional agents: signal-map lookup, nearby workshops
+    for optional in ('vehicle', 'signals', 'workshops'):  # optional agents: signal-map lookup, bus-traffic interpretation, nearby workshops
         if os.environ.get(f'{optional.upper()}_URL'):
             urls[optional] = os.environ[f'{optional.upper()}_URL']
     return urls

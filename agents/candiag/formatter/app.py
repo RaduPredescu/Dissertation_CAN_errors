@@ -10,7 +10,7 @@ from html import escape
 from pydantic import BaseModel, Field
 
 from ..common.car import Car
-from ..common.i18n import t
+from ..common.i18n import finding_text, t
 from ..common.service import create_app
 
 app = create_app('formatter')
@@ -29,11 +29,12 @@ class FormatRequest(BaseModel):
     questions: list[dict] = Field(default_factory=list)
     session_id: str | None = None
     workshops: dict | None = None
+    signals: dict | None = None
 
 
 def _reason(lang: str, reason: str | None) -> str:
     r = (reason or '').lower()
-    for key in ('no_results', 'no_forums_configured_for_make'):
+    for key in ('search_degraded', 'no_results', 'no_forums_configured_for_make'):
         if key in r:
             return t(lang, f'reason_{key}')
     return t(lang, 'reason_other')
@@ -72,6 +73,35 @@ def _workshops_section(lang: str, req: FormatRequest) -> dict | None:
             'labels': {'open': t(lang, 'open_now'), 'closed': t(lang, 'closed_now'), 'unknown': t(lang, 'hours_unknown')}}
 
 
+def _signals_section(lang: str, req: FormatRequest) -> tuple[dict | None, str | None]:
+    """-> (section, note). A note is returned instead of a section when the bus data could not be interpreted."""
+    g = req.signals
+    if not g:
+        return None, None
+    if g.get('status') == 'map_mismatch':
+        return None, t(lang, 'signals_mismatch')
+    if g.get('status') != 'ok' or not g.get('coverage'):
+        return None, None
+    findings = [{'id': str(f.get('id')), 'severity': 'warning' if f.get('severity') == 'warning' else 'info', 'kind': str(f.get('kind')),
+                 'text': finding_text(lang, f['kind'], f.get('params') or {}), 'meaning': t(lang, 'm_' + str(f['kind'])), 'codes': [str(c) for c in f.get('relates_to_codes') or []][:10]}
+                for f in (g.get('findings') or [])[:20] if f.get('kind')]
+    key = [{'name': str(x['name'])[:60], 'role': str(x['role']), 'label': t(lang, 'r_' + str(x['role'])), 'meaning': t(lang, 'rd_' + str(x['role']).split('_')[0]) if str(x['role']).startswith('wheel') else t(lang, 'rd_' + str(x['role'])), 'unit': str(x.get('unit') or '')[:12], 'min': x['min'], 'max': x['max'], 'mean': x['mean']}
+           for x in (g.get('signals') or []) if x.get('role')][:10]
+    msgs = [{'id': str(m['id'])[:12], 'name': str(m['name'])[:60], 'ecu': str(m.get('ecu') or '')[:60], 'frames': m['frames'], 'period_ms': m.get('period_ms')} for m in (g.get('messages') or [])[:15]]
+    cov, ip = g['coverage'], g.get('interpretation') or {}
+    known = {f['id'] for f in findings}
+    links = [{'code': str(x['code']), 'text': str(x['text'])[:400], 'finding_ids': [i for i in x.get('finding_ids', []) if i in known]} for x in (ip.get('links') or [])[:10]]
+    if not findings and not key:
+        return None, None
+    return {'type': 'signals', 'title': t(lang, 'signals_title'), 'status': 'findings' if findings else 'clean', 'decoder': g.get('decoder'),
+            'coverage_text': t(lang, 'signals_coverage', n=cov['frames_decoded'], total=cov['frames_considered'], dbc=g.get('decoder')),
+            'message': None if findings else t(lang, 'signals_none'), 'findings': findings, 'key_signals': key, 'messages': msgs,
+            'labels': {'means': t(lang, 'signals_means'), 'raw': t(lang, 'signals_raw'), 'messages': t(lang, 'signals_messages'), 'message': t(lang, 'signals_col_message'),
+                       'from': t(lang, 'signals_col_from'), 'frames': t(lang, 'signals_col_frames'), 'every': t(lang, 'signals_col_every')},
+            'summary': str(ip.get('summary') or '')[:600] or None, 'links': links, 'ai_label': t(lang, 'signals_ai'), 'related_label': t(lang, 'signals_related'),
+            'key_label': t(lang, 'signals_key'), 'unverified': None if g.get('map_trusted') else t(lang, 'signals_unverified'), 'note': t(lang, 'signals_note')}, None
+
+
 def build_page(req: FormatRequest) -> dict:
     lang = req.language
     sections: list[dict] = []
@@ -83,6 +113,9 @@ def build_page(req: FormatRequest) -> dict:
     resolved = [i for i in req.items if i['status'] == 'resolved']
     unresolved = [i for i in req.items if i['status'] != 'resolved']
     sections += [_diagnosis_section(lang, i) for i in resolved]
+    sig_section, sig_note = _signals_section(lang, req)
+    if sig_section:
+        sections.append(sig_section)
     if unresolved:
         sections.append({'type': 'unresolved', 'title': t(lang, 'unresolved_title'),
                          'items': [{'key': i['key'], 'reason': _reason(lang, i.get('reason'))} for i in unresolved if i['key'] != 'symptoms']
@@ -94,7 +127,7 @@ def build_page(req: FormatRequest) -> dict:
     ws = _workshops_section(lang, req)
     if ws:
         sections.append(ws)
-    notes = list(req.canfilter_notes) + [i['message'] for i in req.issues if i['severity'] == 'warning']
+    notes = list(req.canfilter_notes) + [i['message'] for i in req.issues if i['severity'] == 'warning'] + ([sig_note] if sig_note else [])
     if not req.codes:
         notes.insert(0, t(lang, 'no_codes'))
     if req.kind == 'no_solution':
@@ -196,6 +229,37 @@ def render_html(page: dict, lang: str) -> str:
             out.append('</ul>')
             if s.get('note'):
                 out.append(f'<p class="cd-wsnote">{e(s["note"])}</p>')
+        elif s['type'] == 'signals':
+            out.append(f'<p class="cd-sigmeta">{e(s["coverage_text"])}</p>')
+            if s.get('unverified'):
+                out.append(f'<p class="cd-sigwarn">{e(s["unverified"])}</p>')
+            if s.get('summary'):
+                out.append(f'<p class="cd-sigsummary"><small class="cd-agent">{e(s["ai_label"])}</small> {e(s["summary"])}</p>')
+            if s.get('message'):
+                out.append(f'<p class="cd-wsmsg">{e(s["message"])}</p>')
+            lb = s['labels']
+            if s['findings']:
+                out.append('<ul class="cd-siglist">')
+                for f in s['findings']:
+                    rel = ''.join(f'<span class="cd-code">{e(c)}</span>' for c in f['codes'])
+                    out.append(f'<li class="cd-sig-{e(f["severity"])}"><span class="cd-sigid">{e(f["id"])}</span><span class="cd-sigtext">{e(f["text"])}</span>'
+                               + (f'<span class="cd-sigrel">{e(s["related_label"])} {rel}</span>' if rel else '')
+                               + f'<p class="cd-sigmean"><b>{e(lb["means"])}</b> {e(f["meaning"])}</p></li>')
+                out.append('</ul>')
+            if s['links']:
+                out.append('<ul class="cd-siglinks">' + ''.join(
+                    f'<li><span class="cd-code">{e(x["code"])}</span>{e(x["text"])} <small class="cd-refs">{e(", ".join(x["finding_ids"]))}</small></li>' for x in s['links']) + '</ul>')
+            if s['key_signals']:
+                rows = ''.join(f'<tr><td><b>{e(k["label"])}</b><small>{e(k["meaning"])}</small><code>{e(lb["raw"])}: {e(k["name"])}</code></td>'
+                               f'<td>{e(str(k["min"]))}</td><td>{e(str(k["mean"]))}</td><td>{e(str(k["max"]))}</td><td>{e(k["unit"])}</td></tr>' for k in s['key_signals'])
+                out.append(f'<details class="cd-sigtable" open><summary>{e(s["key_label"])} ({len(s["key_signals"])})</summary>'
+                           f'<table><thead><tr><th></th><th>min</th><th>mean</th><th>max</th><th></th></tr></thead><tbody>{rows}</tbody></table></details>')
+            if s['messages']:
+                rows = ''.join(f'<tr><td><b>{e(m["name"])}</b><code>{e(m["id"])}</code></td><td>{e(m["ecu"])}</td><td>{e(str(m["frames"]))}</td>'
+                               f'<td>{e(str(m["period_ms"]) + " ms" if m["period_ms"] else "-")}</td></tr>' for m in s['messages'])
+                out.append(f'<details class="cd-sigtable cd-sigmsgs"><summary>{e(lb["messages"])} ({len(s["messages"])})</summary>'
+                           f'<table><thead><tr><th>{e(lb["message"])}</th><th>{e(lb["from"])}</th><th>{e(lb["frames"])}</th><th>{e(lb["every"])}</th></tr></thead><tbody>{rows}</tbody></table></details>')
+            out.append(f'<p class="cd-wsnote">{e(s["note"])}</p>')
         elif s['type'] == 'notes':
             out.append('<ul>' + ''.join(f'<li>{e(n)}</li>' for n in s['items']) + '</ul>')
         out.append('</section>')

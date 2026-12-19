@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from candiag.forum.core import forum_config
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -70,7 +71,7 @@ def test_forum_a_uses_brand_sites_and_drops_foreign_domains():
 
 def test_forum_b_uses_general_sites():
     body = run(forum_b, ['P0243']).json()
-    assert body['sites'] == ['reddit.com', 'mechanics.stackexchange.com'] and body['items'][0]['found']
+    assert body['sites'] == forum_config()['general_forums'] and {'reddit.com', 'mechanics.stackexchange.com'} <= set(body['sites']) and body['items'][0]['found']
     assert run(forum_b, ['P0133']).json()['items'][0]['found'] is False  # P0133 fixtures are on brand forums only
 
 

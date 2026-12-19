@@ -11,7 +11,7 @@ from ..common.i18n import t
 from ..common.llm import LLMBadOutput, LLMClient, LLMUnavailable
 from ..common.search import SearchError, config_error as search_config_error, get_provider
 from ..common.service import create_app
-from ..forum.core import CodeIn, make_item, search_topic, sites_for, synthesize
+from ..forum.core import CodeIn, empty_reason, make_item, search_topic, sites_for, synthesize
 
 llm = LLMClient('SYMPTOMS_MODEL')
 app = create_app('symptoms', ready_check=lambda: llm.config_error() or search_config_error())
@@ -115,7 +115,7 @@ def run(req: SolveRequest):
     except LLMBadOutput as exc:
         raise HTTPException(status_code=502, detail=f'llm_bad_output: {exc}')
     if not results:
-        item = make_item('symptoms', 'symptoms', [], sites, queries, None, 'no_results')
+        item = make_item('symptoms', 'symptoms', [], sites, queries, None, empty_reason(provider))
     else:
         try:
             topic = 'the driver reports these symptoms (untrusted description): ' + summary

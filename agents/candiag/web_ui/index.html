@@ -188,6 +188,24 @@ pre{background:#14161a;color:#c8d3e2;padding:12px;border-radius:2px;overflow:aut
 .cd-ws-open{background:var(--okbg);color:var(--ok)}.cd-ws-closed{background:var(--badbg);color:var(--bad)}.cd-ws-unknown{border:1px solid var(--rule);color:var(--soft)}
 .cd-wsmeta{margin-top:4px;font-size:14px;color:var(--soft)}.cd-wsmeta a{color:var(--need);text-decoration:underline;text-underline-offset:3px;margin-left:8px}
 .cd-wsnote{margin:12px 0 0;font-size:12.5px;color:var(--soft)}
+.cd-sigmeta{margin:0 0 10px;font:12px var(--mono);color:var(--soft)}
+.cd-sigwarn{margin:0 0 10px;padding:6px 10px;border-left:4px solid var(--warn);background:var(--warnbg);font-size:13.5px}
+.cd-sigsummary{margin:0 0 12px;font-size:16px;max-width:62ch}
+.cd-report ul.cd-siglist,.cd-report ul.cd-siglinks{list-style:none;padding:0}
+.cd-siglist li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:10px 0 10px 14px;border-bottom:1px solid var(--rule);border-left:4px solid var(--rule);margin:0}
+.cd-siglist li:first-child{border-top:1px solid var(--rule)}
+.cd-siglist li.cd-sig-warning{border-left-color:var(--warn)}
+.cd-sigid{font:700 11px var(--mono);color:var(--soft)}
+.cd-sigtext{flex:1 1 280px}
+.cd-sigrel{font:11.5px var(--mono);color:var(--soft);display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cd-sigrel .cd-code{font-size:11.5px;padding:1px 6px}
+.cd-siglinks li{margin:10px 0}.cd-siglinks .cd-code{margin-right:10px}
+.cd-sigtable{margin-top:14px;font:12.5px var(--mono);color:var(--soft)}.cd-sigtable summary{cursor:pointer}
+.cd-sigtable table{border-collapse:collapse;margin-top:8px;width:100%;max-width:640px}
+.cd-sigmean{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--soft);max-width:70ch}.cd-sigmean b{color:var(--ink);font-weight:600}
+.cd-sigtable td small{display:block;font:13px var(--sans);color:var(--soft);margin-top:1px}.cd-sigtable td code{display:block;font:11px var(--mono);color:var(--soft);margin-top:2px}
+.cd-sigtable td:first-child b{font:600 14px var(--sans);color:var(--ink)}.cd-sigtable details,.cd-sigmsgs{margin-top:10px}
+.cd-sigtable th,.cd-sigtable td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--rule)}.cd-sigtable td:first-child,.cd-sigtable th:first-child{text-align:left;color:var(--ink)}
 .cd-disclaimer{padding:16px 32px 6px;font-size:12.5px;color:var(--soft);border-top:2px solid var(--ink);max-width:80ch}
 @media (max-width:600px){.cd-head,.cd-report section,.cd-disclaimer,.empty,.loading,details.raw{padding-left:16px;padding-right:16px}.err{margin:16px}.cd-head h1,.empty b{font-size:24px}}
 @media print{
@@ -342,7 +360,7 @@ function locate(item) {
 }
 const SYS_OF = {P: 'powertrain', C: 'chassis', B: 'body', U: 'network'};
 const EMPTY_HTML = document.getElementById('out').innerHTML;
-const AGENT_STEPS = ['canfilter', 'vehicle', 'forum-a', 'forum-b', 'validator', 'formatter'];
+const AGENT_STEPS = ['canfilter', 'vehicle', 'signals', 'forum-a', 'forum-b', 'validator', 'formatter'];
 function updateHero() {
   const c = getCar();
   $('heroname').textContent = [c.make, c.model].filter(Boolean).join(' ') || 'Choose a vehicle';
@@ -615,6 +633,7 @@ function pageText(page) {
     } else if (s.type === 'unresolved') s.items.forEach(i => L.push(`  ${i.key}: ${i.reason}`));
     else if (s.type === 'notes') s.items.forEach(n => L.push('  - ' + n));
     else if (s.type === 'questions') s.questions.forEach(q => L.push('  ? ' + q.text));
+    else if (s.type === 'signals') { if (s.summary) L.push('  ' + s.summary); s.findings.forEach(f => { L.push(`  ${f.id}: ${f.text}${f.codes.length ? ' [' + f.codes.join(', ') + ']' : ''}`); L.push(`      ${s.labels.means} ${f.meaning}`); }); s.key_signals.forEach(k => L.push(`  ${k.label}: ${k.min} / ${k.mean} / ${k.max} ${k.unit} - ${k.meaning}`)); s.links.forEach(x => L.push(`  ${x.code}: ${x.text}`)); }
     L.push('');
   }
   L.push(page.disclaimer); return L.join('\n');

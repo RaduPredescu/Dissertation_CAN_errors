@@ -2,6 +2,7 @@
 from __future__ import annotations
 import json
 import os
+import time
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -52,6 +53,7 @@ class SearxngProvider(SearchProvider):
 
     def __init__(self, base_url: str, transport: httpx.BaseTransport | None = None, timeout: float = 20.0):
         self.base_url, self.transport, self.timeout = base_url.rstrip('/'), transport, timeout
+        self.degraded: list[str] = []  # upstream engines SearXNG could not use (blocked, rate-limited); an empty result may then mean "could not search"
 
     def _raw(self, query: str, limit: int) -> list[dict]:
         try:
@@ -61,6 +63,10 @@ class SearxngProvider(SearchProvider):
             data = r.json()
         except (httpx.HTTPError, ValueError) as exc:
             raise SearchError(f'searxng request failed: {exc}') from exc
+        for e in data.get('unresponsive_engines') or []:
+            name = str(e[0] if isinstance(e, (list, tuple)) and e else e)[:40]
+            if name not in self.degraded:
+                self.degraded.append(name)
         return [{'title': x.get('title'), 'url': x.get('url'), 'snippet': x.get('content')}
                 for x in data.get('results', [])[:limit]]
 
@@ -75,8 +81,16 @@ class BraveProvider(SearchProvider):
     def _raw(self, query: str, limit: int) -> list[dict]:
         try:
             with httpx.Client(timeout=self.timeout, transport=self.transport) as c:
-                r = c.get(self.URL, params={'q': query, 'count': min(limit, 20)},
-                          headers={'X-Subscription-Token': self.api_key, 'Accept': 'application/json'})
+                for attempt in range(4):  # the free plan allows about 1 request/s and several agents share the key: wait and retry on 429
+                    r = c.get(self.URL, params={'q': query, 'count': min(limit, 20)},
+                              headers={'X-Subscription-Token': self.api_key, 'Accept': 'application/json'})
+                    if r.status_code != 429 or attempt == 3:
+                        break
+                    try:
+                        wait = float(r.headers.get('retry-after', ''))
+                    except ValueError:
+                        wait = 1.0 + attempt
+                    time.sleep(min(max(wait, 0.5), 5.0))
             r.raise_for_status()
             data = r.json()
         except (httpx.HTTPError, ValueError) as exc:

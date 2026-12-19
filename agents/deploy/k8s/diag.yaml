@@ -980,6 +980,145 @@ spec:
 apiVersion: v1
 kind: Namespace
 metadata:
+  name: agent-signals
+  labels:
+    app.kubernetes.io/name: signals
+    app.kubernetes.io/part-of: canlab-diag
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: signals
+  namespace: agent-signals
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signals
+  namespace: agent-signals
+  labels: &id001
+    app.kubernetes.io/name: signals
+    app.kubernetes.io/part-of: canlab-diag
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: signals
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      serviceAccountName: signals
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: signals
+        image: canlab-agents
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: AGENT_ROLE
+          value: signals
+        - name: PORT
+          value: '8080'
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http
+          periodSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 15
+          failureThreshold: 4
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 384Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+        envFrom:
+        - secretRef:
+            name: llm
+      volumes:
+      - name: tmp
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: signals
+  namespace: agent-signals
+  labels:
+    app.kubernetes.io/name: signals
+    app.kubernetes.io/part-of: canlab-diag
+spec:
+  selector:
+    app.kubernetes.io/name: signals
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-allow-pipeline
+  namespace: agent-signals
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: diag-orchestrator
+    ports:
+    - protocol: TCP
+      port: 8080
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+  - to:
+    - ipBlock:
+        cidr: 0.0.0.0/0
+    ports:
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 4000
+---
+apiVersion: v1
+kind: Namespace
+metadata:
   name: agent-workshops
   labels:
     app.kubernetes.io/name: workshops
@@ -1166,6 +1305,8 @@ spec:
           value: '8080'
         - name: VEHICLE_URL
           value: http://vehicle.agent-vehicle.svc.cluster.local:8080
+        - name: SIGNALS_URL
+          value: http://signals.agent-signals.svc.cluster.local:8080
         - name: WORKSHOPS_URL
           value: http://workshops.agent-workshops.svc.cluster.local:8080
         - name: AGENT_TIMEOUT_S
@@ -1276,6 +1417,9 @@ spec:
     - namespaceSelector:
         matchLabels:
           kubernetes.io/metadata.name: agent-vehicle
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: agent-signals
     - namespaceSelector:
         matchLabels:
           kubernetes.io/metadata.name: agent-workshops

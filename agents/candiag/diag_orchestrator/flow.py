@@ -1,6 +1,6 @@
 """Diagnosis flow.
 
-  car + CAN frames -> canfilter -> [forum-a || forum-b] -> validator -> formatter
+  car + CAN frames -> canfilter -> vehicle -> [forum-a || forum-b  ||  signals (optional)] -> validator -> formatter
                            \\__ codes missing or unresolved -> symptoms (questions) -> [client answers] -> symptoms (solve) -> validator -> formatter
 
 The symptoms branch needs a second client request, so unresolved work is parked in an in-memory session.
@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 
 AGENTS = ('canfilter', 'forum-a', 'forum-b', 'symptoms', 'validator', 'formatter')
-LLM_AGENTS = ('forum-a', 'forum-b', 'symptoms', 'validator')
+LLM_AGENTS = ('forum-a', 'forum-b', 'symptoms', 'validator', 'vehicle', 'signals')
 
 
 def vehicle_note(v: dict) -> str:
@@ -120,6 +120,18 @@ class DiagFlow:
         except AgentError:
             return None
 
+    def _signals(self, cf: dict, vehicle: dict | None, frames: list, candump: str | None, language: str, rid: str, trace: list[dict]) -> dict | None:
+        """Optional step: interpret the non-diagnostic traffic with the vehicle's signal map. A failure never blocks the diagnosis."""
+        dbc = ((vehicle or {}).get('dbc') or {}).get('name')
+        if 'signals' not in self.urls or not dbc:
+            return None
+        body = {'car': cf['car'], 'dbc': dbc, 'trusted': bool(vehicle.get('trusted')), 'language': language, 'frames': frames, 'candump': candump,
+                'codes': [{'code': c['code'], 'description': c.get('description')} for c in cf['codes']]}
+        try:
+            return self._call('signals', '/v1/run', body, rid, trace)
+        except AgentError:
+            return None
+
     def status(self) -> dict:
         """Readiness of every agent plus a live LLM call for the LLM agents (verifies key, URL and model alias)."""
         def probe(agent: str) -> tuple[str, dict]:
@@ -155,10 +167,10 @@ class DiagFlow:
         out = self._call('formatter', '/v1/run', {
             'kind': kind, 'car': ctx['car'], 'language': ctx['language'], 'codes': ctx['codes'],
             'canfilter_notes': ctx['notes'], 'items': items, 'issues': issues, 'verdict': overall_verdict(items, issues),
-            'questions': questions or [], 'session_id': session_id, 'workshops': workshops}, rid, trace)
+            'questions': questions or [], 'session_id': session_id, 'workshops': workshops, 'signals': ctx.get('signals')}, rid, trace)
         status = {'result': 'complete', 'needs_input': 'needs_input', 'no_solution': 'no_solution'}[kind]
         return {'request_id': rid, 'status': status, 'session_id': session_id, 'schema_version': out['schema_version'],
-                'page': out['page'], 'html': out['html'], 'vehicle': ctx.get('vehicle'), 'workshops': workshops, 'trace': trace}
+                'page': out['page'], 'html': out['html'], 'vehicle': ctx.get('vehicle'), 'signals': ctx.get('signals'), 'workshops': workshops, 'trace': trace}
 
     def diagnose(self, car: dict, frames: list, candump: str | None, language: str, extra_response_ids: list[int] | None = None,
                  location: dict | None = None, client_time: str | None = None) -> dict:
@@ -166,6 +178,8 @@ class DiagFlow:
         cf = self._call('canfilter', '/v1/run', {'car': car, 'frames': frames, 'candump': candump, 'extra_response_ids': extra_response_ids or []}, rid, trace)
         codes = [{**{k: c[k] for k in ('code', 'system', 'scope')}, 'description': c.get('description')} for c in cf['codes']]
         vehicle = self._vehicle(cf['car'], rid, trace)
+        sig_pool = ThreadPoolExecutor(max_workers=1)  # decodes the other bus traffic while the forum agents research
+        sig_future = sig_pool.submit(self._signals, cf, vehicle, frames, candump, language, rid, trace)
         ctx = {'car': cf['car'], 'language': language, 'codes': cf['codes'], 'vehicle': vehicle, 'location': location, 'client_time': client_time,
                'notes': cf['notes'] + ([vehicle_note(vehicle)] if vehicle else [])}
         items: list[dict] = []
@@ -186,6 +200,8 @@ class DiagFlow:
             val = self._call('validator', '/v1/run', {'car': cf['car'], 'codes': codes, 'mode': 'codes', 'results': results,
                                                       'language': language}, rid, trace)
             items, issues = val['items'], issues + val['issues']
+        ctx['signals'] = sig_future.result()
+        sig_pool.shutdown(wait=False)
         resolved_keys = {i['key'] for i in items if i['status'] == 'resolved'}
         unresolved = [c for c in codes if c['code'] not in resolved_keys]
         if codes and not unresolved:
