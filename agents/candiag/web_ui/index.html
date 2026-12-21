@@ -62,8 +62,9 @@ label.f{display:block;font:11px var(--mono);letter-spacing:.06em;text-transform:
 .sep{height:22px}
 .drop{border:1px dashed var(--conline);border-radius:2px;padding:8px 10px;margin:0 0 12px;font:12px var(--sans);color:var(--conmuted);display:flex;gap:8px;align-items:center;justify-content:space-between}
 .gen{margin:0 0 14px}
-.gen button{border:1px solid var(--conline);background:transparent;color:var(--context);border-radius:2px;padding:7px 12px;cursor:pointer;font:12px var(--mono);width:100%}
+.gen button{margin-bottom:0;border:1px solid var(--conline);background:transparent;color:var(--context);border-radius:2px;padding:7px 12px;cursor:pointer;font:12px var(--mono);width:100%}
 .gen button:hover{border-color:var(--acc);color:var(--acc)}.gen button:disabled{opacity:.55;cursor:progress}
+.input textarea.desc{font:14px/1.45 var(--sans);min-height:0;height:auto;background:transparent;white-space:normal;border:1px solid var(--conline);color:var(--context)}
 .gen .vline{margin:8px 0 0;line-height:1.5;text-transform:none}
 .drop.over{border-color:var(--acc);color:var(--context)}
 .drop button{border:1px solid var(--conline);background:transparent;color:var(--context);border-radius:2px;padding:3px 10px;cursor:pointer;font:12px var(--mono)}
@@ -285,6 +286,8 @@ pre{background:#14161a;color:#c8d3e2;padding:12px;border-radius:2px;overflow:aut
     <div class="gen" id="genbox" hidden>
       <label class="f">Sample frames for this car<select id="gen_scn"></select></label>
       <button type="button" id="gen">Generate sample frames</button>
+      <label class="f" style="margin-top:12px">…or describe a situation<textarea id="desc" class="desc" maxlength="600" rows="3" spellcheck="true" placeholder="e.g. front-left wheel sensor fails while braking at 80 km/h"></textarea></label>
+      <button type="button" id="gen_desc">Generate from description</button>
       <p class="vline" id="genmsg" aria-live="polite"></p>
     </div>
     <div class="drop" id="drop"><span>Drop a candump <code>.log</code> here, or</span><button type="button" id="pick">Choose file</button><input type="file" id="file" accept=".log,.txt,.asc,text/plain" hidden aria-label="Upload CAN log file"></div>
@@ -530,6 +533,23 @@ $('gen').onclick = async () => {
     msg.textContent = `${r.frames.total} synthetic frames with the real layout of ${r.dbc}.${codes} Values and timing are simulated.`;
   } catch (e) { msg.className = 'vline bad'; msg.textContent = e.message; }
   finally { $('gen').disabled = false; }
+};
+$('gen_desc').onclick = async () => {
+  const c = getCar(), msg = $('genmsg'), text = $('desc').value.trim();
+  if (text.length < 3) { msg.className = 'vline bad'; msg.textContent = 'Describe what should happen, for example "rear-right wheel sensor fails at 60 km/h".'; return; }
+  $('gen_desc').disabled = true; msg.className = 'vline'; msg.textContent = 'Planning…';
+  try {
+    const car = {make: c.make, model: c.model};
+    if (/^\d{4}$/.test(c.year)) car.year = parseInt(c.year, 10);
+    const out = await post('/v1/vehicles/describe', {car, text});
+    extraIds = []; $('sim').value = ''; $('frames').value = out.candump.trimEnd(); validate();
+    const r = out.report, ev = r.events.map(e => `${e.role.replace('_', ' ')}${e.wheel ? ' (' + e.wheel + ')' : ''}: ${e.behavior.replace('_', ' ')}`).join('; ') || 'none';
+    const codes = r.trouble_codes.length ? ` Codes: ${r.trouble_codes.join(', ')} (${r.trouble_codes_source}).` : '';
+    const seen = r.observed_findings.length ? ` The signal rules flag: ${r.observed_findings.map(f => f.kind.replace(/_/g, ' ')).join(', ')}.` : ' The signal rules flag nothing.';
+    const notes = r.plan_notes.length ? ' Note: ' + r.plan_notes.join(' ') : '';
+    msg.textContent = `${r.frames.total} synthetic frames (${r.planner === 'llm' ? 'planned by the language model' : 'planned by the keyword parser'}). Planted: ${ev}.${codes}${seen}${notes}`;
+  } catch (e) { msg.className = 'vline bad'; msg.textContent = e.message; }
+  finally { $('gen_desc').disabled = false; }
 };
 function refreshInfo() {
   updateHero();

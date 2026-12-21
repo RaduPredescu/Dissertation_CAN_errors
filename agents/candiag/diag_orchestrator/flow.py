@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 
 AGENTS = ('canfilter', 'forum-a', 'forum-b', 'symptoms', 'validator', 'formatter')
-LLM_AGENTS = ('forum-a', 'forum-b', 'symptoms', 'validator', 'vehicle', 'signals')
+LLM_AGENTS = ('forum-a', 'forum-b', 'symptoms', 'validator', 'vehicle', 'signals', 'scenario')
 
 
 def vehicle_note(v: dict) -> str:

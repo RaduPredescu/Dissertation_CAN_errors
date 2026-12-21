@@ -30,7 +30,8 @@ FLOWS = {
         # llm: needs the `llm` secret; search: needs the `search` secret (SEARCH_PROVIDER + SEARXNG_URL or BRAVE_API_KEY)
         'agents': {'canfilter': {}, 'forum-a': {'llm': True, 'search': True}, 'forum-b': {'llm': True, 'search': True},
                    'symptoms': {'llm': True, 'search': True}, 'validator': {'llm': True}, 'formatter': {},
-                   'vehicle': {'llm': True}, 'signals': {'llm': True},  # signals: decodes the non-diagnostic bus traffic with the car's DBC; the LLM only relates findings to codes
+                   'vehicle': {'llm': True}, 'signals': {'llm': True}, 'scenario': {'llm': True},  # scenario: a sentence -> a validated plan -> frames from the car's DBC
+                     # signals: decodes the non-diagnostic bus traffic with the car's DBC; the LLM only relates findings to codes
                    # workshops: last resort when nothing is found; calls Nominatim + Overpass (OpenStreetMap), needs WORKSHOPS_CONTACT in the `workshops` secret
                    'workshops': {'internet': True, 'optional_secrets': ['workshops']}},  # vehicle: signal-map lookup; the LLM is only a constrained fallback for unknown model names
     },
@@ -55,6 +56,7 @@ def resources_for(role: str, ns: str, *, llm=False, search=False, is_orchestrato
     if is_orchestrator and role == 'diag-orchestrator':
         env_from.append({'secretRef': {'name': 'auth', 'optional': True}})  # API_KEY; no auth when the secret is absent
         env.append({'name': 'VEHICLE_URL', 'value': f'http://vehicle.agent-vehicle.svc.cluster.local:{PORT}'})
+        env.append({'name': 'SCENARIO_URL', 'value': f'http://scenario.agent-scenario.svc.cluster.local:{PORT}'})
         env.append({'name': 'SIGNALS_URL', 'value': f'http://signals.agent-signals.svc.cluster.local:{PORT}'})
         env.append({'name': 'WORKSHOPS_URL', 'value': f'http://workshops.agent-workshops.svc.cluster.local:{PORT}'})
         env.append({'name': 'AGENT_TIMEOUT_S', 'value': '300'})  # forum agents research several codes, each needing search + LLM calls

@@ -7,6 +7,7 @@ from candiag.canfilter.app import app as canfilter
 from candiag.formatter.app import app as formatter
 from candiag.forum_a.app import app as forum_a
 from candiag.forum_b.app import app as forum_b
+from candiag.scenario.app import app as scenario
 from candiag.signals.app import app as signals
 from candiag.symptoms.app import app as symptoms
 from candiag.validator.app import app as validator
@@ -14,7 +15,7 @@ from candiag.vehicle.app import app as vehicle
 from candiag.workshops.app import app as workshops
 
 DIAG_APPS = {'canfilter': canfilter, 'forum-a': forum_a, 'forum-b': forum_b, 'symptoms': symptoms,
-             'validator': validator, 'formatter': formatter, 'vehicle': vehicle, 'workshops': workshops, 'signals': signals}
+             'validator': validator, 'formatter': formatter, 'vehicle': vehicle, 'workshops': workshops, 'signals': signals, 'scenario': scenario}
 
 
 class DiagRouter(httpx.BaseTransport):

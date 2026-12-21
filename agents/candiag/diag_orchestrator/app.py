@@ -34,7 +34,7 @@ def require_api_key(x_api_key: str | None = Header(default=None)):
 
 def agent_urls() -> dict[str, str]:
     urls = {a: os.environ.get(f'{a.upper().replace("-", "_")}_URL', f'http://{a}.agent-{a}.svc.cluster.local:8080') for a in AGENTS}
-    for optional in ('vehicle', 'signals', 'workshops'):  # optional agents: signal-map lookup, bus-traffic interpretation, nearby workshops
+    for optional in ('vehicle', 'signals', 'scenario', 'workshops'):  # optional agents: signal-map lookup, bus-traffic interpretation, nearby workshops
         if os.environ.get(f'{optional.upper()}_URL'):
             urls[optional] = os.environ[f'{optional.upper()}_URL']
     return urls
@@ -138,6 +138,26 @@ def vehicle_sample(req: SampleRequest):
     try:
         return flow._call('vehicle', '/v1/generate', req.model_dump(), uuid.uuid4().hex[:12], [])
     except AgentError as exc:
+        raise _agent_http_error(exc)
+
+
+class DescribeRequest(BaseModel):
+    car: Car
+    text: str = Field(min_length=3, max_length=600)
+    seed: int = Field(default=1, ge=0, le=10_000)
+
+
+@app.post('/v1/vehicles/describe', dependencies=[Depends(require_api_key)])
+def vehicle_describe(req: DescribeRequest):
+    """Synthetic CAN frames for a described situation (planned by the scenario agent, generated from the car's DBC)."""
+    flow = get_flow()
+    if 'scenario' not in flow.urls:
+        raise HTTPException(status_code=503, detail='the scenario agent is not configured')
+    try:
+        return flow._call('scenario', '/v1/run', req.model_dump(), uuid.uuid4().hex[:12], [])
+    except AgentError as exc:
+        if exc.agent == 'scenario' and exc.status == 422:
+            raise HTTPException(status_code=422, detail=exc.detail)
         raise _agent_http_error(exc)
 
 

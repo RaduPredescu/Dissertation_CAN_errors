@@ -40,8 +40,8 @@ put_secret() {
   echo "ok: secret $2 in namespace $1"
 }
 
-declare -A MODEL_VAR=([forum-a]=FORUM_A_MODEL [forum-b]=FORUM_B_MODEL [symptoms]=SYMPTOMS_MODEL [validator]=VALIDATOR_MODEL [vehicle]=VEHICLE_MODEL [signals]=SIGNALS_MODEL)
-for agent in forum-a forum-b symptoms validator vehicle signals; do
+declare -A MODEL_VAR=([forum-a]=FORUM_A_MODEL [forum-b]=FORUM_B_MODEL [symptoms]=SYMPTOMS_MODEL [validator]=VALIDATOR_MODEL [vehicle]=VEHICLE_MODEL [signals]=SIGNALS_MODEL [scenario]=SCENARIO_MODEL)
+for agent in forum-a forum-b symptoms validator vehicle signals scenario; do
   var="${MODEL_VAR[$agent]}"
   {
     printf 'LLM_MODE=%s\nLLM_MODEL=%s\n' "$LLM_PROVIDER" "$LLM_MODEL"
