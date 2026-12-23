@@ -20,7 +20,10 @@ module "network" {
   location            = data.azurerm_resource_group.main.location
   address_space       = var.vnet_address_space
   aks_subnet_prefix   = var.aks_subnet_prefix
-  tags                = local.common_tags
+
+  ingress_ports           = var.ingress_ports
+  ingress_source_prefixes = var.ingress_source_prefixes
+  tags                    = local.common_tags
 }
 
 module "aks" {

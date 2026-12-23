@@ -24,3 +24,7 @@ tags = {
   workload = "dissertation"
   stage    = "research"
 }
+
+# Node-subnet NSG: who may reach the web ingress. Default is everyone; to lock the UI to your own address use a CIDR list instead.
+# ingress_source_prefixes = ["203.0.113.7/32"]
+# ingress_ports           = ["80", "443"]

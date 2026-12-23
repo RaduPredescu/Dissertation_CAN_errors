@@ -129,3 +129,20 @@ variable "manage_role_assignments" {
   type        = bool
   default     = true
 }
+
+variable "ingress_ports" {
+  description = "TCP ports the node-subnet NSG lets in from ingress_source_prefixes (the web ingress). Add 443 once the UI has HTTPS."
+  type        = list(string)
+  default     = ["80", "443"]
+}
+
+variable "ingress_source_prefixes" {
+  description = "Who may reach the web ingress: [\"Internet\"] for everyone, or a list of CIDRs (for example your own address, \"203.0.113.7/32\") to lock the UI down. A service tag cannot be combined with CIDRs."
+  type        = list(string)
+  default     = ["Internet"]
+
+  validation {
+    condition     = length(var.ingress_source_prefixes) > 0 && (!contains(var.ingress_source_prefixes, "Internet") || length(var.ingress_source_prefixes) == 1)
+    error_message = "Use [\"Internet\"] alone, or a list of CIDRs."
+  }
+}

@@ -36,6 +36,13 @@ resource "azurerm_kubernetes_cluster" "this" {
     vm_size         = var.node_vm_size
     os_disk_size_gb = 64
     vnet_subnet_id  = var.subnet_id
+
+    # Azure fills these in anyway; declaring the values it reports keeps every plan from showing them as removals.
+    upgrade_settings {
+      max_surge                     = "10%"
+      drain_timeout_in_minutes      = 0
+      node_soak_duration_in_minutes = 0
+    }
   }
 
   identity {
