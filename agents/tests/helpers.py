@@ -36,5 +36,6 @@ class DiagRouter(httpx.BaseTransport):
         if request.method == 'GET':
             r = self.clients[agent].get(request.url.path)
         else:
-            r = self.clients[agent].post(request.url.path, content=request.content, headers={'content-type': 'application/json'})
+            fwd = {k: v for k, v in request.headers.items() if k.lower() in ('content-type', 'a2a-version', 'a2a-extensions', 'x-request-id')}
+            r = self.clients[agent].post(request.url.path, content=request.content, headers={'content-type': 'application/json', **fwd})
         return httpx.Response(r.status_code, content=r.content, headers={'content-type': 'application/json'})

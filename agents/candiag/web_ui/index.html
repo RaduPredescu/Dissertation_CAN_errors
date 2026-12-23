@@ -628,7 +628,7 @@ function showTrace(trace) {
     const col = i % 2 ? '#17181a' : '#9a978d', ms = Number(x.ms) || 0;
     const seg = document.createElement('span'); seg.style.flex = String(Math.max(ms, total * 0.012)); seg.style.setProperty('--c', col); seg.title = `${x.agent} ${ms} ms`; bar.append(seg);
     const l = document.createElement('span'); l.style.setProperty('--c', col);
-    const d = document.createElement('i'), n = document.createElement('b'); n.textContent = x.agent; l.append(d, n, document.createTextNode(` ${ms} ms`)); lab.append(l);
+    const d = document.createElement('i'), n = document.createElement('b'); n.textContent = x.agent + (x.protocol === 'a2a' ? ' (A2A)' : ''); if (x.protocol === 'a2a') l.title = 'Called over the Agent2Agent protocol: ' + x.path; l.append(d, n, document.createTextNode(` ${ms} ms`)); lab.append(l);
   });
   const tot = document.createElement('span'); tot.className = 'tltot'; tot.textContent = `total ${(total / 1000).toFixed(1)} s`; lab.append(tot);
   t.append(bar, lab);

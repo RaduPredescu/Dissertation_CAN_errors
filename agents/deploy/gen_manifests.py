@@ -56,6 +56,7 @@ def resources_for(role: str, ns: str, *, llm=False, search=False, is_orchestrato
     if is_orchestrator and role == 'diag-orchestrator':
         env_from.append({'secretRef': {'name': 'auth', 'optional': True}})  # API_KEY; no auth when the secret is absent
         env.append({'name': 'VEHICLE_URL', 'value': f'http://vehicle.agent-vehicle.svc.cluster.local:{PORT}'})
+        env.append({'name': 'A2A_AGENTS', 'value': 'vehicle,signals'})  # these agents are called over A2A; remove a name (or empty the value) to use plain HTTP for it
         env.append({'name': 'SCENARIO_URL', 'value': f'http://scenario.agent-scenario.svc.cluster.local:{PORT}'})
         env.append({'name': 'SIGNALS_URL', 'value': f'http://signals.agent-signals.svc.cluster.local:{PORT}'})
         env.append({'name': 'WORKSHOPS_URL', 'value': f'http://workshops.agent-workshops.svc.cluster.local:{PORT}'})

@@ -7,12 +7,29 @@ The symptoms branch needs a second client request, so unresolved work is parked 
 Sessions are per-replica: run the orchestrator with one replica, or swap SessionStore for a shared store (e.g. Redis).
 """
 from __future__ import annotations
+import logging
 import threading
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 
 import httpx
+
+from ..common.a2a import A2AError, CardCache, SyncToAsyncTransport, call_skill_sync
+
+# Agent operations that can also travel over A2A: (agent, its /v1 path) -> skill id. Same payloads and results either way.
+SKILLS = {('vehicle', '/v1/run'): 'resolve_vehicle', ('vehicle', '/v1/generate'): 'generate_frames', ('signals', '/v1/run'): 'analyse_signals'}
+A2A_CAPABLE = frozenset(a for a, _ in SKILLS)
+log = logging.getLogger('flow')
+
+
+def parse_a2a_agents(value: str | None) -> frozenset[str]:
+    """'vehicle,signals' -> the agents the orchestrator calls over A2A. Empty means plain HTTP everywhere."""
+    names = {x.strip() for x in (value or '').split(',') if x.strip()}
+    for unknown in sorted(names - A2A_CAPABLE):
+        log.warning('A2A_AGENTS names %r, which has no A2A skills; it keeps using HTTP', unknown)
+    return frozenset(names & A2A_CAPABLE)
+
 
 AGENTS = ('canfilter', 'forum-a', 'forum-b', 'symptoms', 'validator', 'formatter')
 LLM_AGENTS = ('forum-a', 'forum-b', 'symptoms', 'validator', 'vehicle', 'signals', 'scenario')
@@ -88,9 +105,32 @@ def overall_verdict(items: list[dict], issues: list[dict]) -> str:
 
 class DiagFlow:
     def __init__(self, urls: dict[str, str], transport: httpx.BaseTransport | None = None, timeout_s: float = 180.0,
-                 sessions: SessionStore | None = None):
+                 sessions: SessionStore | None = None, a2a_agents: frozenset[str] | set[str] = frozenset()):
         self.urls, self.transport, self.timeout_s = urls, transport, timeout_s
         self.sessions = sessions or SessionStore()
+        self.a2a_agents = frozenset(a2a_agents)
+        self._cards = CardCache()
+
+    def invoke(self, agent: str, path: str, body: dict, rid: str, trace: list[dict]) -> dict:
+        """One agent operation: over A2A when that agent is enabled for it, otherwise over its /v1 endpoint."""
+        skill = SKILLS.get((agent, path))
+        if skill and agent in self.a2a_agents:
+            return self._call_a2a(agent, skill, body, rid, trace)
+        return self._call(agent, path, body, rid, trace)
+
+    def _call_a2a(self, agent: str, skill: str, body: dict, rid: str, trace: list[dict]) -> dict:
+        start = time.perf_counter()
+        status = None
+        try:
+            out = call_skill_sync(self.urls[agent], skill, body, timeout_s=self.timeout_s, cards=self._cards, request_id=rid,
+                                  transport=SyncToAsyncTransport(self.transport) if self.transport else None)
+            status = 200
+            return out
+        except A2AError as exc:
+            status = exc.status
+            raise AgentError(agent, exc.status, exc.detail[:500]) from exc
+        finally:
+            trace.append({'agent': agent, 'path': f'a2a:{skill}', 'protocol': 'a2a', 'status': status, 'ms': round((time.perf_counter() - start) * 1000)})
 
     def _call(self, agent: str, path: str, body: dict, rid: str, trace: list[dict]) -> dict:
         start = time.perf_counter()
@@ -109,14 +149,14 @@ class DiagFlow:
         except httpx.TransportError as exc:
             raise AgentError(agent, None, f'unreachable: {exc}') from exc
         finally:
-            trace.append({'agent': agent, 'path': path, 'status': status, 'ms': round((time.perf_counter() - start) * 1000)})
+            trace.append({'agent': agent, 'path': path, 'protocol': 'http', 'status': status, 'ms': round((time.perf_counter() - start) * 1000)})
 
     def _vehicle(self, car: dict, rid: str, trace: list[dict]) -> dict | None:
         """Optional step: only runs when a vehicle agent is configured; a failure never blocks the diagnosis."""
         if 'vehicle' not in self.urls:
             return None
         try:
-            return self._call('vehicle', '/v1/run', {'car': car}, rid, trace)
+            return self.invoke('vehicle', '/v1/run', {'car': car}, rid, trace)
         except AgentError:
             return None
 
@@ -128,7 +168,7 @@ class DiagFlow:
         body = {'car': cf['car'], 'dbc': dbc, 'trusted': bool(vehicle.get('trusted')), 'language': language, 'frames': frames, 'candump': candump,
                 'codes': [{'code': c['code'], 'description': c.get('description')} for c in cf['codes']]}
         try:
-            return self._call('signals', '/v1/run', body, rid, trace)
+            return self.invoke('signals', '/v1/run', body, rid, trace)
         except AgentError:
             return None
 
@@ -144,13 +184,18 @@ class DiagFlow:
                         out['reason'] = (r.json().get('reason') if r.headers.get('content-type', '').startswith('application/json') else r.text)[:300]
                     elif agent in LLM_AGENTS:
                         out['llm'] = c.get(f'{base}/v1/llm-check').json()
+                    if out['ready'] and agent in self.a2a_agents:  # discovery works and the agent offers what we call
+                        card = c.get(f'{base}/.well-known/agent-card.json')
+                        offered = sorted(s['id'] for s in card.json().get('skills', [])) if card.status_code == 200 else []
+                        needed = sorted(s for (a, _), s in SKILLS.items() if a == agent)
+                        out['a2a'] = {'ok': all(s in offered for s in needed), 'skills': offered}
             except (httpx.HTTPError, ValueError) as exc:
                 out['reason'] = f'unreachable: {exc}'
             return agent, out
 
         with ThreadPoolExecutor(max_workers=len(self.urls)) as pool:
             agents = dict(pool.map(probe, self.urls))
-        ok = all(a['ready'] and a.get('llm', {}).get('ok', True) for a in agents.values())
+        ok = all(a['ready'] and a.get('llm', {}).get('ok', True) and a.get('a2a', {}).get('ok', True) for a in agents.values())
         return {'ok': ok, 'agents': agents}
 
     def _workshops(self, ctx: dict, rid: str, trace: list[dict]) -> dict | None:

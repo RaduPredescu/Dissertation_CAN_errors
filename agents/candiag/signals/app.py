@@ -13,6 +13,7 @@ from fastapi import HTTPException
 from pydantic import BaseModel, Field
 
 from ..canfilter.parse import Frame, FrameParseError, parse_frame
+from ..common.a2a import Skill, mount_a2a
 from ..common.car import Car
 from ..common.i18n import finding_text
 from ..common.llm import LLMBadOutput, LLMClient, LLMUnavailable
@@ -117,3 +118,9 @@ def run(req: SignalsRequest):
         f['text'] = finding_text('en', f['kind'], f['params'])
     return {**base, 'findings': findings, 'messages': msgs, 'signals': sigs, 'map_trusted': req.trusted,
             'interpretation': interpret(req, codes, findings, sigs)}
+
+
+mount_a2a(app, role='signals', description='Decodes the non-diagnostic CAN traffic with a vehicle\'s DBC, runs rule checks on the signals, and relates the findings to trouble codes.', skills=[
+    Skill('analyse_signals', 'Analyse bus signals', 'Candump frames + the vehicle\'s signal map name + detected codes -> decoded key signals, rule findings linked to the codes, and an optional validated LLM summary.',
+          lambda d: run(SignalsRequest(**d)), tags=('can', 'dbc', 'diagnostics'),
+          examples=('{"car": {"make": "Honda", "model": "Civic", "year": 2017}, "dbc": "honda_civic_touring_2016_can_generated", "candump": "(1.0) can0 1D0#...", "codes": [{"code": "C0040"}]}',))])

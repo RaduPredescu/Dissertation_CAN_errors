@@ -9,6 +9,7 @@ import json
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
 
+from ..common.a2a import Skill, mount_a2a
 from ..common.car import Car
 from ..common.llm import LLMBadOutput, LLMClient, LLMUnavailable
 from ..common.service import create_app
@@ -93,3 +94,11 @@ def generate(req: GenerateRequest):
         raise HTTPException(status_code=422, detail=str(exc))
     out['report']['vehicle_match'] = {'status': match['status'], 'platform': match['platform'], 'notes': match['notes']}
     return out
+
+
+mount_a2a(app, role='vehicle', description='Resolves a car to its vehicle platform and signal map (DBC) from the opendbc catalog, and generates synthetic CAN frames in that car\'s layout.', skills=[
+    Skill('resolve_vehicle', 'Resolve a vehicle', 'Car make, model and year -> platform, signal map, how far to trust the match, and the sample scenarios the car supports.',
+          lambda d: run(VehicleRequest(**d)), tags=('vehicle', 'dbc', 'catalog'), examples=('{"car": {"make": "Volkswagen", "model": "Tiguan", "year": 2025}}',)),
+    Skill('generate_frames', 'Generate sample CAN frames', 'Synthetic candump for a car with one planted fault, using the real message layouts of its DBC (values and timing are simulated).',
+          lambda d: generate(GenerateRequest(**d)), tags=('simulation', 'can'),
+          examples=('{"car": {"make": "Honda", "model": "Civic", "year": 2017}, "scenario": "wheel_sensor_fault", "wheel": "fr"}',))])

@@ -16,7 +16,7 @@ from ..common.location import Location
 from ..common.service import create_app
 from ..vehicle import synth
 from ..vehicle.resolver import engine_options, lookup, vehicle_tree
-from .flow import AGENTS, AgentError, DiagFlow, SessionClosed, SessionNotFound, UnknownQuestion
+from .flow import AGENTS, AgentError, DiagFlow, SessionClosed, SessionNotFound, UnknownQuestion, parse_a2a_agents
 
 app = create_app('diag-orchestrator')
 app.state.transport = None
@@ -42,8 +42,8 @@ def agent_urls() -> dict[str, str]:
 
 def get_flow() -> DiagFlow:
     if app.state.flow is None:
-        app.state.flow = DiagFlow(agent_urls(), transport=app.state.transport,
-                                  timeout_s=float(os.environ.get('AGENT_TIMEOUT_S', '180')))
+        app.state.flow = DiagFlow(agent_urls(), transport=app.state.transport, timeout_s=float(os.environ.get('AGENT_TIMEOUT_S', '180')),
+                                  a2a_agents=parse_a2a_agents(os.environ.get('A2A_AGENTS', 'vehicle,signals')))  # set A2A_AGENTS= (empty) to use plain HTTP
     return app.state.flow
 
 
@@ -136,7 +136,7 @@ def vehicle_sample(req: SampleRequest):
     if 'vehicle' not in flow.urls:
         raise HTTPException(status_code=503, detail='the vehicle agent is not configured')
     try:
-        return flow._call('vehicle', '/v1/generate', req.model_dump(), uuid.uuid4().hex[:12], [])
+        return flow.invoke('vehicle', '/v1/generate', req.model_dump(), uuid.uuid4().hex[:12], [])
     except AgentError as exc:
         raise _agent_http_error(exc)
 

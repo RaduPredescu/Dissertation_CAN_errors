@@ -1444,6 +1444,8 @@ spec:
           value: '8080'
         - name: VEHICLE_URL
           value: http://vehicle.agent-vehicle.svc.cluster.local:8080
+        - name: A2A_AGENTS
+          value: vehicle,signals
         - name: SCENARIO_URL
           value: http://scenario.agent-scenario.svc.cluster.local:8080
         - name: SIGNALS_URL

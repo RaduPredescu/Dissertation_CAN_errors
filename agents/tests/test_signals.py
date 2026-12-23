@@ -196,7 +196,8 @@ def test_flow_adds_bus_observations_to_the_report(flow):
     body = client.post('/v1/diagnose', json={'car': CAR, 'frames': frames}).json()
     assert body['signals']['status'] == 'ok' and 'wheel_speed_mismatch' in [f['kind'] for f in body['signals']['findings']]
     assert any(s['type'] == 'signals' for s in body['page']['sections']) and 'cd-siglist' in body['html']
-    assert ('signals', '/v1/run') in router.calls and [a for a, _ in router.calls].index('vehicle') < [a for a, _ in router.calls].index('signals')
+    assert ('signals', '/a2a') in router.calls and ('signals', '/v1/run') not in router.calls      # vehicle and signals travel over A2A by default
+    assert [a for a, _ in router.calls].index('vehicle') < [a for a, _ in router.calls].index('signals')
 
 
 def test_flow_survives_a_failing_signals_agent_and_skips_it_without_a_signal_map(flow):

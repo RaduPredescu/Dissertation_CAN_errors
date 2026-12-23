@@ -49,6 +49,17 @@ Score the flow against the simulator's ground truth (stack running, e.g. `make r
 
 `make gen-dbc-frames` encodes the simulator's telemetry with the real `vw_mqb.dbc` (real IDs, byte layouts, scales; ESP_21 also gets the published VW CRC and a rolling counter) and writes **new** files next to the simulator output: `dbc_candump.log`, `dbc_diag_candump.log` (adds the simulated tester session) and `evaluation/<scenario>/dbc_generation.json`. Carried: wheel speeds, vehicle speed, RPM, coolant, gear, ABS silence. Not carried (no signal in this DBC): battery voltage, DPF, EGR, DSG temperature, AWD, so those faults appear only as diagnostic codes. Cycle times are assumed and the layout is verified for Tiguan 2018-24, not the 2025 car. Synthetic: never replay onto a vehicle bus.
 
+## Agent-to-agent protocol (A2A)
+
+The `vehicle` and `signals` agents speak the open [Agent2Agent protocol](https://a2a-protocol.org) (JSON-RPC over HTTP, `a2a-sdk` 1.x) in addition to their plain `/v1/...` routes, and the orchestrator calls them that way by default.
+
+- **Discovery:** each serves an Agent Card at `/.well-known/agent-card.json` (name, skills, input/output modes). `vehicle` offers `resolve_vehicle` and `generate_frames`, `signals` offers `analyse_signals`. `/v1/status` fetches the cards and fails if a skill the orchestrator needs is missing.
+- **Calls:** `SendMessage` to `/a2a`. The input is one JSON data part with the skill id in the message metadata; the result comes back as one JSON data artifact of a finished task. The skill functions are the very ones behind the `/v1` routes, so both protocols return the same data (a test compares them).
+- **Errors:** a refusal (no signal map, bad input) ends the task as `REJECTED`, a bug or upstream failure as `FAILED`, both with `{status, detail}` as the HTTP error would carry. Unexpected exceptions never leak their text, it stays in the pod log.
+- **Safety:** the orchestrator never follows an address written in a card; the card says what an agent can do, the address always comes from `*_URL`. The agents stay unreachable from outside the cluster (network policies), so the cards declare no authentication. Finished tasks are kept in a small bounded store, so large capture analyses do not pile up in memory.
+- **Switch:** `A2A_AGENTS` on the orchestrator (default `vehicle,signals`) lists the agents called over A2A. Empty it, or drop a name, and that agent is called over HTTP again with no other change. Each trace entry records its `protocol`, and the UI timeline marks A2A calls.
+- **Not covered:** streaming, push notifications and authentication (not needed for short synchronous calls inside the cluster); the other agents (`canfilter`, forum, symptoms, validator, formatter, workshops, scenario) still use HTTP. Health probes stay plain HTTP.
+
 ## Sample frames for every car (generated from its own DBC)
 
 `POST /api/v1/vehicles/sample` (UI: **Generate sample frames** under Recorded data) writes a synthetic candump for the selected car. The car's DBC supplies the **real** message ids, byte layouts, scaling and offsets; the generator finds the speed, engine rpm, wheel-speed, coolant and battery signals by name, drives them with a scripted drive (idle, accelerate to 50 km/h, cruise), injects one fault, and appends standard OBD-II mode-03 fault-code frames. A scenario is offered for a car only when its DBC has the signals it needs, so the list differs per car (313 of the 372 catalog cars get fault scenarios; Ford and a few others get none because their signals are not recognisable).
